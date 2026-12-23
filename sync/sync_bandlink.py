@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""
+Синхронизация сайта VitAlis с BandLink.
+
+Читает страницу профиля https://band.link/<alias>, все смартлинки релизов,
+треклисты и длительности из открытого API Deezer, названия видео YouTube,
+скачивает обложки и превью и пишет data.json рядом с index.html.
+
+Запуск:  python3 sync_bandlink.py --site ../            (папка сайта)
+         python3 sync_bandlink.py --site ../ --alias vitalis
+
+Нужен только Python 3.8+. Если установлен Pillow, обложки уменьшаются до 480 px.
+Релизы, которых больше нет в BandLink, остаются в разделе архива (src = "archive"),
+чтобы ничего не пропадало с сайта. Скрипт ничего не удаляет.
+"""
+import argparse, json, os, re, sys, time, urllib.parse, urllib.request
+from datetime import datetime, timezone
+
+UA = "Mozilla/5.0 (VitAlis site sync)"
+S3 = "https://music-bandlink.s3.yandex.net/img/bandlinks/"
+DEC = json.JSONDecoder()
+
+PLATFORMS = [  # (подстрока адреса, название)
+    ("music.yandex.", "Яндекс Музыка"), ("music.mts.ru", "МТС Музыка"),
+    ("music.vk.com", "VK Музыка"), ("vk.com/music", "VK Музыка"),
+    ("music.apple.com", "Apple Music"), ("deezer.com", "Deezer"),
+    ("zvuk.com", "Звук"), ("spotify.com", "Spotify"),
+    ("music.youtube.com", "YouTube Music"), ("youtube.com", "YouTube"),
+    ("youtu.be", "YouTube"), ("soundcloud.com", "SoundCloud"),
+]
+
+
+def get(url, binary=False, tries=3):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                b = r.read()
+                return b if binary else b.decode("utf-8", "replace")
+        except Exception as e:  # сеть иногда моргает
+            if i == tries - 1:
+                raise
+            time.sleep(2 * (i + 1))
+
+
+def rsc(html):
+    """Склеивает данные Next.js (self.__next_f.push) в одну строку."""
+    parts = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)', html, re.S)
+    return "".join(json.loads('"' + p + '"') for p in parts)
+
+
+def field(t, key, default=None):
+    i = t.find('"' + key + '":')
+    if i < 0:
+        return default
+    try:
+        v, _ = DEC.raw_decode(t, i + len(key) + 3)
+        return v
+    except ValueError:
+        return default
+
+
+def full_img(x):
+    if not x:
+        return None
+    return x if x.startswith("http") else S3 + x
+
+
+def platform(url):
+    for k, n in PLATFORMS:
+        if k in url:
+            return n
+    return urllib.parse.urlparse(url).netloc
+
+
+def clean_links(urls):
+    out, seen = [], set()
+    for u in urls:
+        if "app=itunes" in u:
+            continue
+        n = platform(u)
+        if n in seen:
+            continue
+        seen.add(n)
+        out.append({"name": n, "url": u})
+    return out
+
+
+def line_of(artist):
+    a = (artist or "").lower()
+    if "kids" in a:
+        return "k"
+    if "edm" in a:
+        return "e"
+    return "v"
+
+
+def strip_artist(title, artist):
+    for a in filter(None, [artist, "VitAlis EDM", "VitAlis Kids", "VitAlis", "Vitalis"]):
+        if title.lower().startswith(a.lower() + " - "):
+            return title[len(a) + 3:].strip()
+    return title
+
+
+def deezer_tracks(links):
+    for l in links:
+        m = re.search(r"deezer\.com/(?:[a-z]{2}/)?album/(\d+)", l["url"])
+        if not m:
+            continue
+        try:
+            d = json.loads(get("https://api.deezer.com/album/" + m.group(1)))
+        except Exception:
+            return None, None, None
+        if d.get("error"):
+            return None, None, None
+        tr = [{"t": t["title"], "d": int(t.get("duration") or 0)} for t in d.get("tracks", {}).get("data", [])]
+        artists = [c["name"] for c in d.get("contributors", [])]
+        return tr, artists, d.get("release_date")
+    return None, None, None
+
+
+def yandex_id(links):
+    for l in links:
+        m = re.search(r"music\.yandex\.[a-z]+/album/(\d+)", l["url"])
+        if m:
+            return m.group(1)
+    return None
+
+
+def save_img(url, path):
+    if not url:
+        return False
+    if os.path.exists(path):
+        return True
+    try:
+        if "mzstatic.com" in url:
+            url = re.sub(r"/\d+x\d+bb\.jpg$", "/480x480bb.jpg", url)
+        b = get(url, binary=True)
+    except Exception as e:
+        print("  ! обложка не скачалась:", url, e, file=sys.stderr)
+        return False
+    try:
+        from io import BytesIO
+        from PIL import Image
+        im = Image.open(BytesIO(b)).convert("RGB")
+        im.thumbnail((480, 480))
+        im.save(path, "JPEG", quality=82)
+    except Exception:
+        with open(path, "wb") as f:
+            f.write(b)
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", default=os.path.join(os.path.dirname(__file__), ".."))
+    ap.add_argument("--alias", default="vitalis")
+    a = ap.parse_args()
+    site = os.path.abspath(a.site)
+    os.makedirs(os.path.join(site, "covers"), exist_ok=True)
+    os.makedirs(os.path.join(site, "videos"), exist_ok=True)
+    data_path = os.path.join(site, "data.json")
+    old = json.load(open(data_path, encoding="utf-8")) if os.path.exists(data_path) else {}
+    old_rel = {r["key"]: r for r in old.get("releases", [])}
+
+    print("Профиль https://band.link/" + a.alias)
+    t = rsc(get("https://band.link/" + a.alias))
+    contacts = field(t, "profile_contacts", "") or ""
+    tg = re.search(r"@([A-Za-z0-9_]{4,})", contacts)
+    mail = re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", contacts)
+    phone = re.search(r"\+?\d[\d .()-]{8,}\d", contacts)
+    official = []
+    for k, n in [("artist_yandex_music", "Яндекс Музыка"), ("artist_vk", "ВКонтакте"),
+                 ("artist_telegram", "Telegram"), ("artist_youtube", "YouTube"),
+                 ("artist_instagram", "Instagram"), ("artist_whatsapp", "MAX" )]:
+        u = field(t, k)
+        if u:
+            official.append({"name": "MAX" if "max.ru" in u else n, "url": u})
+    profile = {
+        "name": field(t, "artist_name", "VitAlis"),
+        "header": field(t, "text_header"),
+        "text": field(t, "text"),
+        "contacts": {
+            "telegram": tg.group(1) if tg else None,
+            "email": mail.group(0) if mail else None,
+            "phone": re.sub(r"\D", "", phone.group(0)) if phone else None,
+        },
+        "donate": field(t, "donate_links", []) or [],
+        "partners": field(t, "profile_links", []) or [],
+        "official": official,
+        "bandlink": "https://band.link/" + a.alias,
+    }
+
+    releases, seen = [], set()
+    for r in field(t, "release_links", []) or []:
+        sl = r.get("smartlink_url")
+        print("  релиз", sl)
+        try:
+            st = rsc(get(sl))
+        except Exception as e:
+            print("  ! смартлинк не открылся:", e, file=sys.stderr)
+            continue
+        links = clean_links(r.get("urls") or [x.get("url") for x in (field(st, "links", []) or [])])
+        yid = yandex_id(links)
+        key = yid or sl.rsplit("/", 1)[-1]
+        prev = old_rel.get(key, {})
+        tracks, artists, dz_date = deezer_tracks(links)
+        artist = field(st, "artist_name") or prev.get("artist") or profile["name"]
+        rel = {
+            "key": key,
+            "title": strip_artist(field(st, "release_name") or prev.get("title") or key, artist),
+            "artist": artist,
+            "feat": [x for x in (artists or prev.get("feat") or []) if x.lower() != artist.lower()],
+            "line": line_of(artist if "vitalis" in artist.lower() else " ".join(artists or []) or artist),
+            # дата выхода: Deezer, затем уже известная, затем дата смартлинка (у пресейва она раньше релиза)
+            "date": dz_date or prev.get("date") or field(st, "publish_date"),
+            "smartlink": sl,
+            "yandex": "https://music.yandex.ru/album/" + yid if yid else None,
+            "links": links,
+            "tracks": tracks or prev.get("tracks") or [],
+            "src": "bandlink",
+        }
+        cover = os.path.join("covers", key + ".jpg")
+        if save_img(full_img(r.get("image")) or full_img(field(st, "release_image")), os.path.join(site, cover)):
+            rel["cover"] = cover
+        elif prev.get("cover"):
+            rel["cover"] = prev["cover"]
+        releases.append(rel)
+        seen.add(key)
+
+    for k, r in old_rel.items():  # то, чего нет в BandLink, уходит в архив
+        if k not in seen:
+            r["src"] = "archive"
+            releases.append(r)
+    releases.sort(key=lambda r: (r.get("date") or "", r["key"]), reverse=True)
+
+    videos = []
+    for u in field(t, "videos", []) or []:
+        m = re.search(r"(?:youtu\.be/|v=|shorts/)([\w-]{11})", u)
+        if not m:
+            continue
+        vid = m.group(1)
+        title = None
+        try:
+            title = json.loads(get("https://www.youtube.com/oembed?format=json&url=https://youtu.be/" + vid)).get("title")
+        except Exception:
+            title = next((v.get("title") for v in old.get("videos", []) if v["id"] == vid), None)
+        thumb = os.path.join("videos", vid + ".jpg")
+        save_img("https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid, os.path.join(site, thumb))
+        title = re.sub(r"\s+", " ", title).strip() if title else None
+        videos.append({"id": vid, "title": title, "url": "https://youtu.be/" + vid, "thumb": thumb})
+
+    out = {
+        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "source": profile["bandlink"],
+        "profile": profile,
+        "releases": releases,
+        "videos": videos,
+        "upcoming": old.get("upcoming", []),
+    }
+    nb = sum(1 for r in releases if r["src"] == "bandlink")
+    same = {k: v for k, v in out.items() if k != "updated"} == {k: v for k, v in old.items() if k != "updated"}
+    if same:
+        print("Без изменений: данные совпадают с BandLink, data.json не тронут")
+        return
+    with open(data_path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    print("Готово: %d релизов из BandLink, %d в архиве, %d видео -> %s" % (nb, len(releases) - nb, len(videos), data_path))
+
+
+if __name__ == "__main__":
+    main()
