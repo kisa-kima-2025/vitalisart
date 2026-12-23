@@ -108,8 +108,9 @@ header nav a:hover{opacity:1;background:#ffffff14}
 .vlist{list-style:none;padding:0;margin:18px 0 22px;border-top:1px solid var(--line)}
 .vlist li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .vlist li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums}
-.new .plats{margin-bottom:8px}
-.soon{margin-top:28px;padding:22px 24px;border-radius:16px;background:var(--plum);color:#fff}
+.new .plats{margin-bottom:0}
+.soon:first-child{margin-top:0}
+.soon{margin-top:14px;padding:22px 24px;border-radius:16px;background:var(--plum);color:#fff}
 .soon b{font:700 22px Unbounded,sans-serif;display:block;margin:4px 0}
 .soon span{color:#cbb9d2}
 @media(max-width:820px){.new .wrap{grid-template-columns:minmax(0,1fr)}}
@@ -118,6 +119,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
   <div class="wrap">
     <div class="pair" id="new-covers"></div>
     <div id="new-info"></div>
+    <div id="new-soon"></div>
   </div>
 </section>
 
@@ -238,7 +240,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
 </style>
 <section class="listen" id="listen">
   <div class="wrap">
-    <h2>Где слушать и следить</h2>
+    <h2>Где слушать и быть в курсе</h2>
     <div class="links" id="links"></div>
     <div class="extra" id="extra"></div>
   </div>
@@ -272,6 +274,39 @@ footer .bot a{color:#ffb4a3}
     </div>
   </div>
 </footer>
+
+<style>
+/* Широкие экраны: баланс разделов. Мобильная вёрстка здесь не затрагивается */
+@media(min-width:1000px){
+.hero{padding-top:40px}
+.hero h1{font-size:clamp(80px,14svh,120px)}
+.hero p.t{max-width:50ch;margin:16px 0 24px}
+.stats{margin-top:28px}
+.art{width:clamp(300px,calc((100svh - 270px)*.8),430px)}
+.strip{margin-top:36px;padding:16px 0 18px}
+.strip img{width:84px;height:84px}
+.new .wrap{grid-template-rows:auto 1fr;row-gap:24px}
+#new-covers{grid-column:1;grid-row:1}
+#new-soon{grid-column:1;grid-row:2}
+#new-info{grid-column:2;grid-row:1/3}
+.vers{padding:72px 0}
+.vers .wrap{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);column-gap:clamp(32px,4vw,56px);align-items:start}
+.vers h2,.vers .lead{grid-column:1/-1}
+.chips{margin-top:12px}
+.chips button{min-height:40px;padding:0 14px;font-size:14px}
+.stage{margin-top:12px;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:start}
+.grid{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:36px}
+.rel .n{display:none}
+.links{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+.lk{padding:16px 14px}
+.lk b{font-size:clamp(12px,1.05vw,14px);line-height:1.3}
+.lk span{font-size:13px;line-height:1.4}
+}
+@media(min-width:1000px) and (max-width:1279px){
+.vers .wrap{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.stage{grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:24px}
+}
+</style>
 
 <script>
 {
@@ -315,8 +350,9 @@ const render = D => {
     <h2>${fresh.map(r => esc(r.title)).join(' / ')}</h2>
     <p class="lead">${esc(who(fresh[0]))} · ${pl(tr.length, 'трек', 'трека', 'треков')}</p>
     <ul class="vlist">${tr.map(([t]) => `<li><span>${esc(t.t)}</span><span>${t.d ? ft(t.d) : ''}</span></li>`).join('')}</ul>
-    <div class="plats">${fresh[0].links.map(l => `<a href="${esc(l.url)}">${esc(l.name)}</a>`).join('')}</div>
-    ${up.map(u => `<div class="soon"><span>Скоро, ${fd(u.date)}</span><b>«${esc(u.title)}»</b><span>${esc(u.artist)}</span></div>`).join('')}`;
+    <div class="plats">${fresh[0].links.map(l => `<a href="${esc(l.url)}">${esc(l.name)}</a>`).join('')}</div>`;
+  $('new-soon').hidden = !up.length;
+  $('new-soon').innerHTML = up.map(u => `<div class="soon"><span>Скоро, ${fd(u.date)}</span><b>«${esc(u.title)}»</b><span>${esc(u.artist)}</span></div>`).join('');
 
   /* Версии */
   const multi = R.filter(r => r.tracks.length > 1 && r.tracks.every(t => t.d > 0));
@@ -339,7 +375,7 @@ const render = D => {
     $('grid').innerHTML = R.filter(r => cur === 'all' || r.line === cur).map(r => {
       const n = r.tracks.length;
       const vs = n > 1 ? `<div class="v">${r.tracks.map(t => `<i>${esc(ver(t, r))}</i>`).join('')}</div>` : '';
-      return `<a class="rel" href="${esc(href(r))}"><img src="${esc(r.cover)}" alt="Обложка: ${esc(r.title)}" loading="lazy"><span class="p">${esc(r.feat && r.feat.length ? who(r) : L[r.line])}</span><h3>${esc(r.title)}</h3><span class="d">${fd(r.date)}${n > 1 ? ' · ' + pl(n,'версия','версии','версий') : ''}</span>${vs}</a>`;
+      return `<a class="rel" href="${esc(href(r))}"><img src="${esc(r.cover)}" alt="Обложка: ${esc(r.title)}" loading="lazy"><span class="p">${esc(r.feat && r.feat.length ? who(r) : L[r.line])}</span><h3>${esc(r.title)}</h3><span class="d">${fd(r.date)}${n > 1 ? `<span class="n"> · ${pl(n,'версия','версии','версий')}</span>` : ''}</span>${vs}</a>`;
     }).join('');
     $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === cur));
   };
