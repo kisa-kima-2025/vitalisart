@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitAlis</title>
+<meta name="claude:search" content="Сайт музыкального проекта VitAlis: стихи и музыка Виталия Матросова в разных жанрах. Посетитель листает дискографию с обложками, сравнивает жанровые версии песен, смотрит видео и переходит к прослушиванию на Яндекс Музыке, VK Музыке, Apple Music и других площадках. Яркая страница артиста на глубоком сливовом фоне с коралловым акцентом и живописным портретом; данные подтягиваются из BandLink.">
+<meta name="description" content="VitAlis: стихи и музыка Виталия Матросова в разных жанрах. Инди-рок, кельтская баллада, рокабилли-нуар, кантри-рейв, «веранда», этническая электроника VitAlis EDM и песни для детей VitAlis Kids.">
+<meta property="og:title" content="VitAlis: стихи и музыка Виталия Матросова">
+<meta property="og:image" content="img/painted.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120a16);--ink:light-dark(#1b1020,#f3ecf5);--mut:light-dark(#685c6e,#b5a8ba);--line:light-dark(#ebe4ee,#2d2232);--card:light-dark(#f6f1f7,#1c1222);--plum:light-dark(#2a1233,#1e0c26);--coral:#ff5b3a;--coral-ink:light-dark(#d8381a,#ff7a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(28px,4.2vw,44px)}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid currentColor}
+.btn.fill{background:var(--coral);border-color:var(--coral);color:#1b0a0a}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+section{padding:clamp(56px,8vw,96px) 0}
+.lead{color:var(--mut);max-width:62ch;font-size:17px}
+.plats{display:flex;flex-wrap:wrap;gap:6px}.plats a{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none}.plats a:hover{border-color:var(--coral)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--plum);color:#fff;border-bottom:1px solid #ffffff1f;z-index:10}
+@media(min-width:900px){header{position:sticky;top:0}}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{flex:none;font:800 22px Unbounded,sans-serif;text-decoration:none}
+header nav{display:flex;gap:4px;margin-inline-start:auto}
+header nav a{padding:10px 12px;text-decoration:none;opacity:.85;border-radius:8px;white-space:nowrap}
+header nav a:hover{opacity:1;background:#ffffff14}
+</style>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">VitAlis</a>
+    <nav class="scroll" aria-label="Разделы">
+      <a href="#new">Новое</a>
+      <a href="#versions">Версии</a>
+      <a href="#music">Дискография</a>
+      <a href="#video">Видео</a>
+      <a href="#about">Об авторе</a>
+      <a href="#listen">Слушать</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--plum);color:#fff;padding:clamp(36px,6vw,72px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero .kick{font-weight:700;color:#ffb4a3;margin:0 0 14px}
+.hero h1{font-size:clamp(56px,10vw,120px);font-weight:800;letter-spacing:-.02em}
+.hero p.t{font-size:clamp(17px,1.8vw,20px);color:#eadcef;max-width:34ch;margin:22px 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn:not(.fill){color:#fff}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px}
+.stats b{display:block;font:800 clamp(28px,3.4vw,38px) Unbounded,sans-serif;color:#fff;min-height:1.1em}
+.stats span{color:#cbb9d2;font-size:14px}
+.art{position:relative;justify-self:center;width:min(100%,430px)}
+.art img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:22px;box-shadow:0 30px 60px #0008;transform:rotate(2deg)}
+.strip{margin-top:clamp(40px,6vw,72px);padding:18px 0 22px;overflow:hidden;background:#00000026}
+.strip .row{display:flex;gap:12px;width:max-content;animation:roll 70s linear infinite}
+.strip:hover .row{animation-play-state:paused}
+.strip img{width:96px;height:96px;border-radius:10px;object-fit:cover}
+@keyframes roll{to{transform:translateX(-50%)}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{width:min(86%,380px)}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kick">Стихи и музыка Виталия Матросова</p>
+      <h1>VitAlis</h1>
+      <p class="t">Одна песня, несколько жизней. У многих треков есть версии в разных жанрах: инди-рок, кельтская баллада, рокабилли-нуар, кантри-рейв, «веранда». Выбирайте свою.</p>
+      <div class="cta">
+        <a class="btn fill" href="#new">Слушать новое</a>
+        <a class="btn" href="#versions">Сравнить версии</a>
+      </div>
+      <div class="stats">
+        <div><b id="s-rel"></b><span>релизов</span></div>
+        <div><b id="s-trk"></b><span>треков и версий</span></div>
+        <div><b>3</b><span>направления</span></div>
+      </div>
+    </div>
+    <div class="art"><img src="img/painted.jpg" alt="Виталий Матросов с гитарой у фортепиано, живописный портрет" fetchpriority="high"></div>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="row" id="strip"></div></div>
+</section>
+
+<style>
+.new .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,56px);align-items:start}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.pair a{display:block;text-decoration:none}
+.pair img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.pair small{display:block;margin-top:8px;color:var(--mut)}
+.new h2{margin:6px 0 16px}
+.date{color:var(--coral-ink);font-weight:700;margin:0}
+.vlist{list-style:none;padding:0;margin:18px 0 22px;border-top:1px solid var(--line)}
+.vlist li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.vlist li span:last-child{color:var(--mut);font-variant-numeric:tabular-nums}
+.new .plats{margin-bottom:8px}
+.soon{margin-top:28px;padding:22px 24px;border-radius:16px;background:var(--plum);color:#fff}
+.soon b{font:700 22px Unbounded,sans-serif;display:block;margin:4px 0}
+.soon span{color:#cbb9d2}
+@media(max-width:820px){.new .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="new" id="new">
+  <div class="wrap">
+    <div class="pair" id="new-covers"></div>
+    <div id="new-info"></div>
+  </div>
+</section>
+
+<style>
+.vers{background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px;align-items:center}
+.stage img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.stage h3{font-size:clamp(24px,3vw,34px);margin-bottom:6px}
+.stage .meta{color:var(--mut);margin:0 0 22px}
+.bars{display:grid;gap:14px}
+.bar .lab{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-bottom:6px}
+.bar .lab span:last-child{color:var(--mut);font-weight:500;font-variant-numeric:tabular-nums}
+.bar .trk{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
+.bar .fil{height:100%;border-radius:7px;background:var(--coral);transition:width .5s}
+.bar:first-child .fil{background:light-dark(var(--plum),#b58ac4)}
+.stage .btn{margin-top:24px}
+@media(max-width:700px){.stage{grid-template-columns:minmax(0,1fr)}.stage img{max-width:260px}}
+</style>
+<section class="vers" id="versions">
+  <div class="wrap">
+    <h2>Одна песня, разные жанры</h2>
+    <p class="lead">Выберите песню и посмотрите, в каких версиях она вышла. Длина полосы показывает длительность трека.</p>
+    <div class="chips" id="chips" role="group" aria-label="Песни"></div>
+    <div class="stage" id="stage" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.disc .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#1b0a0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:clamp(16px,2.4vw,28px)}
+.rel{text-decoration:none;display:flex;flex-direction:column}
+.rel img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;transition:transform .25s}
+.rel:hover img{transform:translateY(-4px)}
+.rel h3{font:700 16px/1.25 Unbounded,sans-serif;margin:4px 0}
+.rel .d{color:var(--mut);font-size:14px}
+.rel .v{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+.rel .v i{font-style:normal;font-size:13px;padding:2px 9px;border-radius:999px;background:var(--card)}
+.rel .p{font-size:13px;color:var(--coral-ink);font-weight:700;margin-top:10px}
+</style>
+<section class="disc" id="music">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Дискография</h2>
+        <p class="lead">Все релизы проекта, от новых к ранним. Обложка открывает страницу релиза со ссылками на все площадки.</p>
+      </div>
+      <div class="tabs" id="tabs" role="group" aria-label="Направление"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.video{background:var(--plum);color:#fff}
+.video .lead{color:#d7c6dd}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2.6vw,28px);margin-top:32px}
+.vid{text-decoration:none;display:block}
+.vid .th{position:relative;border-radius:14px;overflow:hidden;background:#000}
+.vid .th img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.9;transition:opacity .2s}
+.vid:hover .th img{opacity:1}
+.vid .th::after{content:"";position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--coral) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%231b0a0a'/%3E%3C/svg%3E") center/34px no-repeat}
+.vid p{margin:12px 0 0;font-weight:600;line-height:1.4}
+</style>
+<section class="video" id="video">
+  <div class="wrap">
+    <h2>Видео</h2>
+    <p class="lead">Живые выступления и клипы на YouTube.</p>
+    <div class="vids" id="vids"></div>
+  </div>
+</section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px}
+.about h2{margin-bottom:8px}
+.about .sub{color:var(--coral-ink);font-weight:700;margin:0 0 18px}
+.about .txt p{margin:0 0 14px;font-size:17px;max-width:62ch}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.ln{padding:16px 18px;border-radius:14px;background:var(--card);text-decoration:none;display:block}
+.ln:hover{outline:2px solid var(--coral)}
+.ln b{font:700 16px Unbounded,sans-serif;display:block}
+.ln span{color:var(--mut);font-size:14px}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about img{max-width:420px}}
+@media(max-width:520px){.lines{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about" id="about">
+  <div class="wrap">
+    <img src="img/portrait.jpg" alt="Виталий Матросов" loading="lazy">
+    <div>
+      <h2>Об авторе</h2>
+      <p class="sub" id="ab-head"></p>
+      <div class="txt" id="ab-text"></div>
+      <div class="lines" id="lines"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.listen{border-top:1px solid var(--line)}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px;margin-top:32px}
+.lk{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border:1.5px solid var(--line);border-radius:16px;text-decoration:none;min-height:92px;transition:border-color .2s}
+.lk:hover{border-color:var(--coral)}
+.lk b{font:700 18px Unbounded,sans-serif}
+.lk span{color:var(--mut);font-size:15px;overflow-wrap:anywhere}
+.extra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:clamp(40px,6vw,64px)}
+.box{padding:clamp(24px,3vw,36px);border-radius:20px;background:var(--card)}
+.box h3{font-size:clamp(22px,2.6vw,28px);margin-bottom:10px}
+.box p{margin:0 0 20px;color:var(--mut)}
+.box.hot{background:var(--coral);color:#1b0a0a}
+.box.hot p{color:#3a1408}
+@media(max-width:760px){.extra{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="listen" id="listen">
+  <div class="wrap">
+    <h2>Где слушать и следить</h2>
+    <div class="links" id="links"></div>
+    <div class="extra" id="extra"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--plum);color:#fff;padding:clamp(48px,7vw,80px) 0 32px}
+footer .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+footer h2{font-size:clamp(32px,5vw,56px);font-weight:800}
+footer p{color:#cbb9d2;max-width:40ch}
+footer dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;margin:0}
+footer dt{color:#cbb9d2}
+footer dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+footer dd a{text-decoration:none;border-bottom:1px solid #ffb4a3}
+footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding-top:20px;border-top:1px solid #ffffff1f;color:#b9a6c0;font-size:14px}
+footer .bot a{color:#ffb4a3}
+@media(max-width:760px){footer .top{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer id="contacts">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>Контакты</h2>
+        <p>Для сотрудничества, совместных релизов и вопросов о песнях пишите напрямую.</p>
+      </div>
+      <dl id="cont"></dl>
+    </div>
+    <div class="bot">
+      <span>© VitAlis, Виталий Матросов, 2026</span>
+      <span id="upd"></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const fd = s => { if (!s) return ''; const [y,m,d] = s.slice(0,10).split('-').map(Number); return d + ' ' + M[m-1] + ' ' + y; };
+const ft = n => Math.floor(n/60) + ':' + String(n%60).padStart(2,'0');
+const pl = (n, a, b, c) => n + ' ' + (n%10===1 && n%100!==11 ? a : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? b : c);
+const today = (() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); })();
+const L = {all:'Все', v:'VitAlis', e:'VitAlis EDM', k:'VitAlis Kids'};
+const LD = {v:'песни в разных жанрах', e:'этническая электроника', k:'детские песни и колыбельные'};
+const YA = {v:'https://music.yandex.ru/artist/3204489', e:'https://music.yandex.ru/artist/26380279', k:'https://music.yandex.ru/artist/26380169'};
+
+// Название версии: скобки или хвост после дефиса, если трек называется как релиз
+const base = t => t.replace(/\s*\(Neo-?[Ee]thno\)\s*$/,'').trim();
+const ver = (tr, r) => {
+  const root = r.title.split(' (')[0].toLowerCase(), t = tr.t;
+  const m = t.match(/^(.*?)\s*\(([^()]*)\)\s*$/) || t.match(/^(.*?)\s+[-–]\s+(.*)$/);
+  if (m) { const h = m[1].toLowerCase().trim(); if (h && (root.startsWith(h) || h.startsWith(root))) return m[2]; }
+  return t;
+};
+const href = r => r.smartlink || r.yandex;
+const who = r => r.artist + (r.feat && r.feat.length ? ' feat. ' + r.feat.join(', ') : '');
+
+const render = D => {
+  const R = D.releases, P = D.profile || {};
+  $('s-rel').textContent = R.length;
+  $('s-trk').textContent = R.reduce((a, r) => a + Math.max(1, r.tracks.length), 0);
+
+  /* Лента обложек */
+  const strip = R.filter(r => r.cover).map(r => `<img src="${esc(r.cover)}" alt="" loading="lazy">`).join('');
+  $('strip').innerHTML = strip + strip;
+
+  /* Новое: релизы последней даты */
+  const last = R[0].date, fresh = R.filter(r => r.date === last).slice(0, 2);
+  $('new-covers').innerHTML = fresh.map(r => `<a href="${esc(href(r))}"><img src="${esc(r.cover)}" alt="Обложка: ${esc(r.title)}"><small>${esc(r.title)}</small></a>`).join('');
+  const tr = fresh.flatMap(r => r.tracks.map(t => [t, r]));
+  const up = (D.upcoming || []).filter(u => u.date >= today);
+  $('new-info').innerHTML = `<p class="date">${fresh.length > 1 ? 'Новые релизы' : 'Новый релиз'}, ${fd(last)}</p>
+    <h2>${fresh.map(r => esc(r.title)).join(' / ')}</h2>
+    <p class="lead">${esc(who(fresh[0]))} · ${pl(tr.length, 'трек', 'трека', 'треков')}</p>
+    <ul class="vlist">${tr.map(([t]) => `<li><span>${esc(t.t)}</span><span>${t.d ? ft(t.d) : ''}</span></li>`).join('')}</ul>
+    <div class="plats">${fresh[0].links.map(l => `<a href="${esc(l.url)}">${esc(l.name)}</a>`).join('')}</div>
+    ${up.map(u => `<div class="soon"><span>Скоро, ${fd(u.date)}</span><b>«${esc(u.title)}»</b><span>${esc(u.artist)}</span></div>`).join('')}`;
+
+  /* Версии */
+  const multi = R.filter(r => r.tracks.length > 1 && r.tracks.every(t => t.d > 0));
+  const max = Math.max(...multi.flatMap(r => r.tracks.map(t => t.d)));
+  let sel = (multi.find(r => /Пустота/.test(r.title)) || multi[0]).key;
+  const drawStage = () => {
+    const r = multi.find(x => x.key === sel);
+    $('stage').innerHTML = `<img src="${esc(r.cover)}" alt="Обложка: ${esc(r.title)}"><div><h3>${esc(r.title)}</h3><p class="meta">${esc(L[r.line])} · ${fd(r.date)} · ${pl(r.tracks.length,'версия','версии','версий')}</p><div class="bars">${
+      r.tracks.map(t => `<div class="bar"><div class="lab"><span>${esc(ver(t, r))}</span><span>${ft(t.d)}</span></div><div class="trk"><div class="fil" style="width:${(t.d/max*100).toFixed(1)}%"></div></div></div>`).join('')
+    }</div><a class="btn fill" href="${esc(href(r))}">Слушать все версии</a></div>`;
+    $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === sel));
+  };
+  $('chips').innerHTML = multi.map(r => `<button type="button" data-k="${esc(r.key)}">${esc(base(r.title))}</button>`).join('');
+  $('chips').onclick = e => { const b = e.target.closest('button'); if (b) { sel = b.dataset.k; drawStage(); } };
+  drawStage();
+
+  /* Дискография */
+  let cur = 'all';
+  const drawGrid = () => {
+    $('grid').innerHTML = R.filter(r => cur === 'all' || r.line === cur).map(r => {
+      const n = r.tracks.length;
+      const vs = n > 1 ? `<div class="v">${r.tracks.map(t => `<i>${esc(ver(t, r))}</i>`).join('')}</div>` : '';
+      return `<a class="rel" href="${esc(href(r))}"><img src="${esc(r.cover)}" alt="Обложка: ${esc(r.title)}" loading="lazy"><span class="p">${esc(r.feat && r.feat.length ? who(r) : L[r.line])}</span><h3>${esc(r.title)}</h3><span class="d">${fd(r.date)}${n > 1 ? ' · ' + pl(n,'версия','версии','версий') : ''}</span>${vs}</a>`;
+    }).join('');
+    $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === cur));
+  };
+  $('tabs').innerHTML = Object.keys(L).map(k => `<button type="button" data-k="${k}">${L[k]}</button>`).join('');
+  $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.k; drawGrid(); } };
+  drawGrid();
+
+  /* Видео */
+  const V = D.videos || [];
+  $('video').hidden = !V.length;
+  $('vids').innerHTML = V.map(v => `<a class="vid" href="${esc(v.url)}"><div class="th"><img src="${esc(v.thumb)}" alt="" loading="lazy"></div><p>${esc(v.title || 'Видео на YouTube')}</p></a>`).join('');
+
+  /* Об авторе */
+  $('ab-head').textContent = P.header || '';
+  $('ab-text').innerHTML = String(P.text || '').split(/\n+/).filter(Boolean).map(p => `<p>${esc(p.trim())}</p>`).join('');
+  $('lines').innerHTML = ['v','e','k'].map(k => `<a class="ln" href="${YA[k]}"><b>${L[k]}</b><span>${LD[k]} · ${pl(R.filter(r => r.line === k).length,'релиз','релиза','релизов')}</span></a>`).join('');
+
+  /* Где слушать */
+  const sub = u => { const p = u.replace(/^https?:\/\/[^/]+/,'').split('/').filter(Boolean).pop() || ''; return /^\d*$/.test(p) ? 'Все релизы' : p.replace(/^channel_/,''); };
+  const OL = (P.official || []).concat(P.bandlink ? [{name:'BandLink', url:P.bandlink}] : []);
+  $('links').innerHTML = OL.map(l => `<a class="lk" href="${esc(l.url)}"><b>${esc(l.name)}</b><span>${esc(sub(l.url))}</span></a>`).join('');
+  const DESC = {Doobrava:'Партнёрский проект: две «о» в названии, два человека из двух стран и два взгляда на музыку и жизнь.'};
+  $('extra').innerHTML = (P.donate || []).slice(0,1).map(u => `<div class="box hot"><h3>Поддержать проект</h3><p>Если песни отзываются, поддержите выход новых релизов.</p><a class="btn" href="${esc(u)}">Поддержать на ${esc(/boosty/.test(u) ? 'Boosty' : new URL(u).hostname)}</a></div>`).join('') +
+    (P.partners || []).map(p => `<div class="box"><h3>${esc(p.name)}</h3><p>${esc(DESC[p.name] || 'Партнёрский проект.')}</p><a class="btn" href="${esc(p.url)}">Слушать ${esc(p.name)}</a></div>`).join('');
+
+  /* Контакты */
+  const C = P.contacts || {};
+  const ph = C.phone ? '+' + C.phone.replace(/^(\d)(\d{3})(\d{3})(\d{2})(\d{2})$/, '$1 $2 $3-$4-$5') : '';
+  $('cont').innerHTML = (C.telegram ? `<dt>Telegram</dt><dd><a href="https://t.me/${esc(C.telegram)}">@${esc(C.telegram)}</a></dd>` : '') +
+    (C.email ? `<dt>Почта</dt><dd><a href="mailto:${esc(C.email)}">${esc(C.email)}</a></dd>` : '') +
+    (C.phone ? `<dt>Телефон</dt><dd><a href="tel:+${esc(C.phone)}">${esc(ph)}</a></dd>` : '');
+  $('upd').innerHTML = `Данные из <a href="${esc(D.source)}">BandLink</a>, обновлено ${(d => d.getDate() + ' ' + M[d.getMonth()] + ' ' + d.getFullYear())(new Date(D.updated))}`;
+};
+
+fetch('data.json', {cache: 'no-cache'})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(e => { $('new-info').innerHTML = '<p class="lead">Не удалось загрузить данные. Обновите страницу.</p>'; console.error(e); });
+}
+</script>
+</body>
+</html>

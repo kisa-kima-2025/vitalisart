@@ -1,0 +1,1223 @@
+{
+ "updated": "2026-12-23T22:45:50Z",
+ "source": "https://band.link/vitalis",
+ "profile": {
+  "name": "VitAlis",
+  "header": "Умная музыка здесь",
+  "text": "VitAlis - cтихи и музыка Виталия Матросова в разных жанрах: инди-рок, кельтская баллада, рокабилли-нуар, кантри-рейв, акустика «веранды» и разные музыкальные эксперименты. У многих песен несколько версий, и каждая история звучит по-своему. \nДетские песни и колыбельные выходят под лейблом VitAlis Kids, этническая электроника – под VitAlis EDM.",
+  "contacts": {
+   "telegram": "VitHybrid",
+   "email": "vitalis.musics@gmail.com",
+   "phone": "79657058433"
+  },
+  "donate": [
+   "https://boosty.to/vitmatrosov/donate"
+  ],
+  "partners": [
+   {
+    "name": "Doobrava",
+    "url": "https://band.link/doobrava",
+    "group": null
+   }
+  ],
+  "official": [
+   {
+    "name": "Яндекс Музыка",
+    "url": "https://music.yandex.ru/artist/3204489"
+   },
+   {
+    "name": "ВКонтакте",
+    "url": "https://vk.ru/vitalismusic"
+   },
+   {
+    "name": "Telegram",
+    "url": "https://t.me/AIArtVit"
+   },
+   {
+    "name": "YouTube",
+    "url": "https://www.youtube.com/@vitmatrosov"
+   },
+   {
+    "name": "Instagram",
+    "url": "https://www.instagram.com/vit_matrosov/"
+   },
+   {
+    "name": "MAX",
+    "url": "https://max.ru/channel_VitAlis"
+   }
+  ],
+  "bandlink": "https://band.link/vitalis"
+ },
+ "releases": [
+  {
+   "key": "45692526",
+   "title": "Bess Insomnia",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-12-23",
+   "smartlink": "https://band.link/bessinsomnia",
+   "yandex": "https://music.yandex.ru/album/45692526",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/45692526"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/45692526"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/4gviL"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/bess-insomnia-single/6851171996"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1176365291"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54619538&action_name=open-release&id=54619538"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Bess Insomnia (Alis Indie Acoustic)",
+     "d": 288
+    },
+    {
+     "t": "Bess Insomnia (Alis Bedroom Rock)",
+     "d": 305
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/45692526.jpg"
+  },
+  {
+   "key": "45691100",
+   "title": "Бес Сонница",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-12-23",
+   "smartlink": "https://band.link/bessonia",
+   "yandex": "https://music.yandex.ru/album/45691100",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/45691100"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/45691100"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/njqRf"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%B1%D0%B5%D1%81-%D1%81%D0%BE%D0%BD%D0%BD%D0%B8%D1%86%D0%B0-single/6851149982"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1176322781"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54619420&action_name=open-release&id=54619420"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Бес Сонница (Indie Celtic)",
+     "d": 293
+    },
+    {
+     "t": "Бес Сонница (Bedroom Rock)",
+     "d": 315
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/45691100.jpg"
+  },
+  {
+   "key": "45647998",
+   "title": "Я иду тебя искать",
+   "artist": "Yura Dail",
+   "feat": [
+    "VitAlis EDM"
+   ],
+   "line": "e",
+   "date": "2026-12-21",
+   "smartlink": "https://band.link/igofindyou",
+   "yandex": "https://music.yandex.ru/album/45647998",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/45647998"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/45647998"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/70Yyu"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D1%8F-%D0%B8%D0%B4%D1%83-%D1%82%D0%B5%D0%B1%D1%8F-%D0%B8%D1%81%D0%BA%D0%B0%D1%82%D1%8C-feat-vitalis-edm-single/6850239121"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1174797481"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54584415&action_name=open-release&id=54584415"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/3FBYDNQqJksnHCzX7V1V3I"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Я иду тебя искать (Latin Pop House)",
+     "d": 216
+    },
+    {
+     "t": "Я иду тебя искать (Minimal)",
+     "d": 202
+    },
+    {
+     "t": "Я иду тебя искать (Sun House)",
+     "d": 193
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/45647998.jpg"
+  },
+  {
+   "key": "45593548",
+   "title": "Shamisen Soya (Various)",
+   "artist": "VitAlis EDM",
+   "feat": [],
+   "line": "e",
+   "date": "2026-12-17",
+   "smartlink": "https://band.link/shamsoya",
+   "yandex": "https://music.yandex.ru/album/45593548",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/45593548"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/45593548"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/s0wIU"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/shamisen-soya-various-ep/6848643676"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1172105882"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54521100&action_name=open-release&id=54521100"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/6ypEIGGrgviJ0D73RjKB4y"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Shamisen Vologda",
+     "d": 188
+    },
+    {
+     "t": "Shamisen Garage (Alis Shibuya)",
+     "d": 224
+    },
+    {
+     "t": "Shamisen Soya (Afro House)",
+     "d": 281
+    },
+    {
+     "t": "Shamisen Soya (Fuji Hard)",
+     "d": 196
+    },
+    {
+     "t": "Shamisen Soya (Tsugaru Hoedown)",
+     "d": 239
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/45593548.jpg"
+  },
+  {
+   "key": "45593076",
+   "title": "Farideh & Negin (Neo-Ethno)",
+   "artist": "VitAlis EDM",
+   "feat": [],
+   "line": "e",
+   "date": "2026-12-17",
+   "smartlink": "https://band.link/farneg",
+   "yandex": "https://music.yandex.ru/album/45593076",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/45593076"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/45593076"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/U8L49"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/farideh-negin-neo-ethno-single/6848640239"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1172100412"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54521080&action_name=open-release&id=54521080"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/2nfWRGdXYuqOaniC8gi2DI"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Farideh & Negin (Liquid Jungle)",
+     "d": 272
+    },
+    {
+     "t": "Farideh & Negin (Afro House)",
+     "d": 273
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/45593076.jpg"
+  },
+  {
+   "key": "45392578",
+   "title": "Shamisen Soya",
+   "artist": "VitAlis EDM",
+   "feat": [],
+   "line": "e",
+   "date": "2026-12-07",
+   "smartlink": "https://band.link/shasoya",
+   "yandex": "https://music.yandex.ru/album/45392578",
+   "links": [
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/shamisen-soya-neo-ethno-single/6843906967"
+    },
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/45392578"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/45392578"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/5bl3bK4LzqjiC4VvNym4SV"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/HsHWz"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Shamisen Soya (Alis Brazilian Ethno)",
+     "d": 184
+    },
+    {
+     "t": "Shamisen Soya (Alis Brazilian Funk)",
+     "d": 206
+    },
+    {
+     "t": "Shamisen Soya (Alis Brazilian Drama)",
+     "d": 216
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/45392578.jpg"
+  },
+  {
+   "key": "45391070",
+   "title": "Shamisen (Neo-Ethno)",
+   "artist": "VitAlis EDM",
+   "feat": [],
+   "line": "e",
+   "date": "2026-12-07",
+   "smartlink": "https://band.link/shamisen",
+   "yandex": "https://music.yandex.ru/album/45391070",
+   "links": [
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/shamisen-neo-ethno-single/6843902114"
+    },
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/45391070"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/45391070"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/5XmLwrbcAcDaKSoCU14MKs"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/MuStt"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Shamisen (Alis Rave-Rock)",
+     "d": 242
+    },
+    {
+     "t": "Shamisen (Alis Rave)",
+     "d": 232
+    },
+    {
+     "t": "Shamisen (Alis Neo-Edo)",
+     "d": 242
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/45391070.jpg"
+  },
+  {
+   "key": "45309836",
+   "title": "Maori Haka Vit",
+   "artist": "VitAlis EDM",
+   "feat": [],
+   "line": "e",
+   "date": "2026-12-02",
+   "smartlink": "https://band.link/maorihaka",
+   "yandex": "https://music.yandex.ru/album/45309836",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/45309836"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/45309836"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/JLltA"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/maori-haka-vit-neo-ethno-single/6841865892"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/47ZNjndXq8Z51upHC3a9lk"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1160600371"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54241800&action_name=open-release&id=54241800"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Maori Haka (Alis Taya Jungle)",
+     "d": 246
+    },
+    {
+     "t": "Maori Haka (Alis Techstep)",
+     "d": 239
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/45309836.jpg"
+  },
+  {
+   "key": "44955143",
+   "title": "Qawwali Vit (Neo-ethno)",
+   "artist": "VitAlis EDM",
+   "feat": [],
+   "line": "e",
+   "date": "2026-11-28",
+   "smartlink": "https://band.link/qawwali",
+   "yandex": "https://music.yandex.ru/album/44955143",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/44955143"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/44955143"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/mOLeS"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/qawwali-vit-neo-ethno-single/6833830803"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/4VylQLflKq5uNJJjambFNw"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1144912151"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/53918782&action_name=open-release&id=53918782"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Qawwali Vit (Neo Techno-rave)",
+     "d": 275
+    },
+    {
+     "t": "Qawwali Vit (Neo-ethno Techno-rave)",
+     "d": 270
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/44955143.jpg"
+  },
+  {
+   "key": "44920633",
+   "title": "Правда",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-11-27",
+   "smartlink": "https://band.link/pravdato",
+   "yandex": "https://music.yandex.ru/album/44920633",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/44920633"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/44920633"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/qw83s"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%BF%D1%80%D0%B0%D0%B2%D0%B4%D0%B0-single/6832980518"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/2i6JUwFpR3dQrjobhR6uiY"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Правда (Indie Noir-beat)",
+     "d": 263
+    },
+    {
+     "t": "Правда (Noir-beat)",
+     "d": 278
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/44920633.jpg"
+  },
+  {
+   "key": "44877783",
+   "title": "Женщина Твоего Завтра",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-11-21",
+   "smartlink": "https://band.link/womanto",
+   "yandex": "https://music.yandex.ru/album/44877783",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/44877783"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/44877783"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/Pktrt"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/0IK2C3sbmoRgbsv0qLzEGo"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD%D0%B0-%D1%82%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE-%D0%B7%D0%B0%D0%B2%D1%82%D1%80%D0%B0-single/6831905897?app=music"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1140996391"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/53834757&action_name=open-release&id=53834757"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Женщина твоего завтра (Регги)",
+     "d": 253
+    },
+    {
+     "t": "Женщина твоего завтра (Веранда)",
+     "d": 254
+    },
+    {
+     "t": "Женщина твоего завтра (Инди-кельт)",
+     "d": 281
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/44877783.jpg"
+  },
+  {
+   "key": "44824570",
+   "title": "Пустота",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-11-14",
+   "smartlink": null,
+   "yandex": "https://music.yandex.ru/album/44824570",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/44824570"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Пустота (Rockabilly-noir)",
+     "d": 242
+    },
+    {
+     "t": "Пустота (Country Rave)",
+     "d": 255
+    },
+    {
+     "t": "Пустота (Deep Country Rave)",
+     "d": 264
+    }
+   ],
+   "cover": "covers/44824570.jpg",
+   "src": "archive"
+  },
+  {
+   "key": "44778507",
+   "title": "Нормально (Акустика)",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-11-08",
+   "smartlink": "https://band.link/normavit",
+   "yandex": "https://music.yandex.ru/album/44778507",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/44778507"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/44778507"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/2rT3YoZ1wwR8uppIe0NfUU"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D0%B0%D0%BA%D1%83%D1%81%D1%82%D0%B8%D0%BA%D0%B0-single/6829696312"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/67ndd"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Нормально (Акустика)",
+     "d": 234
+    },
+    {
+     "t": "Нормально (Инди)",
+     "d": 213
+    },
+    {
+     "t": "Нормально (Акустика Инди)",
+     "d": 234
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/44778507.jpg"
+  },
+  {
+   "key": "44778481",
+   "title": "ДНК",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-11-07",
+   "smartlink": "https://band.link/ravedna",
+   "yandex": "https://music.yandex.ru/album/44778481",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/44778481"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/44778481"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%B4%D0%BD%D0%BA-single/6829696317"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/OaYXX"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/6zpGyfZ3D47beYfMnz0spL"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "ДНК",
+     "d": 223
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/44778481.jpg"
+  },
+  {
+   "key": "44778464",
+   "title": "Нормально",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-11-06",
+   "smartlink": "https://band.link/normvit",
+   "yandex": "https://music.yandex.ru/album/44778464",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/44778464"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/44778464"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/6ZGVKhdLqXfYLdx5Ia5KAB"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-single/6829695281"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/uZ69I"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Нормально",
+     "d": 244
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/44778464.jpg"
+  },
+  {
+   "key": "44014814",
+   "title": "Всё в Твоей Голове",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-10-08",
+   "smartlink": "https://band.link/vvtgpre",
+   "yandex": "https://music.yandex.ru/album/44014814",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/44014814"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/44014814"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%B2%D1%81%D1%91-%D0%B2-%D1%82%D0%B2%D0%BE%D0%B5%D0%B9-%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%B5-single/6815550475"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/oPVu6"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/2YknikJtSQXfmUeBfygaJA"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Всё в Твоей Голове",
+     "d": 265
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/44014814.jpg"
+  },
+  {
+   "key": "44020671",
+   "title": "Значение Слова Да",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-10-06",
+   "smartlink": "https://band.link/slovoda",
+   "yandex": "https://music.yandex.ru/album/44020671",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/44020671"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/44020671"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/dPFrD"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0-%D0%B4%D0%B0-single/6815623559"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/4tAQo8lVZYVVVJHdZvtTpF"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Значение Слова Да (Таверна)",
+     "d": 275
+    },
+    {
+     "t": "Значение Слова Да (Акустика Баллада)",
+     "d": 254
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/44020671.jpg"
+  },
+  {
+   "key": "43976743",
+   "title": "Слепой Портретист",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-10-03",
+   "smartlink": "https://band.link/portraitist",
+   "yandex": "https://music.yandex.ru/album/43976743",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43976743"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/43976743"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/NwuDm"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D1%81%D0%BB%D0%B5%D0%BF%D0%BE%D0%B9-%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%D0%B8%D1%81%D1%82-single/6814719656"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/0Z2pqzEcLACyfOrpwRiPkX"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Слепой Портретист (Indie)",
+     "d": 325
+    },
+    {
+     "t": "Слепой Портретист (Acoustic)",
+     "d": 334
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/43976743.jpg"
+  },
+  {
+   "key": "43907313",
+   "title": "Плацебо",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-10-01",
+   "smartlink": null,
+   "yandex": "https://music.yandex.ru/album/43907313",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43907313"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Плацебо (Акустика)",
+     "d": 240
+    },
+    {
+     "t": "Плацебо (Indie Celtic)",
+     "d": 239
+    },
+    {
+     "t": "Плацебо (Celtic)",
+     "d": 275
+    }
+   ],
+   "cover": "covers/43907313.jpg",
+   "src": "archive"
+  },
+  {
+   "key": "43909097",
+   "title": "Маша",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-09-10",
+   "smartlink": null,
+   "yandex": "https://music.yandex.ru/album/43909097",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43909097"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Маша",
+     "d": 205
+    }
+   ],
+   "cover": "covers/43909097.jpg",
+   "src": "archive"
+  },
+  {
+   "key": "43540926",
+   "title": "Миша (колыбельная)",
+   "artist": "VitAlis Kids",
+   "feat": [],
+   "line": "k",
+   "date": "2026-08-14",
+   "smartlink": null,
+   "yandex": "https://music.yandex.ru/album/43540926",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43540926"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Миша (колыбельная)",
+     "d": 0
+    }
+   ],
+   "cover": "covers/43540926.jpg",
+   "src": "archive"
+  },
+  {
+   "key": "43265400",
+   "title": "Давайте Завяжем",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-07-27",
+   "smartlink": null,
+   "yandex": "https://music.yandex.ru/album/43265400",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43265400"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Давайте Завяжем (2 m)",
+     "d": 217
+    },
+    {
+     "t": "Давайте Завяжем (4 fem mix m)",
+     "d": 220
+    }
+   ],
+   "cover": "covers/43265400.jpg",
+   "src": "archive"
+  },
+  {
+   "key": "43262697",
+   "title": "Gnawa (Neo-Ethno)",
+   "artist": "VitAlis EDM",
+   "feat": [],
+   "line": "e",
+   "date": "2026-07-27",
+   "smartlink": "https://band.link/gnawa",
+   "yandex": "https://music.yandex.ru/album/43262697",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43262697"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/QMKRT"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/43262697"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52017002&action_name=open-release&id=52017002"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/2FwMKU6qYp4n2QiLaNR0do"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/gnawa-neo-ethno-single/6797502285"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1039262862"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Gnawa (Neo-Ethno)",
+     "d": 292
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/43262697.jpg"
+  },
+  {
+   "key": "43262340",
+   "title": "Просто рядом",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-07-27",
+   "smartlink": "https://band.link/proryadom",
+   "yandex": "https://music.yandex.ru/album/43262340",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43262340"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/0V0G6"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/43262340"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52016987&action_name=open-release&id=52016987"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1039136462"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/6nXmLQ1BlqjT3ophwlPRaM"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%BF%D1%80%D0%BE%D1%81%D1%82%D0%BE-%D1%80%D1%8F%D0%B4%D0%BE%D0%BC-single/6797480613"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Просто рядом - indie fusion",
+     "d": 260
+    },
+    {
+     "t": "Просто рядом - indie",
+     "d": 262
+    },
+    {
+     "t": "Просто рядом - веранда",
+     "d": 214
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/43262340.jpg"
+  },
+  {
+   "key": "43262321",
+   "title": "Мы котэ",
+   "artist": "VitAlis Kids",
+   "feat": [],
+   "line": "k",
+   "date": "2026-07-27",
+   "smartlink": "https://band.link/my_cot",
+   "yandex": "https://music.yandex.ru/album/43262321",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43262321"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/mK0We"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/43262321"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52018926&action_name=open-release&id=52018926"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/5U3zjZQF1hYyb7Vf1Iie84"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1039182442"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%BC%D1%8B-%D0%BA%D0%BE%D1%82%D1%8D-single/6797498008"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Мы котэ",
+     "d": 231
+    }
+   ],
+   "src": "bandlink",
+   "cover": "covers/43262321.jpg"
+  },
+  {
+   "key": "43256116",
+   "title": "War Is Evil",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-07-27",
+   "smartlink": null,
+   "yandex": "https://music.yandex.ru/album/43256116",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43256116"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "War Is Evil",
+     "d": 234
+    }
+   ],
+   "cover": "covers/43256116.jpg",
+   "src": "archive"
+  }
+ ],
+ "videos": [
+  {
+   "id": "1hCQJFNs07c",
+   "title": "Виталий Матросов - «Последняя песня старого лирника» @ Фестиваль «Молодость как песня»",
+   "url": "https://youtu.be/1hCQJFNs07c",
+   "thumb": "videos/1hCQJFNs07c.jpg"
+  },
+  {
+   "id": "12qL4wJoDEM",
+   "title": "Виталий Матросов @ МЭШДОМ - Леди в черном (Юрай Хип), Метель (ДДТ), 2023",
+   "url": "https://youtu.be/12qL4wJoDEM",
+   "thumb": "videos/12qL4wJoDEM.jpg"
+  },
+  {
+   "id": "TtalVl0-px8",
+   "title": "Виталий Матросов - Настоящий (2026, Vit & AI)",
+   "url": "https://youtu.be/TtalVl0-px8",
+   "thumb": "videos/TtalVl0-px8.jpg"
+  }
+ ],
+ "upcoming": [
+  {
+   "title": "Водка",
+   "artist": "Компенсатор и Vitalis",
+   "date": "2027-01-12",
+   "url": "https://music.yandex.ru/artist/3204489"
+  }
+ ]
+}
