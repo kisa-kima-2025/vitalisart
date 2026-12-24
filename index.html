@@ -10,7 +10,7 @@
 <meta property="og:image" content="img/painted.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Cormorant:wght@700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#120a16);--ink:light-dark(#1b1020,#f3ecf5);--mut:light-dark(#685c6e,#b5a8ba);--line:light-dark(#ebe4ee,#2d2232);--card:light-dark(#f6f1f7,#1c1222);--plum:light-dark(#2a1233,#1e0c26);--coral:#ff5b3a;--coral-ink:light-dark(#d8381a,#ff7a5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -50,6 +50,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
       <a href="#music">Дискография</a>
       <a href="#video">Видео</a>
       <a href="#about">Об авторе</a>
+      <a href="#vau">VAU</a>
       <a href="#listen">Слушать</a>
       <a href="#contacts">Контакты</a>
     </nav>
@@ -220,6 +221,44 @@ header nav a:hover{opacity:1;background:#ffffff14}
       <p class="sub" id="ab-head"></p>
       <div class="txt" id="ab-text"></div>
       <div class="lines" id="lines"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.vau{background:#0a0f33;color:#fff;padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,76px);text-align:center}
+.vau h2 img{width:min(100%,1194px);height:auto;aspect-ratio:1194/440;object-fit:cover;margin:0 auto;-webkit-mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 14%,#000 84%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 14%,#000 86%,#0000),linear-gradient(#0000,#000 14%,#000 84%,#0000);mask-composite:intersect}
+.vau .tag{font:700 clamp(26px,3.4vw,42px)/1.2 Cormorant,Georgia,serif;color:#f6c98f;margin:12px 0 0;text-wrap:balance}
+.vau .cards{display:grid;gap:16px;max-width:560px;margin:32px auto 0}
+@media(min-width:900px){.vau .cards{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1100px}}
+.vc{display:flex;flex-direction:column;align-items:center;padding:24px 20px;border-radius:18px;background:#141b4d;border:1px solid #f6c98f55}
+.vc h3{font:700 30px/1.1 Cormorant,Georgia,serif;color:#f6c98f}
+.vc p{margin:8px 0 18px;text-wrap:balance;color:#d3d8f5}
+.vc .go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:auto}
+.vc .go a{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:#f6c98f;color:#1a1233;font-weight:700;text-decoration:none}
+.vc .go a:hover{background:#ffdfb5}
+@media(max-width:760px){.vau .wrap{padding:0}.vau h2 img{aspect-ratio:1.8}.vau .tag{padding:0 16px}.vau .cards{padding:0 16px}}
+</style>
+<section class="vau" id="vau">
+  <div class="wrap">
+    <h2><img src="img/vau.jpg" alt="VAU, VitAlis Universe" width="1194" height="440" loading="lazy"></h2>
+    <p class="tag">Творчество, мысли, идеи Вита</p>
+    <div class="cards">
+      <div class="vc">
+        <h3>Арт проекты</h3>
+        <p>Мир VitAlis и музыка Вита</p>
+        <div class="go"><a href="https://t.me/AIArtVit" target="_blank" rel="noopener" aria-label="Арт проекты в Telegram">Telegram</a><a href="https://max.ru/channel_VitAlis" target="_blank" rel="noopener" aria-label="Арт проекты в MAX">MAX</a></div>
+      </div>
+      <div class="vc">
+        <h3>Мысли</h3>
+        <p>Мысли вслух, методология, концепты, работа с ИИ</p>
+        <div class="go"><a href="https://t.me/HyMenAct" target="_blank" rel="noopener" aria-label="Мысли в Telegram">Telegram</a><a href="https://max.ru/channel_mvit" target="_blank" rel="noopener" aria-label="Мысли в MAX">MAX</a></div>
+      </div>
+      <div class="vc">
+        <h3>Юмор</h3>
+        <p>Юмор, шутки, истории</p>
+        <div class="go"><a href="https://t.me/vitadot" target="_blank" rel="noopener" aria-label="Юмор в Telegram">Telegram</a><a href="https://max.ru/channel_vitadot" target="_blank" rel="noopener" aria-label="Юмор в MAX">MAX</a></div>
+      </div>
     </div>
   </div>
 </section>
