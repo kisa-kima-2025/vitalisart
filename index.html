@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Виталий Матросов | Творчество</title>
 <meta name="claude:search" content="Сайт музыкального проекта VitAlis: стихи и музыка Виталия Матросова в разных жанрах. Посетитель листает дискографию с обложками, сравнивает жанровые версии песен, смотрит видео и переходит к прослушиванию на Яндекс Музыке, VK Музыке, Apple Music и других площадках. Яркая страница артиста на глубоком сливовом фоне с коралловым акцентом и живописным портретом; данные подтягиваются из BandLink.">
-<meta name="description" content="VitAlis: стихи и музыка Виталия Матросова в разных жанрах. Инди-рок, кельтская баллада, рокабилли-нуар, кантри-рейв, «веранда», этническая электроника VitAlis EDM и песни для детей VitAlis Kids.">
+<meta name="description" content="Арт проект VitAlis: стихи и музыка Виталия Матросова в разных жанрах, а ещё VAU: творчество, мысли, идеи Вита.">
 <meta property="og:title" content="Виталий Матросов | Творчество">
-<meta property="og:image" content="img/painted.jpg">
+<meta property="og:description" content="Арт проект VitAlis: стихи и музыка Виталия Матросова в разных жанрах, а ещё VAU: творчество, мысли, идеи Вита.">
+<meta property="og:url" content="https://vitalisart.ru/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vitalisart.ru/img/painted.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Cormorant:wght@700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
@@ -310,6 +313,7 @@ footer .bot a{color:#ffb4a3}
     </div>
     <div class="bot">
       <span>© VitAlis, Виталий Матросов, 2026</span>
+      <a href="privacy.html">Данные и cookie</a>
       <span id="upd"></span>
     </div>
   </div>
@@ -456,5 +460,6 @@ fetch('data.json', {cache: 'no-cache'})
   .catch(e => { $('new-info').innerHTML = '<p class="lead">Не удалось загрузить данные. Обновите страницу.</p>'; console.error(e); });
 }
 </script>
+<script src="metrika.js"></script>
 </body>
 </html>

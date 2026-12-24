@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Данные и cookie | Виталий Матросов</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;background:light-dark(#fff,#120a16);color:light-dark(#1b1020,#f3ecf5);font:17px/1.6 Manrope,system-ui,sans-serif}
+header{background:#2a1233}header a{display:block;max-width:760px;margin:0 auto;padding:16px 20px;color:#fff;font:800 22px 'Exo 2',sans-serif;text-decoration:none}
+main{max-width:760px;margin:0 auto;padding:40px 20px 140px}
+h1,h2{font-family:'Exo 2',sans-serif;line-height:1.1}h1{font-size:clamp(32px,6vw,44px);margin:0 0 20px}h2{font-size:24px;margin:36px 0 8px}
+p{margin:0 0 12px}a{color:light-dark(#c22f14,#ff7a5c)}li{margin-bottom:6px}
+button{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:700 16px Manrope,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<header><a href="./">VitAlis</a></header>
+<main>
+<h1>Данные и cookie</h1>
+<p>Сайт vitalisart.ru ведёт Виталий Матросов. На сайте нет регистрации и форм, имя и контакты посетителей здесь не спрашивают.</p>
+<h2>Статистика посещений</h2>
+<p>Если вы нажали «Разрешить», включается Яндекс Метрика, сервис компании «Яндекс». Она сохраняет в браузере cookie и собирает:</p>
+<ul>
+<li>какие страницы и ссылки вы открывали и сколько времени провели на сайте;</li>
+<li>откуда вы пришли на сайт;</li>
+<li>тип устройства, браузер, размер экрана и язык;</li>
+<li>IP-адрес и примерный регион.</li>
+</ul>
+<p>Это нужно, чтобы понимать, сколько людей заходит на сайт и что им интересно. Вебвизор, то есть запись действий на странице, в коде сайта выключен.</p>
+<p>Данные обрабатывает «Яндекс» по своей <a href="https://yandex.ru/legal/confidential/">политике конфиденциальности</a>. Если вы нажали «Отказаться», Метрика не загружается. На работу сайта это не влияет.</p>
+<h2>Ваш выбор</h2>
+<p id="now">Выбор пока не сделан.</p>
+<p><button type="button" id="again">Изменить выбор</button></p>
+<h2>Технические данные</h2>
+<p>Ваш ответ на вопрос о статистике хранится только в вашем браузере. Сайт размещён на GitHub Pages, шрифты загружаются с серверов Google. Как и при открытии любой страницы, эти сервисы получают ваш IP-адрес.</p>
+<p>Ссылки на музыкальные площадки, соцсети и мессенджеры ведут на другие сайты, там действуют их правила.</p>
+<h2>Вопросы</h2>
+<p>Напишите на <a href="mailto:vitalis.musics@gmail.com">vitalis.musics@gmail.com</a>.</p>
+</main>
+<script src="metrika.js"></script>
+<script>
+const show = () => { const v = vitMetrika.get(); document.getElementById('now').textContent = v === 'yes' ? 'Сейчас статистика разрешена.' : v === 'no' ? 'Сейчас статистика отключена.' : 'Выбор пока не сделан.'; };
+show();
+document.addEventListener('vit-choice', show);
+document.getElementById('again').onclick = () => vitMetrika.reset();
+</script>
+</body>
+</html>
