@@ -129,7 +129,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
 </section>
 
 <style>
-.vers{background:var(--card)}
+.vers{background:var(--card);padding-top:32px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -332,7 +332,7 @@ footer .bot a{color:#ffb4a3}
 #new-covers{grid-column:1;grid-row:1}
 #new-soon{grid-column:1;grid-row:2}
 #new-info{grid-column:2;grid-row:1/3}
-.vers{padding:72px 0}
+.vers{padding:36px 0 72px}
 .vers .wrap{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);column-gap:clamp(32px,4vw,56px);align-items:start}
 .vers h2,.vers .lead{grid-column:1/-1}
 .chips{margin-top:12px}
@@ -400,7 +400,7 @@ const render = D => {
   /* Версии */
   const multi = R.filter(r => r.tracks.length > 1 && r.tracks.every(t => t.d > 0));
   const max = Math.max(...multi.flatMap(r => r.tracks.map(t => t.d)));
-  let sel = (multi.find(r => /Пустота/.test(r.title)) || multi[0]).key;
+  let sel = (multi[4] || multi[0]).key;
   const drawStage = () => {
     const r = multi.find(x => x.key === sel);
     $('stage').innerHTML = `<img src="${esc(r.cover)}" alt="Обложка: ${esc(r.title)}"><div><h3>${esc(r.title)}</h3><p class="meta">${esc(L[r.line])} · ${fd(r.date)} · ${pl(r.tracks.length,'версия','версии','версий')}</p><div class="bars">${
