@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:37:39Z",
+ "updated": "2026-12-24T01:54:59Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -330,10 +330,6 @@
    "yandex": "https://music.yandex.ru/album/45392578",
    "links": [
     {
-     "name": "Apple Music",
-     "url": "https://music.apple.com/us/album/shamisen-soya-neo-ethno-single/6843906967?app=music"
-    },
-    {
      "name": "Яндекс Музыка",
      "url": "https://music.yandex.ru/album/45392578"
     },
@@ -342,16 +338,24 @@
      "url": "https://music.mts.ru/album/45392578"
     },
     {
-     "name": "Spotify",
-     "url": "https://open.spotify.com/album/5bl3bK4LzqjiC4VvNym4SV"
-    },
-    {
      "name": "VK Музыка",
      "url": "https://music.vk.com/link/HsHWz"
     },
     {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/5bl3bK4LzqjiC4VvNym4SV"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/shamisen-soya-neo-ethno-single/6843906967?app=music"
+    },
+    {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1164133562"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54327479&action_name=open-release&id=54327479"
     }
    ],
    "tracks": [
@@ -382,10 +386,6 @@
    "yandex": "https://music.yandex.ru/album/45391070",
    "links": [
     {
-     "name": "Apple Music",
-     "url": "https://music.apple.com/us/album/shamisen-neo-ethno-single/6843902114?app=music"
-    },
-    {
      "name": "Яндекс Музыка",
      "url": "https://music.yandex.ru/album/45391070"
     },
@@ -394,16 +394,24 @@
      "url": "https://music.mts.ru/album/45391070"
     },
     {
-     "name": "Spotify",
-     "url": "https://open.spotify.com/album/5XmLwrbcAcDaKSoCU14MKs"
-    },
-    {
      "name": "VK Музыка",
      "url": "https://music.vk.com/link/MuStt"
     },
     {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/5XmLwrbcAcDaKSoCU14MKs"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/shamisen-neo-ethno-single/6843902114?app=music"
+    },
+    {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1164130802"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54327435&action_name=open-release&id=54327435"
     }
    ],
    "tracks": [
@@ -550,16 +558,20 @@
      "url": "https://music.vk.com/link/qw83s"
     },
     {
-     "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%BF%D1%80%D0%B0%D0%B2%D0%B4%D0%B0-single/6832980518?app=music"
-    },
-    {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/2i6JUwFpR3dQrjobhR6uiY"
     },
     {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%BF%D1%80%D0%B0%D0%B2%D0%B4%D0%B0-single/6832980518?app=music"
+    },
+    {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1143289921"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/53884214&action_name=open-release&id=53884214"
     }
    ],
    "tracks": [
@@ -654,16 +666,20 @@
      "url": "https://music.vk.com/link/iWbSj"
     },
     {
-     "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%BF%D1%83%D1%81%D1%82%D0%BE%D1%82%D0%B0-single/6830720361?app=music"
-    },
-    {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/1kNEfbzAXgS4meOgiOoO8p"
     },
     {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%BF%D1%83%D1%81%D1%82%D0%BE%D1%82%D0%B0-single/6830720361?app=music"
+    },
+    {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1138646931"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/53781372&action_name=open-release&id=53781372"
     }
    ],
    "tracks": [
@@ -702,20 +718,24 @@
      "url": "https://music.mts.ru/album/44778507"
     },
     {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/67ndd"
+    },
+    {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/2rT3YoZ1wwR8uppIe0NfUU"
     },
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D0%B0%D0%BA%D1%83%D1%81%D1%82%D0%B8%D0%BA%D0%B0-single/6829696312?app=music"
-    },
-    {
-     "name": "VK Музыка",
-     "url": "https://music.vk.com/link/67ndd"
+     "url": "https://music.apple.com/us/album/%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D0%B0%D0%BA%D1%83%D1%81%D1%82%D0%B8%D0%BA%D0%B0-single/6829696312?app=music"
     },
     {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1136642081"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/53736483&action_name=open-release&id=53736483"
     }
    ],
    "tracks": [
@@ -754,10 +774,6 @@
      "url": "https://music.mts.ru/album/44778481"
     },
     {
-     "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%B4%D0%BD%D0%BA-single/6829696317?app=music"
-    },
-    {
      "name": "VK Музыка",
      "url": "https://music.vk.com/link/OaYXX"
     },
@@ -766,8 +782,16 @@
      "url": "https://open.spotify.com/album/6zpGyfZ3D47beYfMnz0spL"
     },
     {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%B4%D0%BD%D0%BA-single/6829696317?app=music"
+    },
+    {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1136641381"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/53736484&action_name=open-release&id=53736484"
     }
    ],
    "tracks": [
@@ -798,20 +822,24 @@
      "url": "https://music.mts.ru/album/44778464"
     },
     {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/uZ69I"
+    },
+    {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/6ZGVKhdLqXfYLdx5Ia5KAB"
     },
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-single/6829695281?app=music"
-    },
-    {
-     "name": "VK Музыка",
-     "url": "https://music.vk.com/link/uZ69I"
+     "url": "https://music.apple.com/us/album/%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-single/6829695281?app=music"
     },
     {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1136637831"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/53736474&action_name=open-release&id=53736474"
     }
    ],
    "tracks": [
@@ -842,10 +870,6 @@
      "url": "https://music.mts.ru/album/44014814"
     },
     {
-     "name": "Apple Music",
-     "url": "https://music.apple.com/us/album/%D0%B2%D1%81%D1%91-%D0%B2-%D1%82%D0%B2%D0%BE%D0%B5%D0%B9-%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%B5-single/6815550475?app=music"
-    },
-    {
      "name": "VK Музыка",
      "url": "https://music.vk.com/link/oPVu6"
     },
@@ -854,8 +878,16 @@
      "url": "https://open.spotify.com/album/2YknikJtSQXfmUeBfygaJA"
     },
     {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%B2%D1%81%D1%91-%D0%B2-%D1%82%D0%B2%D0%BE%D0%B5%D0%B9-%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%B5-single/6815550475?app=music"
+    },
+    {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1080593772"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52998094&action_name=open-release&id=52998094"
     }
    ],
    "tracks": [
@@ -890,16 +922,20 @@
      "url": "https://music.vk.com/link/dPFrD"
     },
     {
-     "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0-%D0%B4%D0%B0-single/6815623559?app=music"
-    },
-    {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/4tAQo8lVZYVVVJHdZvtTpF"
     },
     {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0-%D0%B4%D0%B0-single/6815623559?app=music"
+    },
+    {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1080707402"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/53004432&action_name=open-release&id=53004432"
     }
    ],
    "tracks": [
@@ -938,16 +974,20 @@
      "url": "https://music.vk.com/link/NwuDm"
     },
     {
-     "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D1%81%D0%BB%D0%B5%D0%BF%D0%BE%D0%B9-%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%D0%B8%D1%81%D1%82-single/6814719656?app=music"
-    },
-    {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/0Z2pqzEcLACyfOrpwRiPkX"
     },
     {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D1%81%D0%BB%D0%B5%D0%BF%D0%BE%D0%B9-%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%D0%B8%D1%81%D1%82-single/6814719656?app=music"
+    },
+    {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1079116072"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52961282&action_name=open-release&id=52961282"
     }
    ],
    "tracks": [
@@ -986,16 +1026,20 @@
      "url": "https://music.vk.com/link/v2cuU"
     },
     {
-     "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%BF%D0%BB%D0%B0%D1%86%D0%B5%D0%B1%D0%BE-single/6812966352?app=music"
-    },
-    {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/3gSLUMI089LM0mqcoF8t9W"
     },
     {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%BF%D0%BB%D0%B0%D1%86%D0%B5%D0%B1%D0%BE-single/6812966352?app=music"
+    },
+    {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1075456822"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52880399&action_name=open-release&id=52880399"
     }
    ],
    "tracks": [
