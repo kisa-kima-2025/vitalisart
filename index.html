@@ -10,13 +10,13 @@
 <meta property="og:image" content="img/painted.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#120a16);--ink:light-dark(#1b1020,#f3ecf5);--mut:light-dark(#685c6e,#b5a8ba);--line:light-dark(#ebe4ee,#2d2232);--card:light-dark(#f6f1f7,#1c1222);--plum:light-dark(#2a1233,#1e0c26);--coral:#ff5b3a;--coral-ink:light-dark(#d8381a,#ff7a5c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.05;margin:0;font-weight:700}
+h1,h2,h3{font-family:'Exo 2',Manrope,sans-serif;line-height:1.05;margin:0;font-weight:700}
 h2{font-size:clamp(28px,4.2vw,44px)}
 a{color:inherit}img{display:block;max-width:100%}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
@@ -36,7 +36,7 @@ section{padding:clamp(56px,8vw,96px) 0}
 header{background:var(--plum);color:#fff;border-bottom:1px solid #ffffff1f;z-index:10}
 @media(min-width:900px){header{position:sticky;top:0}}
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
-.logo{flex:none;font:800 22px Unbounded,sans-serif;text-decoration:none}
+.logo{flex:none;font:800 22px 'Exo 2',sans-serif;text-decoration:none}
 header nav{display:flex;gap:4px;margin-inline-start:auto}
 header nav a{padding:10px 12px;text-decoration:none;opacity:.85;border-radius:8px;white-space:nowrap}
 header nav a:hover{opacity:1;background:#ffffff14}
@@ -65,7 +65,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
 .hero .btn:not(.fill){color:#fff}
 .stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px}
-.stats b{display:block;font:800 clamp(28px,3.4vw,38px) Unbounded,sans-serif;color:#fff;min-height:1.1em}
+.stats b{display:block;font:800 clamp(28px,3.4vw,38px) 'Exo 2',sans-serif;color:#fff;min-height:1.1em}
 .stats span{color:#cbb9d2;font-size:14px}
 .art{position:relative;justify-self:center;width:min(100%,430px)}
 .art img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:22px;box-shadow:0 30px 60px #0008;transform:rotate(2deg)}
@@ -111,7 +111,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
 .new .plats{margin-bottom:0}
 .soon:first-child{margin-top:0}
 .soon{margin-top:14px;padding:22px 24px;border-radius:16px;background:var(--plum);color:#fff}
-.soon b{font:700 22px Unbounded,sans-serif;display:block;margin:4px 0}
+.soon b{font:700 22px 'Exo 2',sans-serif;display:block;margin:4px 0}
 .soon span{color:#cbb9d2}
 @media(max-width:820px){.new .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -159,7 +159,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
 .rel{text-decoration:none;display:flex;flex-direction:column}
 .rel img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;transition:transform .25s}
 .rel:hover img{transform:translateY(-4px)}
-.rel h3{font:700 16px/1.25 Unbounded,sans-serif;margin:4px 0}
+.rel h3{font:700 16px/1.25 'Exo 2',sans-serif;margin:4px 0}
 .rel .d{color:var(--mut);font-size:14px}
 .rel .v{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
 .rel .v i{font-style:normal;font-size:13px;padding:2px 9px;border-radius:999px;background:var(--card)}
@@ -206,7 +206,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
 .lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
 .ln{padding:16px 18px;border-radius:14px;background:var(--card);text-decoration:none;display:block}
 .ln:hover{outline:2px solid var(--coral)}
-.ln b{font:700 16px Unbounded,sans-serif;display:block}
+.ln b{font:700 16px 'Exo 2',sans-serif;display:block}
 .ln span{color:var(--mut);font-size:14px}
 @media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}.about img{max-width:420px}}
 @media(max-width:520px){.lines{grid-template-columns:minmax(0,1fr)}}
@@ -228,7 +228,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px;margin-top:32px}
 .lk{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border:1.5px solid var(--line);border-radius:16px;text-decoration:none;min-height:92px;transition:border-color .2s}
 .lk:hover{border-color:var(--coral)}
-.lk b{font:700 18px Unbounded,sans-serif}
+.lk b{font:700 18px 'Exo 2',sans-serif}
 .lk span{color:var(--mut);font-size:15px;overflow-wrap:anywhere}
 .extra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,32px);margin-top:clamp(40px,6vw,64px)}
 .box{padding:clamp(24px,3vw,36px);border-radius:20px;background:var(--card)}
