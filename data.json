@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:45:50Z",
+ "updated": "2026-12-24T01:37:39Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -331,7 +331,7 @@
    "links": [
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/us/album/shamisen-soya-neo-ethno-single/6843906967"
+     "url": "https://music.apple.com/us/album/shamisen-soya-neo-ethno-single/6843906967?app=music"
     },
     {
      "name": "Яндекс Музыка",
@@ -348,6 +348,10 @@
     {
      "name": "VK Музыка",
      "url": "https://music.vk.com/link/HsHWz"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1164133562"
     }
    ],
    "tracks": [
@@ -379,7 +383,7 @@
    "links": [
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/us/album/shamisen-neo-ethno-single/6843902114"
+     "url": "https://music.apple.com/us/album/shamisen-neo-ethno-single/6843902114?app=music"
     },
     {
      "name": "Яндекс Музыка",
@@ -396,16 +400,20 @@
     {
      "name": "VK Музыка",
      "url": "https://music.vk.com/link/MuStt"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1164130802"
     }
    ],
    "tracks": [
     {
      "t": "Shamisen (Alis Rave-Rock)",
-     "d": 242
+     "d": 241
     },
     {
      "t": "Shamisen (Alis Rave)",
-     "d": 232
+     "d": 231
     },
     {
      "t": "Shamisen (Alis Neo-Edo)",
@@ -543,21 +551,25 @@
     },
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%BF%D1%80%D0%B0%D0%B2%D0%B4%D0%B0-single/6832980518"
+     "url": "https://music.apple.com/ru/album/%D0%BF%D1%80%D0%B0%D0%B2%D0%B4%D0%B0-single/6832980518?app=music"
     },
     {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/2i6JUwFpR3dQrjobhR6uiY"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1143289921"
     }
    ],
    "tracks": [
     {
      "t": "Правда (Indie Noir-beat)",
-     "d": 263
+     "d": 262
     },
     {
      "t": "Правда (Noir-beat)",
-     "d": 278
+     "d": 277
     }
    ],
    "src": "bandlink",
@@ -626,18 +638,38 @@
    "feat": [],
    "line": "v",
    "date": "2026-11-14",
-   "smartlink": null,
+   "smartlink": "https://band.link/pustovit",
    "yandex": "https://music.yandex.ru/album/44824570",
    "links": [
     {
      "name": "Яндекс Музыка",
      "url": "https://music.yandex.ru/album/44824570"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/44824570"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/iWbSj"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%BF%D1%83%D1%81%D1%82%D0%BE%D1%82%D0%B0-single/6830720361?app=music"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/1kNEfbzAXgS4meOgiOoO8p"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1138646931"
     }
    ],
    "tracks": [
     {
      "t": "Пустота (Rockabilly-noir)",
-     "d": 242
+     "d": 241
     },
     {
      "t": "Пустота (Country Rave)",
@@ -645,11 +677,11 @@
     },
     {
      "t": "Пустота (Deep Country Rave)",
-     "d": 264
+     "d": 263
     }
    ],
-   "cover": "covers/44824570.jpg",
-   "src": "archive"
+   "src": "bandlink",
+   "cover": "covers/44824570.jpg"
   },
   {
    "key": "44778507",
@@ -675,11 +707,15 @@
     },
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D0%B0%D0%BA%D1%83%D1%81%D1%82%D0%B8%D0%BA%D0%B0-single/6829696312"
+     "url": "https://music.apple.com/ru/album/%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-%D0%B0%D0%BA%D1%83%D1%81%D1%82%D0%B8%D0%BA%D0%B0-single/6829696312?app=music"
     },
     {
      "name": "VK Музыка",
      "url": "https://music.vk.com/link/67ndd"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1136642081"
     }
    ],
    "tracks": [
@@ -719,7 +755,7 @@
     },
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%B4%D0%BD%D0%BA-single/6829696317"
+     "url": "https://music.apple.com/ru/album/%D0%B4%D0%BD%D0%BA-single/6829696317?app=music"
     },
     {
      "name": "VK Музыка",
@@ -728,6 +764,10 @@
     {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/6zpGyfZ3D47beYfMnz0spL"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1136641381"
     }
    ],
    "tracks": [
@@ -763,17 +803,21 @@
     },
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-single/6829695281"
+     "url": "https://music.apple.com/ru/album/%D0%BD%D0%BE%D1%80%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE-single/6829695281?app=music"
     },
     {
      "name": "VK Музыка",
      "url": "https://music.vk.com/link/uZ69I"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1136637831"
     }
    ],
    "tracks": [
     {
      "t": "Нормально",
-     "d": 244
+     "d": 243
     }
    ],
    "src": "bandlink",
@@ -799,7 +843,7 @@
     },
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/us/album/%D0%B2%D1%81%D1%91-%D0%B2-%D1%82%D0%B2%D0%BE%D0%B5%D0%B9-%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%B5-single/6815550475"
+     "url": "https://music.apple.com/us/album/%D0%B2%D1%81%D1%91-%D0%B2-%D1%82%D0%B2%D0%BE%D0%B5%D0%B9-%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%B5-single/6815550475?app=music"
     },
     {
      "name": "VK Музыка",
@@ -808,12 +852,16 @@
     {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/2YknikJtSQXfmUeBfygaJA"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1080593772"
     }
    ],
    "tracks": [
     {
      "t": "Всё в Твоей Голове",
-     "d": 265
+     "d": 264
     }
    ],
    "src": "bandlink",
@@ -843,21 +891,25 @@
     },
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0-%D0%B4%D0%B0-single/6815623559"
+     "url": "https://music.apple.com/ru/album/%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D0%BB%D0%BE%D0%B2%D0%B0-%D0%B4%D0%B0-single/6815623559?app=music"
     },
     {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/4tAQo8lVZYVVVJHdZvtTpF"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1080707402"
     }
    ],
    "tracks": [
     {
      "t": "Значение Слова Да (Таверна)",
-     "d": 275
+     "d": 274
     },
     {
      "t": "Значение Слова Да (Акустика Баллада)",
-     "d": 254
+     "d": 253
     }
    ],
    "src": "bandlink",
@@ -887,11 +939,15 @@
     },
     {
      "name": "Apple Music",
-     "url": "https://music.apple.com/ru/album/%D1%81%D0%BB%D0%B5%D0%BF%D0%BE%D0%B9-%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%D0%B8%D1%81%D1%82-single/6814719656"
+     "url": "https://music.apple.com/ru/album/%D1%81%D0%BB%D0%B5%D0%BF%D0%BE%D0%B9-%D0%BF%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82%D0%B8%D1%81%D1%82-single/6814719656?app=music"
     },
     {
      "name": "Spotify",
      "url": "https://open.spotify.com/album/0Z2pqzEcLACyfOrpwRiPkX"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1079116072"
     }
    ],
    "tracks": [
@@ -901,7 +957,7 @@
     },
     {
      "t": "Слепой Портретист (Acoustic)",
-     "d": 334
+     "d": 333
     }
    ],
    "src": "bandlink",
@@ -914,30 +970,50 @@
    "feat": [],
    "line": "v",
    "date": "2026-10-01",
-   "smartlink": null,
+   "smartlink": "https://band.link/vitplacebo",
    "yandex": "https://music.yandex.ru/album/43907313",
    "links": [
     {
      "name": "Яндекс Музыка",
      "url": "https://music.yandex.ru/album/43907313"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/43907313"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/v2cuU"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%BF%D0%BB%D0%B0%D1%86%D0%B5%D0%B1%D0%BE-single/6812966352?app=music"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/3gSLUMI089LM0mqcoF8t9W"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1075456822"
     }
    ],
    "tracks": [
     {
-     "t": "Плацебо (Акустика)",
-     "d": 240
-    },
-    {
-     "t": "Плацебо (Indie Celtic)",
+     "t": "Плацебо (акустика)",
      "d": 239
     },
     {
-     "t": "Плацебо (Celtic)",
-     "d": 275
+     "t": "Плацебо (indie celtic)",
+     "d": 239
+    },
+    {
+     "t": "Плацебо (celtic)",
+     "d": 274
     }
    ],
-   "cover": "covers/43907313.jpg",
-   "src": "archive"
+   "src": "bandlink",
+   "cover": "covers/43907313.jpg"
   },
   {
    "key": "43909097",
@@ -946,22 +1022,46 @@
    "feat": [],
    "line": "v",
    "date": "2026-09-10",
-   "smartlink": null,
+   "smartlink": "https://band.link/l6upy",
    "yandex": "https://music.yandex.ru/album/43909097",
    "links": [
     {
      "name": "Яндекс Музыка",
      "url": "https://music.yandex.ru/album/43909097"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/43909097"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/Gdg1H"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%BC%D0%B0%D1%88%D0%B0-single/6813001859"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/2u8AyEw8i1cd1MjLHDlfOj"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1075496752"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52883481&action_name=open-release&id=52883481"
     }
    ],
    "tracks": [
     {
      "t": "Маша",
-     "d": 205
+     "d": 204
     }
    ],
-   "cover": "covers/43909097.jpg",
-   "src": "archive"
+   "src": "bandlink",
+   "cover": "covers/43909097.jpg"
   },
   {
    "key": "43540926",
@@ -970,22 +1070,46 @@
    "feat": [],
    "line": "k",
    "date": "2026-08-14",
-   "smartlink": null,
+   "smartlink": "https://band.link/eei8t",
    "yandex": "https://music.yandex.ru/album/43540926",
    "links": [
     {
      "name": "Яндекс Музыка",
      "url": "https://music.yandex.ru/album/43540926"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/43540926"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/H27PB"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%BC%D0%B8%D1%88%D0%B0-%D0%BA%D0%BE%D0%BB%D1%8B%D0%B1%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-single/6803807121"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/5rWs6qgkcZ3Vog5beLEg35"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1054042692"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52433693&action_name=open-release&id=52433693"
     }
    ],
    "tracks": [
     {
      "t": "Миша (колыбельная)",
-     "d": 0
+     "d": 208
     }
    ],
-   "cover": "covers/43540926.jpg",
-   "src": "archive"
+   "src": "bandlink",
+   "cover": "covers/43540926.jpg"
   },
   {
    "key": "43265400",
@@ -994,26 +1118,50 @@
    "feat": [],
    "line": "v",
    "date": "2026-07-27",
-   "smartlink": null,
+   "smartlink": "https://band.link/chaiz",
    "yandex": "https://music.yandex.ru/album/43265400",
    "links": [
     {
      "name": "Яндекс Музыка",
      "url": "https://music.yandex.ru/album/43265400"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/43265400"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/AIAPw"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%B4%D0%B0%D0%B2%D0%B0%D0%B9%D1%82%D0%B5-%D0%B7%D0%B0%D0%B2%D1%8F%D0%B6%D0%B5%D0%BC-single/6797480909"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/35bEtKIwtNxwrDotfg2TTr"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1039289782"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52020417&action_name=open-release&id=52020417"
     }
    ],
    "tracks": [
     {
-     "t": "Давайте Завяжем (2 m)",
+     "t": "Давайте Завяжем 2 m",
      "d": 217
     },
     {
-     "t": "Давайте Завяжем (4 fem mix m)",
-     "d": 220
+     "t": "Давайте Завяжем 4 fem mix m",
+     "d": 219
     }
    ],
-   "cover": "covers/43265400.jpg",
-   "src": "archive"
+   "src": "bandlink",
+   "cover": "covers/43265400.jpg"
   },
   {
    "key": "43262697",
@@ -1169,27 +1317,51 @@
   },
   {
    "key": "43256116",
-   "title": "War Is Evil",
+   "title": "War Is evil",
    "artist": "VitAlis",
    "feat": [],
    "line": "v",
    "date": "2026-07-27",
-   "smartlink": null,
+   "smartlink": "https://band.link/ixm9r",
    "yandex": "https://music.yandex.ru/album/43256116",
    "links": [
     {
      "name": "Яндекс Музыка",
      "url": "https://music.yandex.ru/album/43256116"
+    },
+    {
+     "name": "МТС Музыка",
+     "url": "https://music.mts.ru/album/43256116"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/SfUJC"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/war-is-evil-single/6797410185"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/0FtRPYv1pyiSoIBd3JbM0a"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1038964742"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52006413&action_name=open-release&id=52006413"
     }
    ],
    "tracks": [
     {
-     "t": "War Is Evil",
-     "d": 234
+     "t": "War Is evil",
+     "d": 233
     }
    ],
-   "cover": "covers/43256116.jpg",
-   "src": "archive"
+   "src": "bandlink",
+   "cover": "covers/43256116.jpg"
   }
  ],
  "videos": [
