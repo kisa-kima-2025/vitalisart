@@ -416,7 +416,7 @@ const pill = (t, r, pre) => `<a href="${esc(href(r))}"><span>${esc(t.t)}</span>$
 const IC = {'Яндекс Музыка':'yandex', 'КИОН Музыка':'kion', 'VK Музыка':'vk', 'Apple Music':'apple', 'Spotify':'spotify', 'Deezer':'deezer', 'Звук':'zvuk'};
 const plats = r => linksOf(r).map(l => `<a href="${esc(l.url)}">${l.pre && IC[l.name] ? `<img class="ic" src="img/s/${IC[l.name]}.svg" alt="" width="20" height="20">` : ''}${esc(l.name)}${l.pre ? '<em>Пресейв</em>' : ''}</a>`).join('');
 // Авторство, заданное вручную: ключ релиза из data.json
-const BY = {'45647998': 'Yura Dail @ VitAlis EDM'};
+const BY = {'45647998': 'Yura Dail feat. VitAlis EDM'};
 const who = r => BY[r.key] || r.artist + (r.feat && r.feat.length ? ' feat. ' + r.feat.join(', ') : '');
 
 const render = D => {
