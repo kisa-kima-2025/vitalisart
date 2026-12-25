@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:30:32Z",
+ "updated": "2026-12-25T16:54:23Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -49,6 +49,47 @@
   "bandlink": "https://band.link/vitalis"
  },
  "releases": [
+  {
+   "key": "aparty",
+   "title": "Пати",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-12-30",
+   "smartlink": "https://band.link/aparty",
+   "yandex": null,
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://band.link/aparty",
+     "presave": true
+    },
+    {
+     "name": "КИОН Музыка",
+     "url": "https://band.link/aparty",
+     "presave": true
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://band.link/aparty",
+     "presave": true
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://band.link/aparty",
+     "presave": true
+    },
+    {
+     "name": "Spotify",
+     "url": "https://band.link/aparty",
+     "presave": true
+    }
+   ],
+   "tracks": [],
+   "src": "bandlink",
+   "presave": true,
+   "cover": "covers/aparty.jpg"
+  },
   {
    "key": "vitfriday",
    "title": "Пятница",
