@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T01:59:46Z",
+ "updated": "2026-12-25T13:53:07Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -49,6 +49,25 @@
   "bandlink": "https://band.link/vitalis"
  },
  "releases": [
+  {
+   "key": "vitfriday",
+   "title": "Пятница",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-12-29",
+   "smartlink": "https://band.link/vitfriday",
+   "yandex": null,
+   "links": [
+    {
+     "name": "",
+     "url": "yandex:5064002729487"
+    }
+   ],
+   "tracks": [],
+   "src": "bandlink",
+   "cover": "covers/vitfriday.jpg"
+  },
   {
    "key": "45692526",
    "title": "Bess Insomnia",
