@@ -19,15 +19,22 @@ from datetime import datetime, timezone
 UA = "Mozilla/5.0 (VitAlis site sync)"
 S3 = "https://music-bandlink.s3.yandex.net/img/bandlinks/"
 DEC = json.JSONDecoder()
+TODAY = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 PLATFORMS = [  # (подстрока адреса, название)
-    ("music.yandex.", "Яндекс Музыка"), ("music.mts.ru", "МТС Музыка"),
+    ("music.yandex.", "Яндекс Музыка"), ("music.mts.ru", "КИОН Музыка"),
     ("music.vk.com", "VK Музыка"), ("vk.com/music", "VK Музыка"),
     ("music.apple.com", "Apple Music"), ("deezer.com", "Deezer"),
     ("zvuk.com", "Звук"), ("spotify.com", "Spotify"),
     ("music.youtube.com", "YouTube Music"), ("youtube.com", "YouTube"),
     ("youtu.be", "YouTube"), ("soundcloud.com", "SoundCloud"),
 ]
+
+# Пресейв в BandLink: вместо адреса приходит «площадка:код релиза», кнопка ведёт на смартлинк
+SCHEMES = {"yandex": "Яндекс Музыка", "mts": "КИОН Музыка", "kion": "КИОН Музыка",
+           "vkmusic": "VK Музыка", "vk": "VK Музыка", "apple": "Apple Music",
+           "itunes": "Apple Music", "spotify": "Spotify", "deezer": "Deezer",
+           "zvuk": "Звук", "youtube": "YouTube Music", "youtubemusic": "YouTube Music"}
 
 
 def get(url, binary=False, tries=3):
@@ -73,16 +80,24 @@ def platform(url):
     return urllib.parse.urlparse(url).netloc
 
 
-def clean_links(urls):
+def is_presave_link(u):
+    return bool(u) and "://" not in u and ":" in u
+
+
+def clean_links(urls, smartlink=None):
     out, seen = [], set()
     for u in urls:
-        if "app=itunes" in u:
+        if not u or "app=itunes" in u:
             continue
-        n = platform(u)
-        if n in seen:
+        if is_presave_link(u):
+            sch = u.split(":", 1)[0].lower()
+            n, u, pre = SCHEMES.get(sch, sch.capitalize()), smartlink or u, True
+        else:
+            n, pre = platform(u), False
+        if not n or n in seen:
             continue
         seen.add(n)
-        out.append({"name": n, "url": u})
+        out.append({"name": n, "url": u, "presave": True} if pre else {"name": n, "url": u})
     return out
 
 
@@ -200,7 +215,7 @@ def main():
         except Exception as e:
             print("  ! смартлинк не открылся:", e, file=sys.stderr)
             continue
-        links = clean_links(r.get("urls") or [x.get("url") for x in (field(st, "links", []) or [])])
+        links = clean_links(r.get("urls") or [x.get("url") for x in (field(st, "links", []) or [])], sl)
         yid = yandex_id(links)
         key = yid or sl.rsplit("/", 1)[-1]
         prev = old_rel.get(key, {})
@@ -219,6 +234,8 @@ def main():
             "links": links,
             "tracks": tracks or prev.get("tracks") or [],
             "src": "bandlink",
+            # будущий релиз: ссылки пресейва или дата смартлинка позже сегодняшней
+            "presave": any(l.get("presave") for l in links) or (field(st, "publish_date") or "") > TODAY,
         }
         cover = os.path.join("covers", key + ".jpg")
         if save_img(full_img(r.get("image")) or full_img(field(st, "release_image")), os.path.join(site, cover)):

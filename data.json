@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:53:07Z",
+ "updated": "2026-12-25T15:30:32Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -60,12 +60,34 @@
    "yandex": null,
    "links": [
     {
-     "name": "",
-     "url": "yandex:5064002729487"
+     "name": "Яндекс Музыка",
+     "url": "https://band.link/vitfriday",
+     "presave": true
+    },
+    {
+     "name": "КИОН Музыка",
+     "url": "https://band.link/vitfriday",
+     "presave": true
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://band.link/vitfriday",
+     "presave": true
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://band.link/vitfriday",
+     "presave": true
+    },
+    {
+     "name": "Spotify",
+     "url": "https://band.link/vitfriday",
+     "presave": true
     }
    ],
    "tracks": [],
    "src": "bandlink",
+   "presave": true,
    "cover": "covers/vitfriday.jpg"
   },
   {
@@ -83,7 +105,7 @@
      "url": "https://music.yandex.ru/album/45692526"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/45692526"
     },
     {
@@ -114,6 +136,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/45692526.jpg"
   },
   {
@@ -131,7 +154,7 @@
      "url": "https://music.yandex.ru/album/45691100"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/45691100"
     },
     {
@@ -162,6 +185,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/45691100.jpg"
   },
   {
@@ -181,7 +205,7 @@
      "url": "https://music.yandex.ru/album/45647998"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/45647998"
     },
     {
@@ -220,6 +244,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/45647998.jpg"
   },
   {
@@ -237,7 +262,7 @@
      "url": "https://music.yandex.ru/album/45593548"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/45593548"
     },
     {
@@ -284,6 +309,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/45593548.jpg"
   },
   {
@@ -301,7 +327,7 @@
      "url": "https://music.yandex.ru/album/45593076"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/45593076"
     },
     {
@@ -336,6 +362,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/45593076.jpg"
   },
   {
@@ -353,7 +380,7 @@
      "url": "https://music.yandex.ru/album/45392578"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/45392578"
     },
     {
@@ -392,6 +419,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/45392578.jpg"
   },
   {
@@ -409,7 +437,7 @@
      "url": "https://music.yandex.ru/album/45391070"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/45391070"
     },
     {
@@ -448,6 +476,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/45391070.jpg"
   },
   {
@@ -465,7 +494,7 @@
      "url": "https://music.yandex.ru/album/45309836"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/45309836"
     },
     {
@@ -500,6 +529,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/45309836.jpg"
   },
   {
@@ -517,7 +547,7 @@
      "url": "https://music.yandex.ru/album/44955143"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/44955143"
     },
     {
@@ -552,6 +582,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/44955143.jpg"
   },
   {
@@ -569,7 +600,7 @@
      "url": "https://music.yandex.ru/album/44920633"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/44920633"
     },
     {
@@ -604,6 +635,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/44920633.jpg"
   },
   {
@@ -621,7 +653,7 @@
      "url": "https://music.yandex.ru/album/44877783"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/44877783"
     },
     {
@@ -660,6 +692,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/44877783.jpg"
   },
   {
@@ -677,7 +710,7 @@
      "url": "https://music.yandex.ru/album/44824570"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/44824570"
     },
     {
@@ -716,6 +749,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/44824570.jpg"
   },
   {
@@ -733,7 +767,7 @@
      "url": "https://music.yandex.ru/album/44778507"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/44778507"
     },
     {
@@ -772,6 +806,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/44778507.jpg"
   },
   {
@@ -789,7 +824,7 @@
      "url": "https://music.yandex.ru/album/44778481"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/44778481"
     },
     {
@@ -820,6 +855,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/44778481.jpg"
   },
   {
@@ -837,7 +873,7 @@
      "url": "https://music.yandex.ru/album/44778464"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/44778464"
     },
     {
@@ -868,6 +904,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/44778464.jpg"
   },
   {
@@ -885,7 +922,7 @@
      "url": "https://music.yandex.ru/album/44014814"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/44014814"
     },
     {
@@ -916,6 +953,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/44014814.jpg"
   },
   {
@@ -933,7 +971,7 @@
      "url": "https://music.yandex.ru/album/44020671"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/44020671"
     },
     {
@@ -968,6 +1006,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/44020671.jpg"
   },
   {
@@ -985,7 +1024,7 @@
      "url": "https://music.yandex.ru/album/43976743"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/43976743"
     },
     {
@@ -1020,6 +1059,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/43976743.jpg"
   },
   {
@@ -1037,7 +1077,7 @@
      "url": "https://music.yandex.ru/album/43907313"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/43907313"
     },
     {
@@ -1076,6 +1116,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/43907313.jpg"
   },
   {
@@ -1093,7 +1134,7 @@
      "url": "https://music.yandex.ru/album/43909097"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/43909097"
     },
     {
@@ -1124,6 +1165,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/43909097.jpg"
   },
   {
@@ -1141,7 +1183,7 @@
      "url": "https://music.yandex.ru/album/43540926"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/43540926"
     },
     {
@@ -1172,6 +1214,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/43540926.jpg"
   },
   {
@@ -1189,7 +1232,7 @@
      "url": "https://music.yandex.ru/album/43265400"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/43265400"
     },
     {
@@ -1224,6 +1267,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/43265400.jpg"
   },
   {
@@ -1245,7 +1289,7 @@
      "url": "https://music.vk.com/link/QMKRT"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/43262697"
     },
     {
@@ -1272,6 +1316,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/43262697.jpg"
   },
   {
@@ -1293,7 +1338,7 @@
      "url": "https://music.vk.com/link/0V0G6"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/43262340"
     },
     {
@@ -1328,6 +1373,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/43262340.jpg"
   },
   {
@@ -1349,7 +1395,7 @@
      "url": "https://music.vk.com/link/mK0We"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/43262321"
     },
     {
@@ -1376,6 +1422,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/43262321.jpg"
   },
   {
@@ -1393,7 +1440,7 @@
      "url": "https://music.yandex.ru/album/43256116"
     },
     {
-     "name": "МТС Музыка",
+     "name": "КИОН Музыка",
      "url": "https://music.mts.ru/album/43256116"
     },
     {
@@ -1424,6 +1471,7 @@
     }
    ],
    "src": "bandlink",
+   "presave": false,
    "cover": "covers/43256116.jpg"
   }
  ],
@@ -1451,7 +1499,9 @@
   {
    "title": "Рождественский Вальс",
    "artist": "VitAlis",
-   "date": "2026-12-29"
+   "date": "2026-12-29",
+   "cover": "covers/up-45709275.jpg",
+   "url": "https://music.yandex.ru/album/45709275"
   },
   {
    "title": "Пати",
@@ -1462,7 +1512,8 @@
    "title": "Водка",
    "artist": "Компенсатор и Vitalis",
    "date": "2027-01-12",
-   "url": "https://music.yandex.ru/artist/3204489"
+   "url": "https://music.yandex.ru/album/45521460",
+   "cover": "covers/up-45521460.jpg"
   }
  ]
 }
