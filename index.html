@@ -418,6 +418,8 @@ const plats = r => linksOf(r).map(l => `<a href="${esc(l.url)}">${l.pre && IC[l.
 // Авторство, заданное вручную: ключ релиза из data.json
 const BY = {'45647998': 'Yura Dail feat. VitAlis EDM'};
 const who = r => BY[r.key] || r.artist + (r.feat && r.feat.length ? ' feat. ' + r.feat.join(', ') : '');
+// Подпись релиза: авторы, если их несколько, иначе направление
+const credit = r => r.feat && r.feat.length ? who(r) : L[r.line];
 
 const render = D => {
   const R = D.releases, P = D.profile || {};
@@ -472,7 +474,7 @@ const render = D => {
   let sel = (multi[4] || multi[0]).key;
   const drawStage = () => {
     const r = multi.find(x => x.key === sel);
-    $('stage').innerHTML = `<img src="${esc(r.cover)}" alt="Обложка: ${esc(r.title)}"><div><h3>${esc(r.title)}</h3><p class="meta">${esc(L[r.line])} · ${fd(r.date)} · ${pl(r.tracks.length,'версия','версии','версий')}</p><div class="bars">${
+    $('stage').innerHTML = `<img src="${esc(r.cover)}" alt="Обложка: ${esc(r.title)}"><div><h3>${esc(r.title)}</h3><p class="meta">${esc(credit(r))} · ${fd(r.date)} · ${pl(r.tracks.length,'версия','версии','версий')}</p><div class="bars">${
       r.tracks.map(t => `<div class="bar"><div class="lab"><span>${esc(ver(t, r))}</span><span>${ft(t.d)}</span></div><div class="trk"><div class="fil" style="width:${(t.d/max*100).toFixed(1)}%"></div></div></div>`).join('')
     }</div><a class="btn fill" href="${esc(href(r))}">Слушать все версии</a></div>`;
     $('chips').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === sel));
@@ -491,7 +493,7 @@ const render = D => {
     $('grid').innerHTML = R.filter(r => cur === 'all' || r.line === cur).map(r => {
       const n = r.tracks.length;
       const vs = n > 1 ? `<div class="v">${r.tracks.map(t => `<i>${esc(ver(t, r))}</i>`).join('')}</div>` : '';
-      return `<a class="rel" href="${esc(href(r))}"><img src="${esc(r.cover)}" alt="Обложка: ${esc(r.title)}" loading="lazy"><span class="p">${esc(r.feat && r.feat.length ? who(r) : L[r.line])}</span><h3>${esc(r.title)}</h3><span class="d">${isPre(r) ? 'Пресейв, выйдет ' : ''}${fd(r.date)}${n > 1 ? `<span class="n"> · ${pl(n,'версия','версии','версий')}</span>` : ''}</span>${vs}</a>`;
+      return `<a class="rel" href="${esc(href(r))}"><img src="${esc(r.cover)}" alt="Обложка: ${esc(r.title)}" loading="lazy"><span class="p">${esc(credit(r))}</span><h3>${esc(r.title)}</h3><span class="d">${isPre(r) ? 'Пресейв, выйдет ' : ''}${fd(r.date)}${n > 1 ? `<span class="n"> · ${pl(n,'версия','версии','версий')}</span>` : ''}</span>${vs}</a>`;
     }).join('');
     $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === cur));
   };
