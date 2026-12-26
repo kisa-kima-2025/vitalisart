@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T16:54:23Z",
+ "updated": "2026-12-26T00:02:56Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -132,6 +132,47 @@
    "cover": "covers/vitfriday.jpg"
   },
   {
+   "key": "nywalz",
+   "title": "Рождественский Вальс",
+   "artist": "VitAlis",
+   "feat": [],
+   "line": "v",
+   "date": "2026-12-29",
+   "smartlink": "https://band.link/nywalz",
+   "yandex": null,
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://band.link/nywalz",
+     "presave": true
+    },
+    {
+     "name": "КИОН Музыка",
+     "url": "https://band.link/nywalz",
+     "presave": true
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://band.link/nywalz",
+     "presave": true
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://band.link/nywalz",
+     "presave": true
+    },
+    {
+     "name": "Spotify",
+     "url": "https://band.link/nywalz",
+     "presave": true
+    }
+   ],
+   "tracks": [],
+   "src": "bandlink",
+   "presave": true,
+   "cover": "covers/nywalz.jpg"
+  },
+  {
    "key": "45692526",
    "title": "Bess Insomnia",
    "artist": "VitAlis",
@@ -164,6 +205,10 @@
     {
      "name": "Звук",
      "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54619538&action_name=open-release&id=54619538"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/5NBNVucpHXUTEmaIkJ8kaS"
     }
    ],
    "tracks": [
@@ -213,6 +258,10 @@
     {
      "name": "Звук",
      "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54619420&action_name=open-release&id=54619420"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/3GSKKS78ANfAyc7VmFIeqe"
     }
    ],
    "tracks": [
