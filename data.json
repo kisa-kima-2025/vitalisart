@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T00:02:56Z",
+ "updated": "2026-12-27T08:53:09Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -786,6 +786,42 @@
    "cover": "covers/44877783.jpg"
   },
   {
+   "key": "44538574",
+   "title": "Пытаясь",
+   "artist": "Doobrava",
+   "feat": [],
+   "line": "v",
+   "date": "2026-11-20",
+   "smartlink": "https://band.link/pytayas",
+   "yandex": "https://music.yandex.ru/album/44538574",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/44538574"
+    },
+    {
+     "name": "КИОН Музыка",
+     "url": "https://music.mts.ru/album/44538574"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/3DIjcXy8B9VZwDVp752FHb"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%BF%D1%8B%D1%82%D0%B0%D1%8F%D1%81%D1%8C-single/6826980986"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/myyz5"
+    }
+   ],
+   "tracks": [],
+   "src": "bandlink",
+   "presave": false,
+   "cover": "covers/44538574.jpg"
+  },
+  {
    "key": "44824570",
    "title": "Пустота",
    "artist": "VitAlis",
@@ -1516,6 +1552,55 @@
    "cover": "covers/43262321.jpg"
   },
   {
+   "key": "43256619",
+   "title": "Музыка Твоего Голоса",
+   "artist": "Doobrava",
+   "feat": [],
+   "line": "v",
+   "date": "2026-07-27",
+   "smartlink": "https://band.link/mustg",
+   "yandex": "https://music.yandex.ru/album/43256619",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43256619"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/7YkF1"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/52007255&action_name=open-release&id=52007255"
+    },
+    {
+     "name": "КИОН Музыка",
+     "url": "https://music.mts.ru/album/43256619"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1038957132"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/6bhd6tHq7uh6FOAKPArQqf"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%BC%D1%83%D0%B7%D1%8B%D0%BA%D0%B0-%D1%82%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE-%D0%B3%D0%BE%D0%BB%D0%BE%D1%81%D0%B0-single/6797381487"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Музыка Твоего Голоса",
+     "d": 262
+    }
+   ],
+   "src": "bandlink",
+   "presave": false,
+   "cover": "covers/43256619.jpg"
+  },
+  {
    "key": "43256116",
    "title": "War Is evil",
    "artist": "VitAlis",
@@ -1563,6 +1648,67 @@
    "src": "bandlink",
    "presave": false,
    "cover": "covers/43256116.jpg"
+  },
+  {
+   "key": "41659274",
+   "title": "Важные сны",
+   "artist": "Doobrava",
+   "feat": [],
+   "line": "v",
+   "date": "2026-04-30",
+   "smartlink": "https://band.link/vazhnyesny",
+   "yandex": "https://music.yandex.ru/album/41659274",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/41659274"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/Gw0at"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/us/album/%D0%B2%D0%B0%D0%B6%D0%BD%D1%8B%D0%B5-%D1%81%D0%BD%D1%8B-ep/1895329794"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/0FPoralYc9bUWerpiBHvRA"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/49975538&action_name=open-release&id=49975538"
+    },
+    {
+     "name": "КИОН Музыка",
+     "url": "https://music.mts.ru/album/41659274"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/963348861"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Повезло",
+     "d": 223
+    },
+    {
+     "t": "Когда мы расстанемся",
+     "d": 212
+    },
+    {
+     "t": "Спасибо тебе",
+     "d": 221
+    },
+    {
+     "t": "Минус 30",
+     "d": 203
+    }
+   ],
+   "src": "bandlink",
+   "presave": false,
+   "cover": "covers/41659274.jpg"
   }
  ],
  "videos": [
