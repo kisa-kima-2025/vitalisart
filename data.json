@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T03:38:15Z",
+ "updated": "2026-12-28T09:16:59Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -1824,6 +1824,34 @@
    "title": "Виталий Матросов - Настоящий (2026, Vit & AI)",
    "url": "https://youtu.be/TtalVl0-px8",
    "thumb": "videos/TtalVl0-px8.jpg"
+  },
+  {
+   "id": "vv2WQgyOZ8U",
+   "title": "Doobrava - Пытаясь (Official Music Video)",
+   "url": "https://youtu.be/vv2WQgyOZ8U",
+   "thumb": "videos/vv2WQgyOZ8U.jpg",
+   "channel": "Doobrava"
+  },
+  {
+   "id": "Ws4ASdWt_xU",
+   "title": "Музыка Твоего Голоса - песня о голосе, который остался | Doobrava",
+   "url": "https://youtu.be/Ws4ASdWt_xU",
+   "thumb": "videos/Ws4ASdWt_xU.jpg",
+   "channel": "Doobrava"
+  },
+  {
+   "id": "E_fP3Kldi04",
+   "title": "Doobrava - Пустота (Lyrics video)",
+   "url": "https://youtu.be/E_fP3Kldi04",
+   "thumb": "videos/E_fP3Kldi04.jpg",
+   "channel": "Doobrava"
+  },
+  {
+   "id": "WsgcTfZJZnc",
+   "title": "Doobrava - Повезло (Official Video)",
+   "url": "https://youtu.be/WsgcTfZJZnc",
+   "thumb": "videos/WsgcTfZJZnc.jpg",
+   "channel": "Doobrava"
   }
  ],
  "upcoming": [
