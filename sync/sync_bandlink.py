@@ -9,6 +9,8 @@
 Запуск:  python3 sync_bandlink.py --site ../            (папка сайта)
          python3 sync_bandlink.py --site ../ --alias vitalis
 
+Кроме основного профиля читаются релизы партнёрских проектов из PARTNERS (Doobrava).
+
 Нужен только Python 3.8+. Если установлен Pillow, обложки уменьшаются до 480 px.
 Релизы, которых больше нет в BandLink, остаются в разделе архива (src = "archive"),
 чтобы ничего не пропадало с сайта. Скрипт ничего не удаляет.
@@ -35,6 +37,11 @@ SCHEMES = {"yandex": "Яндекс Музыка", "mts": "КИОН Музыка"
            "vkmusic": "VK Музыка", "vk": "VK Музыка", "apple": "Apple Music",
            "itunes": "Apple Music", "spotify": "Spotify", "deezer": "Deezer",
            "zvuk": "Звук", "youtube": "YouTube Music", "youtubemusic": "YouTube Music"}
+
+# Партнёрские проекты, чьи релизы тоже входят в дискографию. Берётся весь профиль BandLink
+# проекта, поэтому сюда можно добавлять только проекты, где все песни с участием автора.
+# deezer: номер артиста, по нему ищется треклист, если в BandLink нет ссылки на Deezer.
+PARTNERS = [{"alias": "doobrava", "artist": "Doobrava", "line": "d", "deezer": 385838031}]
 
 
 def get(url, binary=False, tries=3):
@@ -103,6 +110,9 @@ def clean_links(urls, smartlink=None):
 
 def line_of(artist):
     a = (artist or "").lower()
+    for p in PARTNERS:
+        if p["artist"].lower() == a.strip():
+            return p["line"]
     if "kids" in a:
         return "k"
     if "edm" in a:
@@ -132,6 +142,25 @@ def deezer_tracks(links):
         artists = [c["name"] for c in d.get("contributors", [])]
         return tr, artists, d.get("release_date")
     return None, None, None
+
+
+def norm(s):
+    return re.sub(r"\s+", " ", (s or "").lower().replace("ё", "е")).strip()
+
+
+def deezer_link(artist, title):
+    """Ссылка на релиз партнёра в Deezer, если её нет в BandLink. Ищет только у известного артиста."""
+    pid = next((p["deezer"] for p in PARTNERS if norm(p["artist"]) == norm(artist)), None)
+    if not pid:
+        return None
+    try:
+        d = json.loads(get("https://api.deezer.com/artist/%d/albums?limit=100" % pid))
+    except Exception:
+        return None
+    for x in d.get("data", []):
+        if norm(x.get("title")) == norm(title):
+            return {"name": "Deezer", "url": "https://www.deezer.com/album/%d" % x["id"]}
+    return None
 
 
 def yandex_id(links):
@@ -177,6 +206,8 @@ def main():
     data_path = os.path.join(site, "data.json")
     old = json.load(open(data_path, encoding="utf-8")) if os.path.exists(data_path) else {}
     old_rel = {r["key"]: r for r in old.get("releases", [])}
+    # после выхода ключ пресейва меняется на номер альбома, а смартлинк остаётся прежним
+    old_sl = {r["smartlink"]: r for r in old.get("releases", []) if r.get("smartlink")}
 
     print("Профиль https://band.link/" + a.alias)
     t = rsc(get("https://band.link/" + a.alias))
@@ -206,9 +237,21 @@ def main():
         "bandlink": "https://band.link/" + a.alias,
     }
 
-    releases, seen = [], set()
-    for r in field(t, "release_links", []) or []:
+    items = list(field(t, "release_links", []) or [])
+    failed = set()  # проекты, чей профиль не открылся: их релизы остаются как были
+    for p in PARTNERS:
+        print("Партнёр https://band.link/" + p["alias"])
+        try:
+            items += field(rsc(get("https://band.link/" + p["alias"])), "release_links", []) or []
+        except Exception as e:
+            print("  ! профиль не открылся:", e, file=sys.stderr)
+            failed.add(p["line"])
+
+    releases, seen, seen_sl = [], set(), set()
+    for r in items:
         sl = r.get("smartlink_url")
+        if not sl or sl in seen_sl:  # общий релиз есть в обоих профилях
+            continue
         print("  релиз", sl)
         try:
             st = rsc(get(sl))
@@ -218,9 +261,16 @@ def main():
         links = clean_links(r.get("urls") or [x.get("url") for x in (field(st, "links", []) or [])], sl)
         yid = yandex_id(links)
         key = yid or sl.rsplit("/", 1)[-1]
-        prev = old_rel.get(key, {})
-        tracks, artists, dz_date = deezer_tracks(links)
+        if key in seen:
+            continue
+        prev = old_rel.get(key) or old_sl.get(sl) or {}
         artist = field(st, "artist_name") or prev.get("artist") or profile["name"]
+        presave = any(l.get("presave") for l in links) or (field(st, "publish_date") or "") > TODAY
+        if not presave and not any(l["name"] == "Deezer" for l in links):
+            dl = deezer_link(artist, strip_artist(field(st, "release_name") or "", artist)) \
+                or next((l for l in prev.get("links", []) if l["name"] == "Deezer"), None)
+            links += [dl] if dl else []
+        tracks, artists, dz_date = deezer_tracks(links)
         rel = {
             "key": key,
             "title": strip_artist(field(st, "release_name") or prev.get("title") or key, artist),
@@ -235,7 +285,7 @@ def main():
             "tracks": tracks or prev.get("tracks") or [],
             "src": "bandlink",
             # будущий релиз: ссылки пресейва или дата смартлинка позже сегодняшней
-            "presave": any(l.get("presave") for l in links) or (field(st, "publish_date") or "") > TODAY,
+            "presave": presave,
         }
         cover = os.path.join("covers", key + ".jpg")
         if save_img(full_img(r.get("image")) or full_img(field(st, "release_image")), os.path.join(site, cover)):
@@ -244,10 +294,13 @@ def main():
             rel["cover"] = prev["cover"]
         releases.append(rel)
         seen.add(key)
+        seen_sl.add(sl)
 
     for k, r in old_rel.items():  # то, чего нет в BandLink, уходит в архив
-        if k not in seen:
-            r["src"] = "archive"
+        if k not in seen and r.get("smartlink") not in seen_sl:
+            r["line"] = line_of(r["artist"]) if r["line"] == "v" else r["line"]
+            if r["line"] not in failed:
+                r["src"] = "archive"
             releases.append(r)
     releases.sort(key=lambda r: (r.get("date") or "", r["key"]), reverse=True)
 
