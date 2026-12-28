@@ -80,8 +80,11 @@ header nav a:hover{opacity:1;background:#ffffff14}
 .art img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:22px;box-shadow:0 30px 60px #0008;transform:rotate(2deg)}
 .strip{margin-top:clamp(40px,6vw,72px);padding:18px 0 22px;overflow:hidden;background:#00000026}
 .strip .row{display:flex;gap:12px;width:max-content;animation:roll 70s linear infinite}
-.strip:hover .row{animation-play-state:paused}
-.strip img{width:96px;height:96px;border-radius:10px;object-fit:cover}
+.strip:hover .row,.strip:focus-within .row{animation-play-state:paused}
+.strip a{flex:none;display:block;border-radius:10px;transition:transform .2s}
+.strip a:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.strip{overflow-x:auto}}
+.strip img{display:block;width:96px;height:96px;border-radius:10px;object-fit:cover}
 @keyframes roll{to{transform:translateX(-50%)}}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{width:min(86%,380px)}}
 </style>
@@ -103,7 +106,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
     </div>
     <div class="art"><img src="img/painted.jpg" alt="Виталий Матросов с гитарой у фортепиано, живописный портрет" fetchpriority="high"></div>
   </div>
-  <div class="strip" aria-hidden="true"><div class="row" id="strip"></div></div>
+  <div class="strip" role="group" aria-label="Релизы"><div class="row" id="strip"></div></div>
 </section>
 
 <style>
@@ -388,7 +391,17 @@ a.soon:hover{transform:translateY(-3px)}
 <style>
 .video{background:var(--plum);color:#fff}
 .video .lead{color:#d7c6dd}
-.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2.6vw,28px);margin-top:32px}
+.vhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.vnav{display:flex;gap:10px}
+.vnav[hidden]{display:none}
+.vnav button{width:48px;height:48px;padding:0;border-radius:50%;border:1.5px solid #ffffff66;background:none;color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.vnav button:hover:not(:disabled){border-color:var(--coral)}
+.vnav button:disabled{opacity:.35;cursor:default}
+.vids{--g:clamp(16px,2.6vw,28px);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--g))/3);gap:var(--g);margin:26px -6px 0;padding:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:6px;overscroll-behavior-x:contain;scrollbar-width:none}
+.vids::-webkit-scrollbar{display:none}
+.vid{scroll-snap-align:start;min-width:0}
+@media(max-width:999px){.vids{grid-auto-columns:calc((100% - var(--g))/2)}}
+@media(max-width:639px){.vids{grid-auto-columns:84%}}
 .vid{text-decoration:none;display:block}
 .vid .th{position:relative;border-radius:14px;overflow:hidden;background:#000}
 .vid .th img{width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.9;transition:opacity .2s}
@@ -398,9 +411,14 @@ a.soon:hover{transform:translateY(-3px)}
 </style>
 <section class="video" id="video">
   <div class="wrap">
-    <h2>Видео</h2>
-    <p class="lead">Живые выступления и клипы на YouTube: каналы <a href="https://www.youtube.com/@vitmatrosov">VitAlis</a> и <a href="https://www.youtube.com/@Doobrava">Doobrava</a>.</p>
-    <div class="vids" id="vids"></div>
+    <div class="vhead">
+      <div>
+        <h2>Видео</h2>
+        <p class="lead">Живые выступления и клипы на YouTube: каналы <a href="https://www.youtube.com/@vitmatrosov">VitAlis</a> и <a href="https://www.youtube.com/@Doobrava">Doobrava</a>.</p>
+      </div>
+      <div class="vnav" id="vnav" role="group" aria-label="Листать видео" hidden><button type="button" aria-label="Предыдущие видео">←</button><button type="button" aria-label="Следующие видео">→</button></div>
+    </div>
+    <div class="vids" id="vids" role="group" aria-label="Видео"></div>
   </div>
 </section>
 
@@ -569,8 +587,9 @@ const render = D => {
   $('s-trk').textContent = out.reduce((a, r) => a + Math.max(1, r.tracks.length), 0);
 
   /* Лента обложек */
-  const strip = R.filter(r => r.cover).map(r => `<img src="${esc(r.cover)}" alt="" loading="lazy">`).join('');
-  $('strip').innerHTML = strip + strip;
+  // Лента идёт по кругу, поэтому выводится дважды; вторая копия скрыта от клавиатуры и чтения с экрана
+  const strip = copy => R.filter(r => r.cover).map(r => `<a href="${esc(href(r))}" title="${esc(r.title)}"${copy ? ' tabindex="-1" aria-hidden="true"' : ''}><img src="${esc(r.cover)}" alt="${esc(r.title)}, ${esc(who(r))}" loading="lazy"></a>`).join('');
+  $('strip').innerHTML = strip(false) + strip(true);
 
   /* Новое: ближайший пресейв, иначе релизы последней даты */
   const pre = R.filter(isPre).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
@@ -649,6 +668,26 @@ const render = D => {
   const V = D.videos || [];
   $('video').hidden = !V.length;
   $('vids').innerHTML = V.map(v => `<a class="vid" href="${esc(v.url)}"><div class="th"><img src="${esc(v.thumb)}" alt="" loading="lazy"></div><p>${esc(v.title || 'Видео на YouTube')}</p></a>`).join('');
+  {
+    const box = $('vids'), [prev, next] = $('vnav').children;
+    const upd = () => {
+      const end = box.scrollWidth - box.clientWidth;
+      $('vnav').hidden = end < 8;
+      prev.disabled = box.scrollLeft < 8;
+      next.disabled = box.scrollLeft > end - 8;
+    };
+    // Стрелка листает на столько роликов, сколько целиком видно на экране
+    const go = dir => {
+      const step = box.children.length > 1 ? box.children[1].offsetLeft - box.children[0].offsetLeft : box.clientWidth;
+      const smooth = !matchMedia('(prefers-reduced-motion:reduce)').matches;
+      box.scrollBy({left: dir * step * Math.max(1, Math.floor((box.clientWidth + 28) / step)), behavior: smooth ? 'smooth' : 'auto'});
+    };
+    prev.onclick = () => go(-1);
+    next.onclick = () => go(1);
+    box.addEventListener('scroll', upd, {passive: true});
+    addEventListener('resize', upd);
+    upd();
+  }
 
   /* Об авторе */
   $('ab-head').textContent = P.header || '';
