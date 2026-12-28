@@ -41,7 +41,10 @@ SCHEMES = {"yandex": "Яндекс Музыка", "mts": "КИОН Музыка"
 # Партнёрские проекты, чьи релизы тоже входят в дискографию. Берётся весь профиль BandLink
 # проекта, поэтому сюда можно добавлять только проекты, где все песни с участием автора.
 # deezer: номер артиста, по нему ищется треклист, если в BandLink нет ссылки на Deezer.
-PARTNERS = [{"alias": "doobrava", "artist": "Doobrava", "line": "d", "deezer": 385838031}]
+# youtube: канал, чьи последние видео (без Shorts) встают в раздел «Видео» после видео из BandLink.
+PARTNERS = [{"alias": "doobrava", "artist": "Doobrava", "line": "d", "deezer": 385838031,
+             "youtube": "Doobrava"}]
+CHANNEL_MAX = 6  # сколько последних видео брать с канала партнёра
 
 
 def get(url, binary=False, tries=3):
@@ -169,6 +172,14 @@ def yandex_id(links):
         if m:
             return m.group(1)
     return None
+
+
+def channel_videos(handle):
+    """Номера последних видео канала YouTube, от новых к старым. Shorts на этой вкладке нет."""
+    # RSS-лента YouTube отвечает 503, поэтому читается сама страница канала
+    h = get("https://www.youtube.com/@%s/videos" % handle)
+    ids = re.findall(r'"(?:contentId|videoRenderer":\{"videoId)":"([\w-]{11})"', h)
+    return list(dict.fromkeys(ids))[:CHANNEL_MAX]
 
 
 def save_img(url, path):
@@ -304,12 +315,29 @@ def main():
             releases.append(r)
     releases.sort(key=lambda r: (r.get("date") or "", r["key"]), reverse=True)
 
-    videos = []
+    vids = []  # (номер видео, канал партнёра или None)
     for u in field(t, "videos", []) or []:
         m = re.search(r"(?:youtu\.be/|v=|shorts/)([\w-]{11})", u)
-        if not m:
+        if m:
+            vids.append((m.group(1), None))
+    for p in PARTNERS:
+        if not p.get("youtube"):
             continue
-        vid = m.group(1)
+        try:
+            ids = channel_videos(p["youtube"])
+        except Exception as e:
+            print("  ! канал YouTube не открылся:", e, file=sys.stderr)
+            ids = []
+        # канал не прочитался: остаются видео, найденные раньше
+        ids = ids or [v["id"] for v in old.get("videos", []) if v.get("channel") == p["youtube"]]
+        print("Канал YouTube @%s: %d видео" % (p["youtube"], len(ids)))
+        vids += [(i, p["youtube"]) for i in ids]
+
+    videos, seen_v = [], set()
+    for vid, channel in vids:
+        if vid in seen_v:  # одно видео есть и в BandLink, и на канале партнёра
+            continue
+        seen_v.add(vid)
         title = None
         try:
             title = json.loads(get("https://www.youtube.com/oembed?format=json&url=https://youtu.be/" + vid)).get("title")
@@ -318,7 +346,10 @@ def main():
         thumb = os.path.join("videos", vid + ".jpg")
         save_img("https://i.ytimg.com/vi/%s/hqdefault.jpg" % vid, os.path.join(site, thumb))
         title = re.sub(r"\s+", " ", title).strip() if title else None
-        videos.append({"id": vid, "title": title, "url": "https://youtu.be/" + vid, "thumb": thumb})
+        v = {"id": vid, "title": title, "url": "https://youtu.be/" + vid, "thumb": thumb}
+        if channel:
+            v["channel"] = channel
+        videos.append(v)
 
     out = {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
