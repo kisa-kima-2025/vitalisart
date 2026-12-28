@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T08:53:09Z",
+ "updated": "2026-12-28T03:38:15Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -49,6 +49,47 @@
   "bandlink": "https://band.link/vitalis"
  },
  "releases": [
+  {
+   "key": "vremyabudet",
+   "title": "Время будет",
+   "artist": "Doobrava",
+   "feat": [],
+   "line": "d",
+   "date": "2027-01-03",
+   "smartlink": "https://band.link/vremyabudet",
+   "yandex": null,
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://band.link/vremyabudet",
+     "presave": true
+    },
+    {
+     "name": "КИОН Музыка",
+     "url": "https://band.link/vremyabudet",
+     "presave": true
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://band.link/vremyabudet",
+     "presave": true
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://band.link/vremyabudet",
+     "presave": true
+    },
+    {
+     "name": "Spotify",
+     "url": "https://band.link/vremyabudet",
+     "presave": true
+    }
+   ],
+   "tracks": [],
+   "src": "bandlink",
+   "presave": true,
+   "cover": "covers/vremyabudet.jpg"
+  },
   {
    "key": "aparty",
    "title": "Пати",
@@ -790,7 +831,7 @@
    "title": "Пытаясь",
    "artist": "Doobrava",
    "feat": [],
-   "line": "v",
+   "line": "d",
    "date": "2026-11-20",
    "smartlink": "https://band.link/pytayas",
    "yandex": "https://music.yandex.ru/album/44538574",
@@ -814,9 +855,18 @@
     {
      "name": "VK Музыка",
      "url": "https://music.vk.com/link/myyz5"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1125050432"
     }
    ],
-   "tracks": [],
+   "tracks": [
+    {
+     "t": "Пытаясь",
+     "d": 210
+    }
+   ],
    "src": "bandlink",
    "presave": false,
    "cover": "covers/44538574.jpg"
@@ -1246,6 +1296,51 @@
    "cover": "covers/43907313.jpg"
   },
   {
+   "key": "43797796",
+   "title": "Пустота",
+   "artist": "Doobrava",
+   "feat": [],
+   "line": "d",
+   "date": "2026-09-25",
+   "smartlink": "https://band.link/doobrava_pustota",
+   "yandex": "https://music.yandex.ru/album/43797796",
+   "links": [
+    {
+     "name": "Яндекс Музыка",
+     "url": "https://music.yandex.ru/album/43797796"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/mZrNt"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%BF%D1%83%D1%81%D1%82%D0%BE%D1%82%D0%B0-single/6810056590"
+    },
+    {
+     "name": "Spotify",
+     "url": "https://open.spotify.com/album/01yozgrA1jD8ZfxRgoVqZj"
+    },
+    {
+     "name": "КИОН Музыка",
+     "url": "https://music.mts.ru/album/43797796"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1068701221"
+    }
+   ],
+   "tracks": [
+    {
+     "t": "Пустота",
+     "d": 275
+    }
+   ],
+   "src": "bandlink",
+   "presave": false,
+   "cover": "covers/43797796.jpg"
+  },
+  {
    "key": "43909097",
    "title": "Маша",
    "artist": "VitAlis",
@@ -1556,7 +1651,7 @@
    "title": "Музыка Твоего Голоса",
    "artist": "Doobrava",
    "feat": [],
-   "line": "v",
+   "line": "d",
    "date": "2026-07-27",
    "smartlink": "https://band.link/mustg",
    "yandex": "https://music.yandex.ru/album/43256619",
@@ -1654,7 +1749,7 @@
    "title": "Важные сны",
    "artist": "Doobrava",
    "feat": [],
-   "line": "v",
+   "line": "d",
    "date": "2026-04-30",
    "smartlink": "https://band.link/vazhnyesny",
    "yandex": "https://music.yandex.ru/album/41659274",
