@@ -181,6 +181,10 @@ a.soon:hover{transform:translateY(-3px)}
 .ear circle{fill:#fbb52c;stroke:#0f2f4d;stroke-width:4}.ear .now circle{fill:#d8381a}
 .ear text{font:600 14px Manrope,sans-serif;fill:#0f2f4d;text-anchor:middle}
 .ear #b-say{font:700 clamp(18px,1.7vw,21px)/1.35 'Exo 2',Manrope,sans-serif;margin:10px 0 0;min-height:4.05em}
+.fan{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(44px,5vw,64px)}
+.fan img{width:100%;height:auto;border-radius:10px;box-shadow:0 20px 44px #0006}
+.fan h3{font-size:clamp(24px,2.8vw,34px)}
+.fan p{margin:14px 0 22px;color:#d3deea;font-size:17px;max-width:52ch}
 .trio{margin-top:clamp(44px,5vw,64px)}
 .trio ul{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
 .trio li{display:grid;grid-template-columns:minmax(0,120px) minmax(0,1fr);gap:16px;align-items:start}
@@ -189,7 +193,7 @@ a.soon:hover{transform:translateY(-3px)}
 .trio li p{margin:6px 0 2px;font-size:15px;line-height:1.45;color:#d3deea}
 .trio li a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#fbb52c}
 @media(max-width:1000px){.book .top{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.book figure{grid-column:1/-1;width:min(100%,400px);justify-self:center}.trio ul{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.book .top,.ear{grid-template-columns:minmax(0,1fr)}.book .cover{width:min(62%,240px)}.ear svg{height:190px}}
+@media(max-width:760px){.book .top,.ear,.fan{grid-template-columns:minmax(0,1fr)}.book .cover{width:min(62%,240px)}.ear svg{height:190px}}
 </style>
 <section class="book" id="book">
   <div class="wrap">
@@ -209,6 +213,14 @@ a.soon:hover{transform:translateY(-3px)}
         <video controls playsinline preload="none" poster="book/poster.webp" src="book/placebo.mp4" aria-label="Ролик о книге под песню «Плацебо»"></video>
         <figcaption>Опыт со звуком: «Плацебо» замолчит перед последним словом. Заметьте, что вы услышите в тишине.</figcaption>
       </figure>
+    </div>
+    <div class="fan">
+      <a href="book/Filosofiya_Muzyki_glava_1.pdf"><img src="book/avtograf.webp" width="900" height="762" loading="lazy" alt="Титул книги с автографом: «Дорогой VitAlisArt фан! Пойми Музыку, Люби Музыку, Живи Музыкой!»"></a>
+      <div>
+        <h3>Для фанов: первая глава с автографом</h3>
+        <p>Титул с посланием автора, введение и глава «Природа Музыки». Она начинается на кухне, где запели не с той ноты и не тем голосом, а мелодию всё равно узнали.</p>
+        <a class="btn" href="book/Filosofiya_Muzyki_glava_1.pdf">Читать первую главу (PDF, 3 МБ)</a>
+      </div>
     </div>
     <div class="ear">
       <div>
