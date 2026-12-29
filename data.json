@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:16:59Z",
+ "updated": "2026-12-29T02:15:28Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -132,86 +132,97 @@
    "cover": "covers/aparty.jpg"
   },
   {
-   "key": "vitfriday",
+   "key": "45709571",
    "title": "Пятница",
    "artist": "VitAlis",
    "feat": [],
    "line": "v",
    "date": "2026-12-29",
    "smartlink": "https://band.link/vitfriday",
-   "yandex": null,
+   "yandex": "https://music.yandex.ru/album/45709571",
    "links": [
     {
      "name": "Яндекс Музыка",
-     "url": "https://band.link/vitfriday",
-     "presave": true
+     "url": "https://music.yandex.ru/album/45709571"
     },
     {
      "name": "КИОН Музыка",
-     "url": "https://band.link/vitfriday",
-     "presave": true
-    },
-    {
-     "name": "VK Музыка",
-     "url": "https://band.link/vitfriday",
-     "presave": true
-    },
-    {
-     "name": "Apple Music",
-     "url": "https://band.link/vitfriday",
-     "presave": true
+     "url": "https://music.mts.ru/album/45709571"
     },
     {
      "name": "Spotify",
-     "url": "https://band.link/vitfriday",
-     "presave": true
+     "url": "https://open.spotify.com/album/1WCvXCZQw13bIFdFEWYrcU"
+    },
+    {
+     "name": "VK Музыка",
+     "url": "https://music.vk.com/link/sgFf9"
+    },
+    {
+     "name": "Apple Music",
+     "url": "https://music.apple.com/ru/album/%D0%BF%D1%8F%D1%82%D0%BD%D0%B8%D1%86%D0%B0-single/6851649964"
     }
    ],
    "tracks": [],
    "src": "bandlink",
-   "presave": true,
-   "cover": "covers/vitfriday.jpg"
+   "presave": false,
+   "cover": "covers/45709571.jpg"
   },
   {
-   "key": "nywalz",
+   "key": "45709275",
    "title": "Рождественский Вальс",
    "artist": "VitAlis",
    "feat": [],
    "line": "v",
    "date": "2026-12-29",
    "smartlink": "https://band.link/nywalz",
-   "yandex": null,
+   "yandex": "https://music.yandex.ru/album/45709275",
    "links": [
     {
      "name": "Яндекс Музыка",
-     "url": "https://band.link/nywalz",
-     "presave": true
+     "url": "https://music.yandex.ru/album/45709275"
     },
     {
      "name": "КИОН Музыка",
-     "url": "https://band.link/nywalz",
-     "presave": true
+     "url": "https://music.mts.ru/album/45709275"
     },
     {
      "name": "VK Музыка",
-     "url": "https://band.link/nywalz",
-     "presave": true
+     "url": "https://music.vk.com/link/Vytx3"
     },
     {
      "name": "Apple Music",
-     "url": "https://band.link/nywalz",
-     "presave": true
+     "url": "https://music.apple.com/ru/album/%D1%80%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9-%D0%B2%D0%B0%D0%BB%D1%8C%D1%81-single/6851533896"
     },
     {
      "name": "Spotify",
-     "url": "https://band.link/nywalz",
-     "presave": true
+     "url": "https://open.spotify.com/album/5PQ74LkeC4VJplRpxqd6D3"
+    },
+    {
+     "name": "Deezer",
+     "url": "https://www.deezer.com/album/1176953881"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54636613&action_name=open-release&id=54636613"
     }
    ],
-   "tracks": [],
+   "tracks": [
+    {
+     "t": "Рождественский Вальс (Veranda)",
+     "d": 298
+    },
+    {
+     "t": "Рождественский Вальс (Дуэт)",
+     "d": 279
+    },
+    {
+     "t": "Рождественский Вальс (Квартирник Live Draft)",
+     "d": 234
+    }
+   ],
    "src": "bandlink",
-   "presave": true,
-   "cover": "covers/nywalz.jpg"
+   "presave": false,
+   "cover": "covers/45709275.jpg"
   },
   {
    "key": "45692526",
