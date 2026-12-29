@@ -53,6 +53,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
     <nav class="scroll" aria-label="Разделы">
       <a href="#new">Новое</a>
       <a href="#book">Философия Музыки</a>
+      <a href="#stories">Истории</a>
       <a href="#versions">Версии</a>
       <a href="#vau">VAU</a>
       <a href="#music">Дискография</a>
@@ -293,6 +294,32 @@ a.soon:hover{transform:translateY(-3px)}
   const ro = new ResizeObserver(draw); ro.observe(svg);
 }
 </script>
+
+<style>
+.stories{background:#c9b4dc;color:#1f1430}
+.stories .lead{color:#453556;margin:12px 0 0}
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:32px}
+.story .duo{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden}
+.story .duo img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.story h3{font-size:clamp(24px,2.8vw,34px)}
+.story p{margin:14px 0 22px;font-size:17px;max-width:52ch}
+.stories .btn.fill{background:#8f2f2b;border-color:#8f2f2b;color:#fff}
+@media(max-width:760px){.story{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="stories" id="stories">
+  <div class="wrap">
+    <h2>Истории</h2>
+    <p class="lead">Как появлялись песни. Рассказывает автор.</p>
+    <article class="story">
+      <a class="duo" href="vremya-budet.html" aria-label="Рождественский Вальс – Время Будет, история песни"><img src="covers/nywalz.jpg" alt="" loading="lazy"><img src="vremya-budet-cover.jpg" alt="" loading="lazy"></a>
+      <div>
+        <h3>Рождественский Вальс&nbsp;– Время&nbsp;Будет</h3>
+        <p>Личинка, гусеница, бабочка: песня, написанная лет 25 назад перед Новым годом, пережила тысячу превращений и стала новым треком Doobrava.</p>
+        <a class="btn fill" href="vremya-budet.html">Читать историю</a>
+      </div>
+    </article>
+  </div>
+</section>
 
 <style>
 .vers{background:var(--card);padding-top:32px}
