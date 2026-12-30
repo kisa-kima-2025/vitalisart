@@ -60,8 +60,8 @@ header nav{scrollbar-width:none}header nav::-webkit-scrollbar{display:none}
       <a href="#versions">Версии</a>
       <a href="#vau">VAU</a>
       <a href="#music">Дискография</a>
-      <a href="#video">Видео</a>
       <a href="#clips">Клипы</a>
+      <a href="#video">Видео</a>
       <a href="#about">Об авторе</a>
       <a href="#listen">Слушать</a>
       <a href="#contacts">Контакты</a>
@@ -420,6 +420,31 @@ a.soon:hover{transform:translateY(-3px)}
 </section>
 
 <style>
+.clips:not([hidden])+style+.video,.clips:not([hidden])+.video{padding-top:0}
+.clips .lead a{color:#ffb4a3}
+.vids.cl{grid-auto-columns:calc((100% - 4*var(--g))/5)}
+@media(max-width:999px){.vids.cl{grid-auto-columns:calc((100% - 3*var(--g))/4)}}
+@media(max-width:639px){.vids.cl{grid-auto-columns:44%}}
+.vids.cl .th img{aspect-ratio:1}
+.vids.cl .th::after{width:46px;height:46px;background-size:26px}
+.cl .th b{position:absolute;left:8px;bottom:8px;font:700 12px/1 Manrope,sans-serif;padding:4px 7px;border-radius:999px;background:#000a;color:#fff;font-variant-numeric:tabular-nums}
+.vids.cl p{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cl small{display:block;margin-top:4px;color:#cbb9d2;font-size:13px}
+</style>
+<section class="video clips" id="clips" hidden>
+  <div class="wrap">
+    <div class="vhead">
+      <div>
+        <h2>Клипы ВКонтакте</h2>
+        <p class="lead">Короткие ролики к релизам. Все клипы на <a id="clips-all" href="https://vkvideo.ru/@vitalismusic/clips">VK Видео</a>.</p>
+      </div>
+      <div class="vnav" id="cnav" role="group" aria-label="Листать клипы" hidden><button type="button" aria-label="Предыдущие клипы">←</button><button type="button" aria-label="Следующие клипы">→</button></div>
+    </div>
+    <div class="vids cl" id="clipsrow" role="group" aria-label="Клипы"></div>
+  </div>
+</section>
+
+<style>
 .video{background:var(--plum);color:#fff}
 .video .lead{color:#d7c6dd}
 .vhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
@@ -450,32 +475,6 @@ a.soon:hover{transform:translateY(-3px)}
       <div class="vnav" id="vnav" role="group" aria-label="Листать видео" hidden><button type="button" aria-label="Предыдущие видео">←</button><button type="button" aria-label="Следующие видео">→</button></div>
     </div>
     <div class="vids" id="vids" role="group" aria-label="Видео"></div>
-  </div>
-</section>
-
-<style>
-.clips{padding-top:0}
-.clips h2{font-size:clamp(24px,3.2vw,34px)}
-.clips .lead a{color:#ffb4a3}
-.vids.cl{grid-auto-columns:calc((100% - 4*var(--g))/5)}
-@media(max-width:999px){.vids.cl{grid-auto-columns:calc((100% - 3*var(--g))/4)}}
-@media(max-width:639px){.vids.cl{grid-auto-columns:44%}}
-.cl .th img{aspect-ratio:1}
-.cl .th::after{width:46px;height:46px;background-size:26px}
-.cl .th b{position:absolute;left:8px;bottom:8px;font:700 12px/1 Manrope,sans-serif;padding:4px 7px;border-radius:999px;background:#000a;color:#fff;font-variant-numeric:tabular-nums}
-.cl p{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cl small{display:block;margin-top:4px;color:#cbb9d2;font-size:13px}
-</style>
-<section class="video clips" id="clips" hidden>
-  <div class="wrap">
-    <div class="vhead">
-      <div>
-        <h2>Клипы ВКонтакте</h2>
-        <p class="lead">Короткие ролики к релизам. Все клипы на <a id="clips-all" href="https://vkvideo.ru/@vitalismusic/clips">VK Видео</a>.</p>
-      </div>
-      <div class="vnav" id="cnav" role="group" aria-label="Листать клипы" hidden><button type="button" aria-label="Предыдущие клипы">←</button><button type="button" aria-label="Следующие клипы">→</button></div>
-    </div>
-    <div class="vids cl" id="clipsrow" role="group" aria-label="Клипы"></div>
   </div>
 </section>
 
