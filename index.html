@@ -44,7 +44,7 @@ header{background:var(--plum);color:#fff;border-bottom:1px solid #ffffff1f;z-ind
 header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 .logo{flex:none;font:800 22px 'Exo 2',sans-serif;text-decoration:none}
 header nav{display:flex;gap:4px;margin-inline-start:auto}
-header nav a{padding:10px 12px;text-decoration:none;opacity:.85;border-radius:8px;white-space:nowrap}
+header nav a{padding:10px 9px;text-decoration:none;opacity:.85;border-radius:8px;white-space:nowrap}
 header nav a:hover{opacity:1;background:#ffffff14}
 </style>
 <header>
@@ -52,6 +52,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
     <a class="logo" href="#top">VitAlis</a>
     <nav class="scroll" aria-label="Разделы">
       <a href="#new">Новое</a>
+      <a href="2026">Итоги 2026</a>
       <a href="#book">Философия Музыки</a>
       <a href="#stories">Истории</a>
       <a href="#versions">Версии</a>
@@ -100,7 +101,7 @@ header nav a:hover{opacity:1;background:#ffffff14}
         <a class="btn" href="#versions">Сравнить версии</a>
       </div>
       <div class="stats">
-        <div><b id="s-rel"></b><span>релизов</span></div>
+        <div><b id="s-rel"></b><span id="s-rel-w">релизов</span></div>
         <div><b id="s-trk"></b><span>треков и версий</span></div>
         <div><b>3</b><span>направления</span></div>
       </div>
@@ -611,6 +612,7 @@ const render = D => {
   const R = D.releases, P = D.profile || {};
   const out = R.filter(r => !isPre(r));
   $('s-rel').textContent = out.length;
+  $('s-rel-w').textContent = pl(out.length, 'релиз', 'релиза', 'релизов').split(' ')[1];
   $('s-trk').textContent = out.reduce((a, r) => a + Math.max(1, r.tracks.length), 0);
 
   /* Лента обложек */
