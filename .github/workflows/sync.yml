@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "vitalis-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json covers videos
+          git add data.json covers videos clips
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else

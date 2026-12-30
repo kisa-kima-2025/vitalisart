@@ -47,10 +47,10 @@ PARTNERS = [{"alias": "doobrava", "artist": "Doobrava", "line": "d", "deezer": 3
 CHANNEL_MAX = 6  # сколько последних видео брать с канала партнёра
 
 
-def get(url, binary=False, tries=3):
+def get(url, binary=False, tries=3, ua=UA):
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            req = urllib.request.Request(url, headers={"User-Agent": ua})
             with urllib.request.urlopen(req, timeout=30) as r:
                 b = r.read()
                 return b if binary else b.decode("utf-8", "replace")
@@ -182,6 +182,45 @@ def channel_videos(handle):
     return list(dict.fromkeys(ids))[:CHANNEL_MAX]
 
 
+# VK Видео без входа отдаёт разметку страницы только ботам предпросмотра ссылок,
+# в ней есть список клипов канала (JSON-LD VideoGallery): адрес, длительность, дата, описание, превью
+BOT_UA = "TelegramBot (like TwitterBot)"
+
+
+def vk_handle(official):
+    for l in official:
+        m = re.match(r"https?://(?:m\.)?vk\.(?:ru|com)/([\w.]+)/?$", l.get("url", ""))
+        if m:
+            return m.group(1)
+    return None
+
+
+def secs(iso):
+    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
+    return sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
+
+
+def clip_text(desc):
+    """Первая строка описания без ссылок: подпись карточки."""
+    for line in (desc or "").splitlines():
+        line = re.sub(r"\s+", " ", line).strip()
+        if line and not re.search(r"https?://|band\.link/|\b(vk|max)\.(ru|com)/", line):
+            return line
+    return None
+
+
+def vk_clips(handle):
+    h = get("https://vkvideo.ru/@%s/clips" % handle, ua=BOT_UA)
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', h, re.S):
+        try:
+            d = json.loads(m.group(1))
+        except ValueError:
+            continue
+        if d.get("@type") == "VideoGallery":
+            return d.get("video") or []
+    return []
+
+
 def save_img(url, path):
     if not url:
         return False
@@ -214,6 +253,7 @@ def main():
     site = os.path.abspath(a.site)
     os.makedirs(os.path.join(site, "covers"), exist_ok=True)
     os.makedirs(os.path.join(site, "videos"), exist_ok=True)
+    os.makedirs(os.path.join(site, "clips"), exist_ok=True)
     data_path = os.path.join(site, "data.json")
     old = json.load(open(data_path, encoding="utf-8")) if os.path.exists(data_path) else {}
     old_rel = {r["key"]: r for r in old.get("releases", [])}
@@ -355,12 +395,32 @@ def main():
             v["channel"] = channel
         videos.append(v)
 
+    # Клипы VK Видео: канал берётся из ссылки на ВКонтакте в профиле BandLink
+    clips, handle = [], vk_handle(profile["official"]) or "vitalismusic"
+    try:
+        for v in vk_clips(handle):
+            m = re.search(r"clip(-?\d+_\d+)", v.get("contentUrl", ""))
+            if not m:
+                continue
+            cid = m.group(1)
+            thumb = os.path.join("clips", cid.lstrip("-") + ".jpg")
+            save_img((v.get("thumbnailUrl") or "").replace("fn=vid_u", "fn=vid_w"), os.path.join(site, thumb))
+            clips.append({"id": cid, "url": "https://vkvideo.ru/clip" + cid, "thumb": thumb,
+                          "d": secs(v.get("duration")), "date": (v.get("datePublished") or "")[:10],
+                          "text": clip_text(v.get("description"))})
+        print("Клипы VK @%s: %d" % (handle, len(clips)))
+    except Exception as e:
+        print("  ! клипы VK не открылись:", e, file=sys.stderr)
+    clips = clips or old.get("clips", [])  # VK не ответил: остаются клипы, найденные раньше
+
     out = {
         "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source": profile["bandlink"],
         "profile": profile,
         "releases": releases,
         "videos": videos,
+        "clips": clips,
+        "clips_page": "https://vkvideo.ru/@%s/clips" % handle,
         "upcoming": old.get("upcoming", []),
     }
     nb = sum(1 for r in releases if r["src"] == "bandlink")
