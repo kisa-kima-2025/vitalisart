@@ -46,6 +46,8 @@ header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
 header nav{display:flex;gap:4px;margin-inline-start:auto}
 header nav a{padding:10px 9px;text-decoration:none;opacity:.85;border-radius:8px;white-space:nowrap}
 header nav a:hover{opacity:1;background:#ffffff14}
+header nav{scrollbar-width:none}header nav::-webkit-scrollbar{display:none}
+@media(min-width:1000px){header nav{gap:0}header nav a{padding:10px 9px}}
 </style>
 <header>
   <div class="wrap">
