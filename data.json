@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T05:36:00Z",
+ "updated": "2026-12-30T22:09:20Z",
  "source": "https://band.link/vitalis",
  "profile": {
   "name": "VitAlis",
@@ -123,6 +123,10 @@
     {
      "name": "Deezer",
      "url": "https://www.deezer.com/album/1176900751"
+    },
+    {
+     "name": "Звук",
+     "url": "https://open.zvuk.com/cLQ0?pid=Bandlink&c=bandlink_1&is_retargeting=true&af_click_lookback=7d&af_dp=zvuk://&af_web_dp=https://zvuk.com/release/54637304&action_name=open-release&id=54637304"
     }
    ],
    "tracks": [
