@@ -303,6 +303,10 @@ def main():
             rel["cover"] = cover
         elif prev.get("cover"):
             rel["cover"] = prev["cover"]
+        # обложка установлена вручную: covers/manual/<конец смартлинка>.jpg важнее, чем BandLink
+        own = "covers/manual/" + sl.rstrip("/").split("/")[-1] + ".jpg"
+        if os.path.exists(os.path.join(site, own)):
+            rel["cover"] = own
         releases.append(rel)
         seen.add(key)
         seen_sl.add(sl)
