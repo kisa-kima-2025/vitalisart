@@ -763,7 +763,7 @@ footer a:hover{color:var(--ink)}
   })();
   let lastPing = 0;
   async function ping(force) {
-    if (!force && Date.now() - lastPing < 15000) return;
+    if (!force && Date.now() - lastPing < 4000) return;
     lastPing = Date.now();
     try {
       const p = started && !audio.paused ? 1 : 0;
