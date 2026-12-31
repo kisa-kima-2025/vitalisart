@@ -145,13 +145,35 @@ input[type=range]:disabled{cursor:default;opacity:.55}
 /* плейлист */
 .list{display:flex;flex-direction:column;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);position:sticky;top:16px;padding:18px 8px 8px}
 .lh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 14px 12px}
-.lh h2{font:800 21px/1.1 "Exo 2",sans-serif}
+.tabs{display:flex;gap:4px 16px;flex-wrap:wrap}
+.tabs button{position:relative;font:800 20px/1.1 "Exo 2",sans-serif;color:var(--mut);padding:2px 0 6px;transition:color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--coral),var(--gold))}
+.tabs b{font:700 13px "Exo 2",sans-serif;color:var(--gold);vertical-align:3px;margin-left:2px}
+.tabs b:empty{display:none}
 .lh p{color:var(--mut);font-size:13px;margin-top:4px}
 .lh .pill{min-height:34px;padding:0 12px;font-size:13px}
 ol{list-style:none;padding:0 2px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;overscroll-behavior:contain}
-li button{display:grid;grid-template-columns:26px 52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:8px 10px;border-radius:18px;text-align:left;transition:background .2s}
-li button:hover{background:rgba(255,255,255,.06)}
-li.cur button{background:linear-gradient(90deg,rgba(var(--acc),.38),rgba(var(--acc),.08));box-shadow:inset 0 0 0 1px rgba(var(--acc),.55)}
+#ol li{display:flex;align-items:center;border-radius:18px;transition:background .2s}
+#ol li:hover{background:rgba(255,255,255,.06)}
+#ol li.cur{background:linear-gradient(90deg,rgba(var(--acc),.38),rgba(var(--acc),.08));box-shadow:inset 0 0 0 1px rgba(var(--acc),.55)}
+li .tr{flex:1;min-width:0;display:grid;grid-template-columns:26px 52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 4px 8px 10px;border-radius:18px;text-align:left}
+.fv{width:42px;height:42px;flex:none;margin-right:4px;border-radius:12px;display:grid;place-items:center;color:rgba(255,255,255,.32);transition:color .2s,transform .15s}
+.fv:hover{color:var(--ink)}
+.fv:active{transform:scale(.85)}
+.fv svg,.star svg{width:20px;height:20px}
+.fv svg,.star svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.fv.on,.star.on{color:var(--gold)}
+.fv.on svg,.star.on svg{fill:currentColor}
+.fv.pop svg,.star.pop svg{animation:starpop .45s cubic-bezier(.2,.9,.2,1)}
+@keyframes starpop{40%{transform:scale(1.45) rotate(-12deg)}100%{transform:scale(1)}}
+.star{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mut);background:rgba(255,255,255,.06);border:1px solid var(--line);transition:color .2s,background .2s}
+.star:hover{color:var(--ink)}
+.star.on{background:rgba(255,208,122,.12);border-color:rgba(255,208,122,.45)}
+.empty{padding:18px 14px 24px;color:var(--mut);font-size:14px;line-height:1.5}
+.empty b{color:var(--gold)}
+#ol li.empty,#ol li.empty:hover{display:block;background:none}
 .n{color:var(--mut);font:700 13px "Exo 2",sans-serif;text-align:center}
 .eq{display:none;height:16px;align-items:flex-end;justify-content:center;gap:2px}
 .eq i{width:3px;height:100%;border-radius:2px;background:var(--gold);transform-origin:bottom;animation:eq .9s ease-in-out infinite}
@@ -214,7 +236,9 @@ footer a:hover{color:var(--ink)}
   .stage{padding:16px 12px 20px}
   .ib{width:46px;height:46px}
   .play{width:72px;height:72px}
-  li button{grid-template-columns:22px 48px minmax(0,1fr) auto;gap:10px;padding:7px 8px}
+  li .tr{grid-template-columns:22px 48px minmax(0,1fr) auto;gap:10px;padding:7px 2px 7px 8px}
+  .fv{width:40px;margin-right:2px}
+  .tabs button{font-size:18px}
   .th{width:48px;height:48px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -240,6 +264,7 @@ footer a:hover{color:var(--ink)}
   <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.2v5.6c0 .6.4 1 1 1h3l4.3 3.6c.7.5 1.7.1 1.7-.8V5.4c0-.9-1-1.3-1.7-.8L8 8.2H5c-.6 0-1 .4-1 1z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M17 9.5l5 5m0-5-5 5"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></symbol>
   <symbol id="i-flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2M4 10.6l3.1-.9-.6-3.2M20 13.4l-3.1.9.6 3.2M4 13.4l3.1.9-.6 3.2M20 10.6l-3.1-.9.6-3.2"/></g></symbol>
 </svg>
 
@@ -270,7 +295,7 @@ footer a:hover{color:var(--ink)}
 
       <div class="info">
         <h1 class="t-name" id="tName">Новогоднее Радио Вита</h1>
-        <div class="t-meta"><span id="tArt">VitAlis</span><span class="ver" id="tVer"></span></div>
+        <div class="t-meta"><span id="tArt">VitAlis</span><span class="ver" id="tVer"></span><button type="button" class="star" id="bFav" aria-pressed="false" aria-label="В избранное" title="В избранное"><svg><use href="#i-star"/></svg></button></div>
       </div>
 
       <canvas class="viz" id="viz" aria-hidden="true"></canvas>
@@ -299,9 +324,9 @@ footer a:hover{color:var(--ink)}
       </div>
     </section>
 
-    <section class="card list" aria-labelledby="lt">
+    <section class="card list" aria-label="Плейлист">
       <div class="lh">
-        <div><h2 id="lt">Плейлист эфира</h2><p id="sum">загружаю…</p></div>
+        <div><div class="tabs" role="tablist" aria-label="Плейлист"><button type="button" role="tab" id="tabAll" aria-selected="true">Плейлист эфира</button><button type="button" role="tab" id="tabFav" aria-selected="false">Избранное<b id="favN"></b></button></div><p id="sum">загружаю…</p></div>
         <button type="button" class="pill" id="bAir" hidden>Вернуться в эфир</button>
       </div>
       <ol id="ol"></ol>
@@ -403,8 +428,16 @@ footer a:hover{color:var(--ink)}
     list = next;
     renderList();
   }
-  const idx = () => list.findIndex(t => t.id === curId);
-  const cur = () => list[idx()] || (data && data.tracks.find(t => t.id === curId));
+  /* избранное хранится в браузере слушателя; на сервер уходит только анонимная отметка для статистики */
+  let favs = (() => { try { const a = JSON.parse(store.get('vr-fav') || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch { return []; } })();
+  let view = 'all';   // что показано в плейлисте: весь эфир или избранное
+  let qName = 'all';  // откуда в режиме «Мой плейлист» берутся следующий и предыдущий треки
+  let stageId = null; // трек на сцене (до включения это трек общего эфира)
+  const favList = () => favs.map(id => list.find(t => t.id === id)).filter(Boolean);
+  const queue = () => (mode === 'own' && qName === 'fav' && favList().length) ? favList() : list;
+  const shown = () => view === 'fav' ? favList() : list;
+  const idx = () => queue().findIndex(t => t.id === curId);
+  const cur = () => list.find(t => t.id === curId) || (data && data.tracks.find(t => t.id === curId));
 
   /* ---------- общий эфир ---------- */
   function livePos() {
@@ -460,6 +493,7 @@ footer a:hover{color:var(--ink)}
   }
   function setMode(m, silent) {
     mode = m;
+    if (m === 'live') qName = 'all';
     $('mLive').setAttribute('aria-pressed', m === 'live');
     $('mOwn').setAttribute('aria-pressed', m === 'own');
     $('bAir').hidden = m === 'live' || !started;
@@ -472,7 +506,7 @@ footer a:hover{color:var(--ink)}
     if (!started || !curId) {
       started = true;
       body.classList.add('started');
-      if (mode === 'live') startLive(); else load(list[0], 0, true);
+      if (mode === 'live') startLive(); else load(queue()[0], 0, true);
       return;
     }
     if (audio.paused) {
@@ -480,14 +514,15 @@ footer a:hover{color:var(--ink)}
     } else audio.pause();
   }
   function nextIdx(auto) {
-    if (!list.length) return -1;
-    if (shuffle && list.length > 1) {
+    const q = queue();
+    if (!q.length) return -1;
+    if (shuffle && q.length > 1) {
       let j;
-      do j = Math.floor(Math.random() * list.length); while (j === idx());
+      do j = Math.floor(Math.random() * q.length); while (j === idx());
       return j;
     }
     let i = idx() + 1;
-    if (i >= list.length) {
+    if (i >= q.length) {
       if (auto && repeat === 'off') return -1;
       i = 0;
     }
@@ -499,22 +534,24 @@ footer a:hover{color:var(--ink)}
     if (i < 0) { audio.pause(); return; }
     started = true; body.classList.add('started');
     $('bAir').hidden = mode === 'live';
-    load(list[i], 0, true);
+    load(queue()[i], 0, true);
   }
   function prev() {
     if (mode === 'live') setMode('own', true);
     if (audio.currentTime > 4) { audio.currentTime = 0; return; }
+    const q = queue();
     let t = null;
-    while (history.length && !t) { const id = history.pop(); t = list.find(x => x.id === id); }
-    if (!t) { const i = idx(); t = list[(i - 1 + list.length) % list.length]; }
+    while (history.length && !t) { const id = history.pop(); t = q.find(x => x.id === id); }
+    if (!t) { const i = idx(); t = q[(i - 1 + q.length) % q.length]; }
     const keep = history.slice();
     load(t, 0, true);
     history = keep;
   }
   function playAt(i) {
-    const t = list[i];
+    const t = shown()[i];
     if (!t) return;
     started = true; body.classList.add('started');
+    qName = view;
     if (t.id === curId) { if (audio.paused) go(); return; }
     setMode('own', true);
     load(t, 0, true);
@@ -599,6 +636,8 @@ footer a:hover{color:var(--ink)}
   }
   let ambFlip = false, cvFlip = false, accRgb = '176,65,138';
   function show(t) {
+    stageId = t.id;
+    paintStar();
     $('tName').textContent = t.name || t.title;
     $('tVer').textContent = t.version || '';
     $('tArt').textContent = [t.artist, t.year].filter(Boolean).join(' · ');
@@ -625,14 +664,45 @@ footer a:hover{color:var(--ink)}
     msMeta(t);
   }
   function renderList() {
-    const total = list.reduce((s, t) => s + t.duration, 0);
-    $('sum').textContent = `${list.length} ${plural(list.length, ['песня', 'песни', 'песен'])} · ${Math.round(total / 60)} мин`;
-    $('ol').innerHTML = list.map((t, i) => `<li data-id="${esc(t.id)}"><button type="button" data-i="${i}" aria-label="${esc(t.title)}">` +
+    const rows = shown();
+    const total = rows.reduce((s, t) => s + t.duration, 0);
+    $('favN').textContent = favList().length || '';
+    $('tabAll').setAttribute('aria-selected', view === 'all');
+    $('tabFav').setAttribute('aria-selected', view === 'fav');
+    $('sum').textContent = view === 'fav'
+      ? (rows.length ? `${rows.length} ${plural(rows.length, ['песня', 'песни', 'песен'])} в избранном · ${Math.round(total / 60)} мин` : 'ваши любимые песни')
+      : `${rows.length} ${plural(rows.length, ['песня', 'песни', 'песен'])} · ${Math.round(total / 60)} мин`;
+    if (view === 'fav' && !rows.length) {
+      $('ol').innerHTML = '<li class="empty">Нажмите <b>звёздочку</b> у песни, и она появится здесь. Избранное можно слушать подряд, как свой плейлист.</li>';
+      return;
+    }
+    $('ol').innerHTML = rows.map((t, i) => { const on = favs.includes(t.id); return `<li data-id="${esc(t.id)}"><button type="button" class="tr" data-i="${i}" aria-label="${esc(t.title)}">` +
       `<span class="n"><span>${i + 1}</span><span class="eq"><i></i><i></i><i></i></span></span>` +
       `<img class="th" src="${esc(t.thumb || t.cover || '/favicon.svg')}" alt="" width="52" height="52" loading="lazy">` +
       `<span class="tx"><span class="nm">${esc(t.name || t.title)}</span><span class="vs">${esc([t.version, t.artist !== 'VitAlis' ? t.artist : ''].filter(Boolean).join(' · ') || t.artist)}</span><span class="air">сейчас в эфире</span></span>` +
-      `<span class="du">${fmt(t.duration)}</span></button></li>`).join('');
+      `<span class="du">${fmt(t.duration)}</span></button>` +
+      `<button type="button" class="fv${on ? ' on' : ''}" data-fav="${esc(t.id)}" aria-pressed="${on}" aria-label="${on ? 'Убрать из избранного' : 'В избранное'}" title="${on ? 'Убрать из избранного' : 'В избранное'}"><svg><use href="#i-star"/></svg></button></li>`; }).join('');
     mark(); markAir();
+  }
+  function paintStar() {
+    const on = !!stageId && favs.includes(stageId);
+    const b = $('bFav');
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', on ? 'Убрать из избранного' : 'В избранное');
+    b.title = on ? 'Убрать из избранного' : 'В избранное';
+  }
+  function toggleFav(id, btn) {
+    if (!id) return;
+    const on = !favs.includes(id);
+    favs = on ? favs.concat(id) : favs.filter(x => x !== id);
+    store.set('vr-fav', JSON.stringify(favs));
+    fetch(`${API}/like?lid=${lid}&t=${encodeURIComponent(id)}&v=${on ? 1 : 0}`, {mode: 'no-cors', keepalive: true}).catch(() => {});
+    renderList();
+    paintStar();
+    const target = btn && btn.id === 'bFav' ? btn : document.querySelector(`#ol .fv[data-fav="${CSS.escape(id)}"]`);
+    if (target && on) { target.classList.remove('pop'); void target.offsetWidth; target.classList.add('pop'); }
+    toast(on ? 'Добавлено в избранное' : 'Убрано из избранного');
   }
   function mark() {
     document.querySelectorAll('#ol li').forEach(li => li.classList.toggle('cur', li.dataset.id === curId));
@@ -669,7 +739,15 @@ footer a:hover{color:var(--ink)}
   $('mLive').onclick = () => setMode('live');
   $('bAir').onclick = () => setMode('live');
   $('mOwn').onclick = () => { setMode('own', true); if (!started) toggle(); };
-  $('ol').onclick = e => { const b = e.target.closest('button[data-i]'); if (b) playAt(+b.dataset.i); };
+  $('ol').onclick = e => {
+    const f = e.target.closest('[data-fav]');
+    if (f) { toggleFav(f.dataset.fav, f); return; }
+    const b = e.target.closest('button[data-i]');
+    if (b) playAt(+b.dataset.i);
+  };
+  $('bFav').onclick = e => toggleFav(stageId, e.currentTarget);
+  $('tabAll').onclick = () => { view = 'all'; renderList(); };
+  $('tabFav').onclick = () => { view = 'fav'; renderList(); };
   const seek = $('seek');
   seek.addEventListener('input', () => {
     dragging = true;
@@ -748,6 +826,7 @@ footer a:hover{color:var(--ink)}
     else if (k === 'n' || k === 'т') next(false);
     else if (k === 'p' || k === 'з') prev();
     else if (k === 'm' || k === 'ь') $('bMute').click();
+    else if (k === 'f' || k === 'а') toggleFav(stageId, $('bFav'));
   });
 
   /* ---------- мини-плеер на телефоне ---------- */

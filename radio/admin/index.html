@@ -92,7 +92,11 @@ ol.top{list-style:none;padding:0;margin-top:12px;display:flex;flex-direction:col
 ol.top li{display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;gap:10px;align-items:center;counter-increment:t}
 ol.top li::before{content:counter(t);color:var(--mut);font:700 13px "Exo 2";text-align:center}
 ol.top img{width:40px;height:40px;border-radius:9px;object-fit:cover}
-ol.top b{font:800 15px "Exo 2";font-variant-numeric:tabular-nums}
+ol.top b{font:800 15px "Exo 2";font-variant-numeric:tabular-nums;white-space:nowrap}
+ol.top b i{font-style:normal;color:var(--gold);margin-left:10px}
+ol.top b em{font-style:normal;color:var(--mut);font-weight:700;margin-left:10px}
+.lk{color:var(--gold);font:700 12px "Exo 2",sans-serif;white-space:nowrap}
+.lk:empty{display:none}
 .empty{color:var(--mut);font-size:13px;margin-top:12px}
 .side{display:flex;flex-direction:column;gap:16px}
 
@@ -128,6 +132,7 @@ ol.top b{font:800 15px "Exo 2";font-variant-numeric:tabular-nums}
   <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-sync" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16m0 4v-4h-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></symbol>
   <symbol id="i-save" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </svg>
 
@@ -172,6 +177,12 @@ ol.top b{font:800 15px "Exo 2";font-variant-numeric:tabular-nums}
       </section>
 
       <div class="side">
+        <section class="card" aria-labelledby="fh">
+          <h2 id="fh">В избранном</h2>
+          <p class="sub" id="favSub">Сколько слушателей отметили песню звёздочкой</p>
+          <ol class="top" id="favTop"></ol>
+          <p class="empty" id="favEmpty">Пока никто не отметил песни звёздочкой</p>
+        </section>
         <section class="card" aria-labelledby="ch">
           <h2 id="ch">По дням</h2>
           <p class="sub">Слушатели за последние две недели, по московскому времени</p>
@@ -225,6 +236,7 @@ ol.top b{font:800 15px "Exo 2";font-variant-numeric:tabular-nums}
   let drive = null;        // файлы в папке Radio
   let rows = [];           // [{id, hidden}] текущий вид в админке
   let saved = '';          // подпись сохранённого вида
+  let likes = {};          // звёзды слушателей по трекам
   const byId = () => new Map((pub ? pub.tracks : []).map(t => [t.id, t]));
   const sig = r => r.map(x => x.id + (x.hidden ? '-' : '+')).join(',');
 
@@ -272,7 +284,7 @@ ol.top b{font:800 15px "Exo 2";font-variant-numeric:tabular-nums}
         `<span class="hd" aria-hidden="true"><svg><use href="#i-grip"/></svg></span>` +
         `<span class="no">${i + 1}</span>` +
         `<img src="${esc(t.thumb ? '/radio/' + t.thumb : '/favicon.svg')}" alt="" width="48" height="48" loading="lazy">` +
-        `<span class="tx"><span class="nm">${esc(t.name || t.title)}</span><span class="vs">${t.version ? `<span>${esc(t.version)}</span>` : ''}${tags.join('')}</span></span>` +
+        `<span class="tx"><span class="nm">${esc(t.name || t.title)}</span><span class="vs">${t.version ? `<span>${esc(t.version)}</span>` : ''}<span class="lk" data-lk="${esc(r.id)}">${likes[r.id] ? '★ ' + likes[r.id] : ''}</span>${tags.join('')}</span></span>` +
         `<span class="du">${t.duration ? fmt(t.duration) : ''}</span>` +
         `<span class="acts">` +
         `<button type="button" class="ic mv" data-a="up" aria-label="Выше"><svg><use href="#i-up"/></svg></button>` +
@@ -432,9 +444,17 @@ ol.top b{font:800 15px "Exo 2";font-variant-numeric:tabular-nums}
       const days = (s.byDay || []).slice(0, 14).reverse();
       const mx = Math.max(1, ...days.map(d => d.listeners));
       $('chart').innerHTML = days.length ? days.map(d => `<div class="col" title="${esc(d.day)}: ${d.listeners} слуш., ${d.plays} просл."><b>${d.listeners}</b><i style="height:${Math.round(d.listeners / mx * 100)}%"></i><em>${esc(d.day.slice(8, 10) + '.' + d.day.slice(5, 7))}</em></div>`).join('') : '<p class="empty">Данных пока нет</p>';
+      likes = {};
+      (s.likes || []).forEach(x => { likes[x.t] = x.n; });
       const top = (s.top || []).slice(0, 10);
       $('topEmpty').hidden = !!top.length;
-      $('top').innerHTML = top.map(x => { const t = info(x.t); return `<li><img src="${esc(t.thumb ? '/radio/' + t.thumb : '/favicon.svg')}" alt=""><span class="tx"><span class="nm">${esc(t.title)}</span></span><b>${x.plays}</b></li>`; }).join('');
+      $('top').innerHTML = top.map(x => { const t = info(x.t); return `<li><img src="${esc(t.thumb ? '/radio/' + t.thumb : '/favicon.svg')}" alt=""><span class="tx"><span class="nm">${esc(t.title)}</span></span><b title="прослушивания и звёзды">▶ ${x.plays}${likes[x.t] ? `<i>★ ${likes[x.t]}</i>` : ''}</b></li>`; }).join('');
+      const fav = (s.likes || []).slice(0, 15);
+      const stars = s.total && s.total.likes || 0;
+      $('favEmpty').hidden = !!fav.length;
+      $('favSub').textContent = fav.length ? `Всего звёзд: ${stars}. Сколько слушателей отметили песню звёздочкой` : 'Сколько слушателей отметили песню звёздочкой';
+      $('favTop').innerHTML = fav.map(x => { const t = info(x.t); return `<li><img src="${esc(t.thumb ? '/radio/' + t.thumb : '/favicon.svg')}" alt=""><span class="tx"><span class="nm">${esc(t.title)}</span></span><b title="звёзды и прослушивания"><i style="margin:0">★ ${x.n}</i><em>▶ ${x.plays || 0}</em></b></li>`; }).join('');
+      document.querySelectorAll('[data-lk]').forEach(el => { const n = likes[el.dataset.lk]; el.textContent = n ? '★ ' + n : ''; });
       $('upd').textContent = 'Статистика обновлена ' + new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit', second: '2-digit'}) + ', обновляется каждые 30 секунд';
     } catch {}
   }
