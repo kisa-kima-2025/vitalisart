@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Новогоднее Радио Вита · VitAlis</title>
+<meta name="description" content="Новогодний эфир песен VitAlis: общий эфир для всех слушателей, плейлист, обложки и отсчёт до Нового года.">
+<meta name="theme-color" content="#0b0614">
+<link rel="canonical" href="https://vitalisart.ru/radio/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VitAlis">
+<meta property="og:title" content="Новогоднее Радио Вита">
+<meta property="og:description" content="Включайте эфир и встречайте Новый год с песнями VitAlis.">
+<meta property="og:url" content="https://vitalisart.ru/radio/">
+<meta property="og:image" content="https://vitalisart.ru/radio/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://n8n.marais.top">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0612;--ink:#f8f1fb;--mut:#bcaec4;--line:rgba(255,255,255,.1);--glass:rgba(24,13,33,.56);--coral:#ff5b3a;--pink:#ff3d6e;--gold:#ffd07a;--acc:176,65,138;--s:clamp(230px,calc(100vh - 556px),380px)}
+[hidden]{display:none!important}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;color-scheme:dark}
+body{font:16px/1.5 Manrope,system-ui,sans-serif;min-height:100vh;min-height:100dvh;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:12px}
+a{color:inherit}
+svg{display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* небо, подсветка обложки, снег */
+.sky{position:fixed;inset:0;z-index:-4;background:radial-gradient(110% 70% at 50% -12%,#2d1239 0%,transparent 62%),radial-gradient(70% 55% at 105% 105%,#1b1142 0%,transparent 70%),radial-gradient(60% 50% at -5% 80%,#2a0f24 0%,transparent 70%),linear-gradient(#0e0718,#06030b)}
+.amb{position:fixed;inset:-12%;z-index:-3;background:center/cover no-repeat;filter:blur(80px) saturate(1.6);opacity:0;transition:opacity 1.6s ease;transform:translateZ(0)}
+.amb.on{opacity:.38}
+.halo{position:fixed;z-index:-3;width:80vmax;height:80vmax;left:50%;top:-30vmax;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(var(--acc),.42),transparent);transition:background 1.4s}
+#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#snow{z-index:-2}
+#fx{z-index:40}
+
+/* гирлянда */
+.garland{position:absolute;top:0;left:0;right:0;height:52px;z-index:3;pointer-events:none;overflow:hidden}
+.garland svg{width:100%;height:100%}
+.garland .b{animation:tw 2.6s ease-in-out infinite}
+.garland .g{animation:tg 2.6s ease-in-out infinite}
+@keyframes tw{0%,100%{fill-opacity:1}50%{fill-opacity:.45}}
+@keyframes tg{0%,100%{opacity:1}50%{opacity:.25}}
+
+.wrap{position:relative;max-width:1260px;margin:0 auto;padding:50px clamp(14px,3.6vw,40px) calc(28px + env(safe-area-inset-bottom))}
+
+/* шапка */
+.top{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin-bottom:clamp(14px,2vw,20px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
+.flake{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--coral),var(--pink));box-shadow:0 10px 30px -8px rgba(255,70,90,.8)}
+.flake svg{width:26px;height:26px;animation:spin 18s linear infinite}
+.brand b{display:block;font:800 clamp(21px,2.6vw,28px)/1.05 "Exo 2",sans-serif;letter-spacing:.005em}
+.brand small{display:block;color:var(--mut);font-size:13px;line-height:1.3;margin-top:3px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:14px;white-space:nowrap;text-decoration:none}
+.chip b{font:700 15px "Exo 2",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.03em;color:var(--gold)}
+.chip small{color:var(--mut);font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff3b4a;flex:none;animation:pulse 1.8s infinite}
+a.chip:hover{border-color:rgba(255,255,255,.28)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,74,.65)}70%{box-shadow:0 0 0 9px rgba(255,59,74,0)}100%{box-shadow:0 0 0 0 rgba(255,59,74,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* основная сетка */
+main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:clamp(14px,2.2vw,26px);align-items:start}
+.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:32px;-webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25);box-shadow:0 30px 80px -40px rgba(0,0,0,.8)}
+
+/* сцена */
+.stage{padding:22px clamp(16px,2.6vw,34px) 22px;display:flex;flex-direction:column;align-items:center;gap:12px;overflow:hidden}
+.deck{margin-top:8px!important}
+.info{margin-top:4px}
+.mode{display:inline-flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.mode button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 16px;border-radius:999px;font-weight:700;font-size:14px;color:var(--mut);transition:color .2s,background .3s,box-shadow .3s}
+.mode button[aria-pressed=true]{color:#fff;background:linear-gradient(135deg,var(--coral),var(--pink));box-shadow:0 8px 22px -6px rgba(255,70,90,.75)}
+.mode .lv::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.9}
+.mode .lv[aria-pressed=true]::before{background:#fff;animation:pulse 1.8s infinite}
+
+.deck{position:relative;width:var(--s);height:var(--s);margin:6px 0 2px}
+.disc{position:absolute;top:calc(var(--s)*.04);left:calc(var(--s)*.04);width:calc(var(--s)*.92);height:calc(var(--s)*.92);transition:transform 1s cubic-bezier(.2,.8,.2,1);border-radius:50%}
+.deck.spin .disc{transform:translateX(calc(var(--s)*.14))}
+.deck.spin .cover{transform:translateX(calc(var(--s)*-.12))}
+.disc i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 31%,#0a0a0d 31.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#121216 0 1.2px,#1d1c22 1.8px 3.2px);box-shadow:0 24px 60px -10px rgba(0,0,0,.75),inset 0 0 0 2px rgba(255,255,255,.05);animation:spin 2.4s linear infinite;animation-play-state:paused}
+.deck.spin .disc i{animation-play-state:running}
+.disc i::before{content:"";position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,#0a0a0d 0 5%,rgba(0,0,0,0) 5.5%),var(--lbl,linear-gradient(135deg,var(--coral),var(--pink))) center/cover;box-shadow:0 0 0 3px #0b0b0e}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.09) 12%,transparent 18% 58%,rgba(255,255,255,.07) 62%,transparent 68%);pointer-events:none}
+.cover{position:absolute;left:0;top:0;width:var(--s);height:var(--s);border-radius:24px;overflow:visible;box-shadow:0 34px 90px -24px rgba(var(--acc),.85),0 14px 40px -10px rgba(0,0,0,.7);transition:box-shadow 1.2s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px;opacity:0;transition:opacity .8s}
+.cover img.on{opacity:1}
+.cover::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none}
+.cap{position:absolute;left:-2.5%;top:-6.5%;width:105%;height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.start{position:absolute;inset:0;z-index:3;display:grid;place-items:center;align-content:center;gap:12px;border-radius:24px;background:linear-gradient(180deg,rgba(10,6,18,.15),rgba(10,6,18,.62));color:#fff;font-weight:800;font-size:17px;transition:opacity .4s}
+.start span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--coral),var(--pink));box-shadow:0 16px 46px -8px rgba(255,70,90,.85);animation:breath 2.4s ease-in-out infinite}
+.start svg{width:38px;height:38px;margin-left:5px}
+.started .start{opacity:0;pointer-events:none}
+@keyframes breath{50%{transform:scale(1.07)}}
+
+.info{text-align:center;width:100%;max-width:560px}
+.t-name{font:800 clamp(27px,3.7vw,42px)/1.06 "Exo 2",sans-serif;letter-spacing:-.005em;overflow-wrap:anywhere}
+.t-meta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:10px;color:var(--mut);font-size:15px}
+.ver{padding:3px 11px;border-radius:999px;background:rgba(var(--acc),.26);border:1px solid rgba(var(--acc),.55);color:#fff;font-size:13px;font-weight:700;transition:background 1.2s,border-color 1.2s}
+.ver:empty{display:none}
+canvas.viz{width:100%;max-width:560px;height:30px;display:block}
+
+.prog{width:100%;max-width:560px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:10px;font:600 13px "Exo 2",sans-serif;font-variant-numeric:tabular-nums;color:var(--mut)}
+.prog span:last-child{text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer;--p:0%;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--coral),var(--gold)) 0/var(--p) 100% no-repeat,rgba(255,255,255,.15)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--coral),var(--gold)) 0/var(--p) 100% no-repeat,rgba(255,255,255,.15)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,91,58,.3);transition:transform .15s}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(255,91,58,.3)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
+input[type=range]:disabled{cursor:default;opacity:.55}
+
+.ctl{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,18px)}
+.ib{position:relative;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:var(--ink);transition:background .2s,color .2s,transform .15s}
+.ib:hover{background:rgba(255,255,255,.08)}
+.ib:active{transform:scale(.92)}
+.ib svg{width:25px;height:25px}
+.ib.sm svg{width:22px;height:22px}
+.ib.on{color:var(--gold)}
+.ib.on::after{content:"";position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+.ib .one{position:absolute;top:11px;right:9px;font:800 10px/1 "Exo 2";color:var(--gold)}
+.play{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#ff6a45,var(--pink));color:#fff;box-shadow:0 16px 44px -8px rgba(255,70,90,.8),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .15s,box-shadow .3s}
+.play:hover{box-shadow:0 18px 54px -6px rgba(255,70,90,.95),inset 0 1px 0 rgba(255,255,255,.35)}
+.play:active{transform:scale(.94)}
+.play svg{width:34px;height:34px}
+.play .i-play{margin-left:4px}
+.play .i-pause,.playing .play .i-play{display:none}
+.playing .play .i-pause{display:block}
+.play.busy{background:conic-gradient(from var(--a,0deg),#fff3,transparent 30%),linear-gradient(140deg,#ff6a45,var(--pink));animation:busy 1s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes busy{to{--a:360deg}}
+
+.extra{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--mut);transition:color .2s,border-color .2s,background .2s}
+.pill:hover{color:var(--ink);border-color:rgba(255,255,255,.25)}
+.pill.on{color:var(--gold);border-color:rgba(255,208,122,.45);background:rgba(255,208,122,.08)}
+.pill svg{width:18px;height:18px}
+.vol{display:flex;align-items:center;gap:6px;padding-left:4px}
+.vol input{width:110px}
+.vol .ib{width:38px;height:38px}
+.vol .ib svg{width:20px;height:20px}
+.touch .vol{display:none}
+
+/* плейлист */
+.list{display:flex;flex-direction:column;max-height:calc(100vh - 130px);max-height:calc(100dvh - 130px);position:sticky;top:16px;padding:18px 8px 8px}
+.lh{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 14px 12px}
+.lh h2{font:800 21px/1.1 "Exo 2",sans-serif}
+.lh p{color:var(--mut);font-size:13px;margin-top:4px}
+.lh .pill{min-height:34px;padding:0 12px;font-size:13px}
+ol{list-style:none;padding:0 2px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;overscroll-behavior:contain}
+li button{display:grid;grid-template-columns:26px 52px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:8px 10px;border-radius:18px;text-align:left;transition:background .2s}
+li button:hover{background:rgba(255,255,255,.06)}
+li.cur button{background:linear-gradient(90deg,rgba(var(--acc),.38),rgba(var(--acc),.08));box-shadow:inset 0 0 0 1px rgba(var(--acc),.55)}
+.n{color:var(--mut);font:700 13px "Exo 2",sans-serif;text-align:center}
+.eq{display:none;height:16px;align-items:flex-end;justify-content:center;gap:2px}
+.eq i{width:3px;height:100%;border-radius:2px;background:var(--gold);transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+li.cur .n span{display:none}
+li.cur .eq{display:flex}
+body:not(.playing) li.cur .eq i{animation-play-state:paused}
+.th{width:52px;height:52px;border-radius:13px;object-fit:cover;background:#221530}
+.tx{min-width:0}
+.nm{display:block;font-weight:800;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs{display:block;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du{font:600 13px "Exo 2",sans-serif;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}
+.air{display:none;margin-top:3px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ff6b78}
+li.onair .air{display:block}
+.lf{padding:12px 14px 8px;border-top:1px solid var(--line);margin-top:6px;display:flex;flex-wrap:wrap;gap:8px}
+.lf a{font-size:13px;text-decoration:none}
+
+footer{margin-top:clamp(20px,3vw,34px);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;color:var(--mut);font-size:13px;text-align:center}
+footer a{color:var(--mut)}
+footer a:hover{color:var(--ink)}
+
+/* мини-плеер на телефоне */
+.mini{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:none;grid-template-columns:46px minmax(0,1fr) 46px 46px;gap:10px;align-items:center;padding:7px;border-radius:22px;background:rgba(22,11,30,.86);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 18px 50px -12px rgba(0,0,0,.8);transform:translateY(150%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.mini.show{transform:none}
+.mini::before{content:"";position:absolute;left:0;top:0;height:2px;width:var(--p,0%);background:linear-gradient(90deg,var(--coral),var(--gold))}
+.mini img{width:46px;height:46px;border-radius:13px;object-fit:cover}
+.mini .tx b{display:block;font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .tx small{display:block;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini .play{width:46px;height:46px;box-shadow:none}
+.mini .play svg{width:22px;height:22px}
+.mini .ib{width:46px;height:46px}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:45;transform:translate(-50%,20px);opacity:0;padding:10px 18px;border-radius:999px;background:#fff;color:#1b1020;font-weight:700;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:.3s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* финал года */
+.finale{position:fixed;inset:0;z-index:39;display:grid;place-items:center;align-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(60% 50% at 50% 50%,rgba(10,6,18,.55),transparent)}
+.finale.show{opacity:1}
+.finale b{display:block;font:800 clamp(110px,24vw,260px)/.9 "Exo 2",sans-serif;background:linear-gradient(180deg,#fff,var(--gold) 60%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(255,120,80,.5))}
+.finale small{display:block;margin-top:10px;font:800 clamp(24px,4.4vw,46px)/1.1 "Exo 2",sans-serif;color:#fff;text-shadow:0 4px 30px rgba(255,100,90,.6)}
+.finale b.pop{animation:pop .9s cubic-bezier(.2,.9,.2,1)}
+@keyframes pop{0%{transform:scale(1.6);opacity:0}30%{opacity:1}100%{transform:scale(1)}}
+
+@media (max-width:980px){
+  :root{--s:min(72vw,360px)}
+  main{grid-template-columns:1fr}
+  .list{position:static;max-height:none}
+  ol{overflow:visible}
+  .mini{display:grid}
+  .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (max-width:560px){
+  :root{--s:min(70vw,330px)}
+  .top{gap:8px}
+  .brand{flex:1 1 100%}
+  .chip{min-height:34px;padding:0 12px;font-size:13px}
+  .chip.site{display:none}
+  .card{border-radius:26px}
+  .stage{padding:16px 12px 20px}
+  .ib{width:46px;height:46px}
+  .play{width:72px;height:72px}
+  li button{grid-template-columns:22px 48px minmax(0,1fr) auto;gap:10px;padding:7px 8px}
+  .th{width:48px;height:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  .flake svg,.disc i,.start span,.garland .b,.garland .g,.eq i{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="amb" id="ambA"></div><div class="amb" id="ambB"></div>
+<div class="halo"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="garland" id="garland" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.8v14.4c0 .8.9 1.3 1.6.8l11-7.2c.6-.4.6-1.3 0-1.7l-11-7.1C7.9 3.5 7 4 7 4.8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="M5 6.3v11.4c0 .8.9 1.2 1.5.8l8.3-5.7c.6-.4.6-1.2 0-1.6L6.5 5.5C5.9 5.1 5 5.5 5 6.3z"/><rect x="16.5" y="5" width="2.6" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M19 6.3v11.4c0 .8-.9 1.2-1.5.8l-8.3-5.7c-.6-.4-.6-1.2 0-1.6l8.3-5.7c.6-.4 1.5 0 1.5.8z"/><rect x="4.9" y="5" width="2.6" height="14" rx="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6C14.3 16 15.5 17 17.5 17H21m0 0-3-3m3 3-3 3M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M21 7h-3.5c-1.4 0-2.4.5-3.2 1.4M21 7l-3-3m3 3-3 3"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17 3l3 3-3 3M20 6H8a4 4 0 0 0-4 4v1M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4v-1"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.2v5.6c0 .6.4 1 1 1h3l4.3 3.6c.7.5 1.7.1 1.7-.8V5.4c0-.9-1-1.3-1.7-.8L8 8.2H5c-.6 0-1 .4-1 1z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M17 9a4.5 4.5 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.2v5.6c0 .6.4 1 1 1h3l4.3 3.6c.7.5 1.7.1 1.7-.8V5.4c0-.9-1-1.3-1.7-.8L8 8.2H5c-.6 0-1 .4-1 1z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M17 9.5l5 5m0-5-5 5"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="i-flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2M4 10.6l3.1-.9-.6-3.2M20 13.4l-3.1.9.6 3.2M4 13.4l3.1.9-.6 3.2M20 10.6l-3.1-.9.6-3.2"/></g></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/radio/" aria-label="Новогоднее Радио Вита">
+      <span class="flake"><svg><use href="#i-flake"/></svg></span>
+      <span><b>Радио Вита</b><small>новогодний эфир песен VitAlis</small></span>
+    </a>
+    <span class="chip" id="cd" aria-live="off"><span>до Нового года</span> <b id="cdT">--:--:--</b> <small>МСК</small></span>
+    <span class="chip" id="lis"><span class="dot"></span><span id="lisT">эфир открыт</span></span>
+    <a class="chip site" href="/">vitalisart.ru</a>
+  </header>
+
+  <main>
+    <section class="card stage" aria-label="Плеер">
+      <div class="mode" role="group" aria-label="Режим">
+        <button type="button" class="lv" id="mLive" aria-pressed="true">Общий эфир</button>
+        <button type="button" id="mOwn" aria-pressed="false">Мой плейлист</button>
+      </div>
+
+      <div class="deck" id="deck">
+        <div class="disc"><i></i></div>
+        <div class="cover" id="cover">
+          <img id="cvA" alt=""><img id="cvB" alt="">
+          <svg class="cap" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M2 22C3 13 12 8 22 10c5-7 17-9 25-3 8-7 21-6 28 1 9-6 21-5 27 2 8-6 21-6 28 1 8-5 19-4 25 3 9-4 19 0 23 7 5-1 9 3 9 8 0 3-2 4-4 4-2 0-3 2-3 5s-2 4-4 4-3-2-3-4v-4c0-1-1-2-3-2H58c-2 0-3 1-3 3v6c0 2-2 3-3 3s-3-1-3-3v-5c0-2-1-3-3-3H10c-3 0-8-2-8-7z"/><path fill="#dfe8f6" opacity=".7" d="M10 25h36c2 0 3 1 3 3H10c-3 0-5-1-6-3zM60 25h120c2 0 3 1 3 2H58c0-1 1-2 2-2z"/></svg>
+          <button type="button" class="start" id="start"><span><svg><use href="#i-play"/></svg></span>Включить эфир</button>
+        </div>
+      </div>
+
+      <div class="info">
+        <h1 class="t-name" id="tName">Новогоднее Радио Вита</h1>
+        <div class="t-meta"><span id="tArt">VitAlis</span><span class="ver" id="tVer"></span></div>
+      </div>
+
+      <canvas class="viz" id="viz" aria-hidden="true"></canvas>
+
+      <div class="prog">
+        <span id="tCur">0:00</span>
+        <input type="range" id="seek" min="0" max="100" step="0.1" value="0" aria-label="Позиция в треке">
+        <span id="tDur">0:00</span>
+      </div>
+
+      <div class="ctl">
+        <button type="button" class="ib sm" id="bShuf" aria-label="Перемешать" aria-pressed="false" title="Перемешать"><svg><use href="#i-shuffle"/></svg></button>
+        <button type="button" class="ib" id="bPrev" aria-label="Предыдущий трек" title="Предыдущий"><svg><use href="#i-prev"/></svg></button>
+        <button type="button" class="play" id="bPlay" aria-label="Слушать"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button>
+        <button type="button" class="ib" id="bNext" aria-label="Следующий трек" title="Следующий"><svg><use href="#i-next"/></svg></button>
+        <button type="button" class="ib sm on" id="bRep" aria-label="Повтор: весь плейлист" title="Повтор"><svg><use href="#i-repeat"/></svg><span class="one" hidden>1</span></button>
+      </div>
+
+      <div class="extra">
+        <div class="vol">
+          <button type="button" class="ib" id="bMute" aria-label="Без звука"><svg><use href="#i-vol"/></svg></button>
+          <input type="range" id="vol" min="0" max="1" step="0.01" value="1" aria-label="Громкость">
+        </div>
+        <button type="button" class="pill" id="bSleep" title="Таймер сна"><svg><use href="#i-moon"/></svg><span id="sleepT">Таймер сна</span></button>
+        <button type="button" class="pill" id="bShare"><svg><use href="#i-share"/></svg>Поделиться</button>
+      </div>
+    </section>
+
+    <section class="card list" aria-labelledby="lt">
+      <div class="lh">
+        <div><h2 id="lt">Плейлист эфира</h2><p id="sum">загружаю…</p></div>
+        <button type="button" class="pill" id="bAir" hidden>Вернуться в эфир</button>
+      </div>
+      <ol id="ol"></ol>
+      <div class="lf">
+        <a class="pill" href="https://band.link/vitalis" target="_blank" rel="noopener">Слушать VitAlis на площадках</a>
+        <a class="pill" href="/">Сайт VitAlis</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Новогоднее Радио Вита · все песни VitAlis</span>
+    <a href="/privacy.html">Счётчик слушателей анонимный</a>
+  </footer>
+</div>
+
+<div class="mini" id="mini" aria-label="Мини-плеер">
+  <img id="mCv" alt="">
+  <div class="tx"><b id="mName">Радио Вита</b><small id="mSub">VitAlis</small></div>
+  <button type="button" class="play" id="mPlay" aria-label="Слушать"><svg class="i-play"><use href="#i-play"/></svg><svg class="i-pause"><use href="#i-pause"/></svg></button>
+  <button type="button" class="ib" id="mNext" aria-label="Следующий трек"><svg><use href="#i-next"/></svg></button>
+</div>
+
+<div class="finale" id="finale" aria-live="polite"><b id="fNum"></b><small id="fTxt"></small></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  'use strict';
+  const API = 'https://n8n.marais.top/webhook/vitalis-radio';
+  const EPOCH = Date.UTC(2026, 11, 30, 21, 0, 0); // точка отсчёта общего эфира: 31.12.2026, 00:00 МСК
+  const NY = Date.UTC(2026, 11, 31, 21, 0, 0);    // Новый год по Москве
+  const $ = id => document.getElementById(id);
+  const body = document.body;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+  };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const iOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const touch = matchMedia('(pointer: coarse)').matches || iOS;
+  if (touch) body.classList.add('touch');
+
+  const audio = new Audio();
+  audio.preload = 'auto';
+
+  let data = null, list = [], curId = null, mode = 'live';
+  let shuffle = store.get('vr-shuf') === '1';
+  let repeat = store.get('vr-rep') || 'all';
+  let started = false, clockOff = 0, pending = null, heard = 0, counted = false, lastT = 0;
+  let history = [], dragging = false, sleepEnd = 0, listeners = null;
+
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
+  const now = () => Date.now() + clockOff;
+  const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600); };
+
+  /* ---------- данные ---------- */
+  async function loadPlaylist() {
+    const t0 = Date.now();
+    const r = await fetch('playlist.json?v=' + Math.floor(t0 / 30000), {cache: 'no-store'});
+    const t1 = Date.now();
+    const hd = r.headers.get('date');
+    if (hd) {
+      const off = Date.parse(hd) + 500 - (t0 + t1) / 2;
+      clockOff = Math.abs(off) > 2500 ? off : 0;
+    }
+    return r.json();
+  }
+  async function loadState() {
+    try {
+      const c = new AbortController();
+      const h = setTimeout(() => c.abort(), 5000);
+      const r = await fetch(API + '/state', {cache: 'no-store', signal: c.signal});
+      clearTimeout(h);
+      const s = await r.json();
+      return Array.isArray(s.order) ? s : null;
+    } catch { return null; }
+  }
+  function build(d, st) {
+    let tr = d.tracks.slice();
+    let hidden = new Set(tr.filter(t => t.hidden).map(t => t.id));
+    if (st) {
+      hidden = new Set(st.hidden || []);
+      if (st.order && st.order.length) {
+        const pos = new Map(st.order.map((id, i) => [id, i]));
+        const base = new Map(tr.map((t, i) => [t.id, i]));
+        tr.sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e6 + base.get(a.id)) - (pos.has(b.id) ? pos.get(b.id) : 1e6 + base.get(b.id)));
+      }
+    }
+    return tr.filter(t => !hidden.has(t.id) && t.duration > 0);
+  }
+  function setList(next) {
+    const sig = a => a.map(t => t.id).join(',');
+    if (sig(next) === sig(list)) return;
+    list = next;
+    renderList();
+  }
+  const idx = () => list.findIndex(t => t.id === curId);
+  const cur = () => list[idx()] || (data && data.tracks.find(t => t.id === curId));
+
+  /* ---------- общий эфир ---------- */
+  function livePos() {
+    const total = list.reduce((s, t) => s + t.duration, 0);
+    if (!total) return null;
+    let x = ((now() - EPOCH) / 1000) % total;
+    if (x < 0) x += total;
+    for (let i = 0; i < list.length; i++) {
+      if (x < list[i].duration) return {i, off: x};
+      x -= list[i].duration;
+    }
+    return {i: 0, off: 0};
+  }
+
+  /* ---------- проигрывание ---------- */
+  function load(t, off, play) {
+    if (!t) return;
+    if (curId && curId !== t.id) history.push(curId);
+    if (history.length > 50) history.shift();
+    curId = t.id;
+    pending = off > 1 ? {off, at: now()} : null;
+    heard = 0; counted = false; lastT = 0;
+    audio.src = t.src;
+    show(t);
+    if (play) go();
+  }
+  function go() {
+    initAnalyser();
+    if (actx && actx.state === 'suspended') actx.resume();
+    $('bPlay').classList.add('busy');
+    const p = audio.play();
+    if (p && p.catch) p.catch(err => {
+      $('bPlay').classList.remove('busy');
+      if (err && err.name === 'NotAllowedError') body.classList.remove('started');
+    });
+  }
+  function startLive() {
+    const lp = livePos();
+    if (!lp) return;
+    const t = list[lp.i];
+    if (t.id === curId && audio.src && !audio.ended && audio.readyState > 0) {
+      const target = lp.off;
+      if (Math.abs(audio.currentTime - target) > 4) audio.currentTime = target;
+      go();
+    } else {
+      load(t, lp.off, true);
+    }
+  }
+  function setMode(m, silent) {
+    mode = m;
+    $('mLive').setAttribute('aria-pressed', m === 'live');
+    $('mOwn').setAttribute('aria-pressed', m === 'own');
+    $('bAir').hidden = m === 'live' || !started;
+    $('seek').disabled = false;
+    markAir();
+    if (!silent && m === 'live') { started = true; body.classList.add('started'); startLive(); }
+  }
+  function toggle() {
+    if (!list.length) return;
+    if (!started || !curId) {
+      started = true;
+      body.classList.add('started');
+      if (mode === 'live') startLive(); else load(list[0], 0, true);
+      return;
+    }
+    if (audio.paused) {
+      if (mode === 'live') startLive(); else go();
+    } else audio.pause();
+  }
+  function nextIdx(auto) {
+    if (!list.length) return -1;
+    if (shuffle && list.length > 1) {
+      let j;
+      do j = Math.floor(Math.random() * list.length); while (j === idx());
+      return j;
+    }
+    let i = idx() + 1;
+    if (i >= list.length) {
+      if (auto && repeat === 'off') return -1;
+      i = 0;
+    }
+    return i;
+  }
+  function next(auto) {
+    if (mode === 'live' && !auto) setMode('own', true);
+    const i = nextIdx(auto);
+    if (i < 0) { audio.pause(); return; }
+    started = true; body.classList.add('started');
+    $('bAir').hidden = mode === 'live';
+    load(list[i], 0, true);
+  }
+  function prev() {
+    if (mode === 'live') setMode('own', true);
+    if (audio.currentTime > 4) { audio.currentTime = 0; return; }
+    let t = null;
+    while (history.length && !t) { const id = history.pop(); t = list.find(x => x.id === id); }
+    if (!t) { const i = idx(); t = list[(i - 1 + list.length) % list.length]; }
+    const keep = history.slice();
+    load(t, 0, true);
+    history = keep;
+  }
+  function playAt(i) {
+    const t = list[i];
+    if (!t) return;
+    started = true; body.classList.add('started');
+    if (t.id === curId) { if (audio.paused) go(); return; }
+    setMode('own', true);
+    load(t, 0, true);
+  }
+
+  audio.addEventListener('loadedmetadata', () => {
+    if (pending) {
+      const off = pending.off + (now() - pending.at) / 1000;
+      if (off < audio.duration - 2) audio.currentTime = off;
+      pending = null;
+    }
+    $('tDur').textContent = fmt(audio.duration);
+  });
+  audio.addEventListener('playing', () => { $('bPlay').classList.remove('busy'); });
+  audio.addEventListener('waiting', () => { $('bPlay').classList.add('busy'); });
+  audio.addEventListener('play', () => { body.classList.add('playing'); $('deck').classList.add('spin'); setPlayLabels(); ping(); msState(); });
+  audio.addEventListener('pause', () => { body.classList.remove('playing'); $('deck').classList.remove('spin'); $('bPlay').classList.remove('busy'); setPlayLabels(); msState(); });
+  audio.addEventListener('ended', () => {
+    if (mode === 'live') return startLive();
+    if (repeat === 'one') { audio.currentTime = 0; go(); return; }
+    next(true);
+  });
+  audio.addEventListener('error', () => {
+    if (!audio.src || !started) return;
+    toast('Трек не загрузился, включаю следующий');
+    setTimeout(() => (mode === 'live' ? startLive() : next(true)), 1500);
+  });
+  audio.addEventListener('timeupdate', () => {
+    const t = audio.currentTime;
+    const d = t - lastT;
+    lastT = t;
+    if (d > 0 && d < 1.6 && !audio.paused) {
+      heard += d;
+      if (!counted && heard >= 30 && curId) {
+        counted = true;
+        fetch(`${API}/play?lid=${lid}&t=${encodeURIComponent(curId)}`, {mode: 'no-cors', keepalive: true}).catch(() => {});
+      }
+    }
+    progress();
+  });
+  audio.addEventListener('seeked', () => { lastT = audio.currentTime; });
+
+  function setPlayLabels() {
+    const lbl = audio.paused ? 'Слушать' : 'Пауза';
+    $('bPlay').setAttribute('aria-label', lbl);
+    $('mPlay').setAttribute('aria-label', lbl);
+  }
+  function progress() {
+    const d = audio.duration || (cur() || {}).duration || 0;
+    const t = audio.currentTime || 0;
+    const p = d ? (t / d * 100) : 0;
+    if (!dragging) {
+      $('seek').max = d || 100;
+      $('seek').value = t;
+      $('seek').style.setProperty('--p', p + '%');
+      $('tCur').textContent = fmt(t);
+    }
+    $('mini').style.setProperty('--p', p + '%');
+    if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && d && Math.floor(t) % 5 === 0) {
+      try { navigator.mediaSession.setPositionState({duration: d, position: Math.min(t, d), playbackRate: 1}); } catch {}
+    }
+  }
+
+  /* ---------- оформление трека ---------- */
+  function hexRgb(h) {
+    const n = parseInt(String(h || '#b0418a').slice(1), 16);
+    let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    // поднимаем слишком тёмные и тусклые цвета обложек до сочной подсветки
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    let hue = 0, s = 0, l = (mx + mn) / 2;
+    if (mx !== mn) {
+      const dd = mx - mn;
+      s = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn);
+      hue = mx === r ? (g - b) / dd + (g < b ? 6 : 0) : mx === g ? (b - r) / dd + 2 : (r - g) / dd + 4;
+      hue /= 6;
+    }
+    s = Math.max(s, .55); l = Math.min(Math.max(l, .5), .62);
+    const q = l < .5 ? l * (1 + s) : l + s - l * s, p = 2 * l - q;
+    const f = t => { t = (t + 1) % 1; return t < 1 / 6 ? p + (q - p) * 6 * t : t < .5 ? q : t < 2 / 3 ? p + (q - p) * (2 / 3 - t) * 6 : p; };
+    return [f(hue + 1 / 3), f(hue), f(hue - 1 / 3)].map(v => Math.round(v * 255)).join(',');
+  }
+  let ambFlip = false, cvFlip = false, accRgb = '176,65,138';
+  function show(t) {
+    $('tName').textContent = t.name || t.title;
+    $('tVer').textContent = t.version || '';
+    $('tArt').textContent = [t.artist, t.year].filter(Boolean).join(' · ');
+    document.title = (t.name || t.title) + ' · Радио Вита';
+    $('mName').textContent = t.name || t.title;
+    $('mSub').textContent = [t.version, t.artist].filter(Boolean).join(' · ');
+    accRgb = hexRgb(t.color);
+    document.documentElement.style.setProperty('--acc', accRgb);
+    const src = t.cover || '/favicon.svg';
+    const a = $(cvFlip ? 'cvA' : 'cvB'), b = $(cvFlip ? 'cvB' : 'cvA');
+    if (b.getAttribute('src') !== src) {
+      cvFlip = !cvFlip;
+      a.onload = () => { a.classList.add('on'); b.classList.remove('on'); };
+      a.src = src;
+      const am = $(ambFlip ? 'ambA' : 'ambB'), bm = $(ambFlip ? 'ambB' : 'ambA');
+      ambFlip = !ambFlip;
+      am.style.backgroundImage = `url("${src}")`;
+      am.classList.add('on'); bm.classList.remove('on');
+    }
+    $('mCv').src = t.thumb || src;
+    document.querySelector('.disc i').style.setProperty('--lbl', `url("${t.thumb || src}")`);
+    $('tCur').textContent = '0:00';
+    $('tDur').textContent = fmt(t.duration);
+    mark();
+    msMeta(t);
+  }
+  function renderList() {
+    const total = list.reduce((s, t) => s + t.duration, 0);
+    $('sum').textContent = `${list.length} ${plural(list.length, ['песня', 'песни', 'песен'])} · ${Math.round(total / 60)} мин`;
+    $('ol').innerHTML = list.map((t, i) => `<li data-id="${esc(t.id)}"><button type="button" data-i="${i}" aria-label="${esc(t.title)}">` +
+      `<span class="n"><span>${i + 1}</span><span class="eq"><i></i><i></i><i></i></span></span>` +
+      `<img class="th" src="${esc(t.thumb || t.cover || '/favicon.svg')}" alt="" width="52" height="52" loading="lazy">` +
+      `<span class="tx"><span class="nm">${esc(t.name || t.title)}</span><span class="vs">${esc([t.version, t.artist !== 'VitAlis' ? t.artist : ''].filter(Boolean).join(' · ') || t.artist)}</span><span class="air">сейчас в эфире</span></span>` +
+      `<span class="du">${fmt(t.duration)}</span></button></li>`).join('');
+    mark(); markAir();
+  }
+  function mark() {
+    document.querySelectorAll('#ol li').forEach(li => li.classList.toggle('cur', li.dataset.id === curId));
+  }
+  function markAir() {
+    const lp = mode === 'own' ? livePos() : null;
+    const id = lp ? list[lp.i].id : null;
+    document.querySelectorAll('#ol li').forEach(li => li.classList.toggle('onair', !!id && li.dataset.id === id && id !== curId));
+  }
+
+  /* ---------- Media Session: кнопки на экране блокировки ---------- */
+  function msMeta(t) {
+    if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+    const art = t.cover ? [{src: new URL(t.cover, location.href).href, sizes: '640x640', type: 'image/jpeg'}] : [];
+    navigator.mediaSession.metadata = new MediaMetadata({title: t.title, artist: t.artist, album: 'Новогоднее Радио Вита', artwork: art});
+  }
+  function msState() { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = audio.paused ? 'paused' : 'playing'; }
+  if ('mediaSession' in navigator) {
+    const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch {} };
+    h('play', () => { if (audio.paused) toggle(); });
+    h('pause', () => audio.pause());
+    h('nexttrack', () => next(false));
+    h('previoustrack', () => prev());
+    h('seekto', e => { if (mode === 'live') setMode('own', true); audio.currentTime = e.seekTime; });
+  }
+
+  /* ---------- управление ---------- */
+  $('bPlay').onclick = toggle;
+  $('mPlay').onclick = toggle;
+  $('start').onclick = toggle;
+  $('bNext').onclick = () => next(false);
+  $('mNext').onclick = () => next(false);
+  $('bPrev').onclick = prev;
+  $('mLive').onclick = () => setMode('live');
+  $('bAir').onclick = () => setMode('live');
+  $('mOwn').onclick = () => { setMode('own', true); if (!started) toggle(); };
+  $('ol').onclick = e => { const b = e.target.closest('button[data-i]'); if (b) playAt(+b.dataset.i); };
+  const seek = $('seek');
+  seek.addEventListener('input', () => {
+    dragging = true;
+    $('tCur').textContent = fmt(seek.value);
+    seek.style.setProperty('--p', (seek.value / (seek.max || 1) * 100) + '%');
+  });
+  seek.addEventListener('change', () => {
+    dragging = false;
+    if (!curId) return;
+    if (mode === 'live') setMode('own', true);
+    audio.currentTime = +seek.value;
+  });
+  function paintShuf() { $('bShuf').classList.toggle('on', shuffle); $('bShuf').setAttribute('aria-pressed', shuffle); }
+  function paintRep() {
+    const b = $('bRep');
+    b.classList.toggle('on', repeat !== 'off');
+    b.querySelector('.one').hidden = repeat !== 'one';
+    b.setAttribute('aria-label', {all: 'Повтор: весь плейлист', one: 'Повтор: один трек', off: 'Повтор выключен'}[repeat]);
+  }
+  $('bShuf').onclick = () => { shuffle = !shuffle; store.set('vr-shuf', shuffle ? '1' : '0'); paintShuf(); toast(shuffle ? 'Перемешивание включено' : 'Перемешивание выключено'); if (mode === 'live' && started) setMode('own', true); };
+  $('bRep').onclick = () => { repeat = {all: 'one', one: 'off', off: 'all'}[repeat]; store.set('vr-rep', repeat); paintRep(); toast({all: 'Повтор всего плейлиста', one: 'Повтор одного трека', off: 'Повтор выключен'}[repeat]); if (mode === 'live' && started && repeat !== 'all') setMode('own', true); };
+  paintShuf(); paintRep();
+
+  const vol = $('vol');
+  const setVol = v => {
+    audio.volume = v;
+    vol.value = v;
+    vol.style.setProperty('--p', v * 100 + '%');
+    $('bMute').querySelector('use').setAttribute('href', v === 0 || audio.muted ? '#i-mute' : '#i-vol');
+  };
+  setVol(Math.min(1, Math.max(0, parseFloat(store.get('vr-vol') ?? '1') || 0)) || 1);
+  vol.addEventListener('input', () => { audio.muted = false; setVol(+vol.value); store.set('vr-vol', vol.value); });
+  $('bMute').onclick = () => { audio.muted = !audio.muted; setVol(audio.volume); };
+
+  $('bSleep').onclick = () => {
+    const steps = [0, 15, 30, 60];
+    const left = sleepEnd ? Math.ceil((sleepEnd - Date.now()) / 60000) : 0;
+    const nextM = steps[(steps.findIndex(m => m >= left && m > 0) + 1) % steps.length] || (left ? 0 : 15);
+    sleepEnd = nextM ? Date.now() + nextM * 60000 : 0;
+    paintSleep();
+    toast(nextM ? `Эфир выключится через ${nextM} мин` : 'Таймер сна выключен');
+  };
+  function paintSleep() {
+    const b = $('bSleep');
+    if (!sleepEnd) { b.classList.remove('on'); $('sleepT').textContent = 'Таймер сна'; return; }
+    const ms = sleepEnd - Date.now();
+    if (ms <= 0) {
+      sleepEnd = 0; paintSleep();
+      const v0 = audio.volume; let k = 0;
+      const fade = setInterval(() => { k++; audio.volume = Math.max(0, v0 * (1 - k / 40)); if (k >= 40) { clearInterval(fade); audio.pause(); audio.volume = v0; } }, 150);
+      return;
+    }
+    b.classList.add('on');
+    $('sleepT').textContent = `Сон через ${Math.ceil(ms / 60000)} мин`;
+  }
+  setInterval(paintSleep, 5000);
+
+  $('bShare').onclick = async () => {
+    const t = cur();
+    const url = 'https://vitalisart.ru/radio/';
+    const text = t ? `Слушаю «${t.title}» на Новогоднем Радио Вита` : 'Новогоднее Радио Вита: песни VitAlis';
+    try {
+      if (navigator.share) { await navigator.share({title: 'Новогоднее Радио Вита', text, url}); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text + ' ' + url); toast('Ссылка скопирована'); } catch { toast(url); }
+  };
+
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (k === ' ' || k === 'k' || k === 'л') { if (e.target.closest('button') && k === ' ') return; e.preventDefault(); toggle(); }
+    else if (k === 'ArrowRight' && curId) { if (mode === 'live') setMode('own', true); audio.currentTime = Math.min(audio.duration - 1, audio.currentTime + 10); }
+    else if (k === 'ArrowLeft' && curId) { if (mode === 'live') setMode('own', true); audio.currentTime = Math.max(0, audio.currentTime - 10); }
+    else if (k === 'n' || k === 'т') next(false);
+    else if (k === 'p' || k === 'з') prev();
+    else if (k === 'm' || k === 'ь') $('bMute').click();
+  });
+
+  /* ---------- мини-плеер на телефоне ---------- */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => $('mini').classList.toggle('show', !en.isIntersecting && started), {threshold: 0}).observe(document.querySelector('.ctl'));
+  }
+
+  /* ---------- слушатели ---------- */
+  const lid = store.get('vr-lid') || (() => {
+    const v = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join('');
+    store.set('vr-lid', v);
+    return v;
+  })();
+  let lastPing = 0;
+  async function ping(force) {
+    if (!force && Date.now() - lastPing < 15000) return;
+    lastPing = Date.now();
+    try {
+      const p = started && !audio.paused ? 1 : 0;
+      const r = await fetch(`${API}/ping?lid=${lid}&t=${encodeURIComponent(curId || '')}&p=${p}`, {cache: 'no-store'});
+      const d = await r.json();
+      listeners = +d.now || 0;
+      paintListeners();
+    } catch {}
+  }
+  function paintListeners() {
+    const n = listeners;
+    $('lisT').textContent = n > 0 ? `в эфире · ${n} ${plural(n, ['слушатель', 'слушателя', 'слушателей'])}` : 'эфир открыт';
+  }
+  setInterval(() => ping(true), 60000);
+
+  /* ---------- отсчёт до Нового года ---------- */
+  let finaleOn = false, celebrated = false;
+  function tick() {
+    const ms = NY - now();
+    if (ms > 0) {
+      const h = Math.floor(ms / 3.6e6), m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60;
+      $('cdT').textContent = (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      if (ms <= 10800 && !finaleOn) countdown();
+    } else if (!celebrated) {
+      celebrated = true;
+      $('cd').innerHTML = '<span>С Новым</span> <b>2027</b> <span>годом!</span>';
+      if (ms > -3600e3 && !finaleOn) celebrate();
+    }
+    markAir();
+  }
+  function countdown() {
+    finaleOn = true;
+    const f = $('finale'), n = $('fNum');
+    f.classList.add('show');
+    $('fTxt').textContent = 'до Нового года';
+    const step = () => {
+      const left = Math.ceil((NY - now()) / 1000);
+      if (left <= 0) { celebrate(); return; }
+      if (n.textContent !== String(left)) { n.textContent = left; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop'); }
+      setTimeout(step, 100);
+    };
+    step();
+  }
+  function celebrate() {
+    finaleOn = true;
+    const f = $('finale'), n = $('fNum');
+    f.classList.add('show');
+    n.textContent = '2027'; n.classList.remove('pop'); void n.offsetWidth; n.classList.add('pop');
+    $('fTxt').textContent = 'С Новым годом!';
+    fireworks(26000);
+    setTimeout(() => f.classList.remove('show'), 14000);
+  }
+  setInterval(tick, 250);
+
+  /* ---------- снег ---------- */
+  const sc = $('snow'), sx = sc.getContext('2d');
+  let flakes = [], sw = 0, sh = 0, dpr = 1;
+  function sizeSnow() {
+    dpr = Math.min(2, devicePixelRatio || 1);
+    sw = innerWidth; sh = innerHeight;
+    sc.width = sw * dpr; sc.height = sh * dpr;
+    sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = reduced ? 0 : Math.min(150, Math.round(sw * sh / (touch ? 12000 : 8000)));
+    flakes = Array.from({length: n}, () => ({x: Math.random() * sw, y: Math.random() * sh, r: .6 + Math.random() * 2.4, v: .25 + Math.random() * .9, ph: Math.random() * 6.28, o: .35 + Math.random() * .6}));
+  }
+  function snow() {
+    sx.clearRect(0, 0, sw, sh);
+    const t = performance.now() / 1000;
+    for (const f of flakes) {
+      f.y += f.v * (1 + f.r * .25);
+      f.x += Math.sin(t * .6 + f.ph) * .35 + .15;
+      if (f.y > sh + 5) { f.y = -5; f.x = Math.random() * sw; }
+      if (f.x > sw + 5) f.x = -5;
+      sx.globalAlpha = f.o;
+      sx.beginPath(); sx.arc(f.x, f.y, f.r, 0, 6.283); sx.fillStyle = '#fff'; sx.fill();
+    }
+    sx.globalAlpha = 1;
+  }
+
+  /* ---------- гирлянда ---------- */
+  const COLORS = ['#ff5b3a', '#ffd07a', '#7dffcf', '#b38cff', '#7fd0ff', '#ff6fb1'];
+  let glows = null;
+  function garland() {
+    const w = innerWidth, n = Math.max(3, Math.round(w / 180)), seg = w / n, top = 4, C = 60;
+    let path = `M0,${top}`;
+    const bulbs = [];
+    for (let i = 0; i < n; i++) {
+      const x0 = i * seg, x1 = x0 + seg, cx = x0 + seg / 2;
+      path += ` Q${cx},${C} ${x1},${top}`;
+      const k = Math.max(3, Math.round(seg / 36));
+      for (let j = 1; j < k; j++) {
+        const t = j / k;
+        bulbs.push([(1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * cx + t * t * x1, (1 - t) * (1 - t) * top + 2 * (1 - t) * t * C + t * t * top]);
+      }
+    }
+    let defs = COLORS.map((c, i) => `<radialGradient id="gg${i}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('');
+    let g = '', b = '';
+    bulbs.forEach(([x, y], i) => {
+      const c = i % COLORS.length, d = (-Math.random() * 2.6).toFixed(2);
+      g += `<circle class="g" cx="${x.toFixed(1)}" cy="${(y + 10).toFixed(1)}" r="15" fill="url(#gg${c})" style="animation-delay:${d}s"/>`;
+      b += `<rect x="${(x - 2.6).toFixed(1)}" y="${(y - 1).toFixed(1)}" width="5.2" height="4.5" rx="1" fill="#3a3540"/><ellipse class="b" cx="${x.toFixed(1)}" cy="${(y + 9.5).toFixed(1)}" rx="4.3" ry="6.4" fill="${COLORS[c]}" style="animation-delay:${d}s"/>`;
+    });
+    $('garland').innerHTML = `<svg viewBox="0 0 ${w} 52" preserveAspectRatio="none"><defs>${defs}</defs><g id="glows">${g}</g><path d="${path}" fill="none" stroke="#2c2833" stroke-width="1.6"/>${b}</svg>`;
+    glows = document.getElementById('glows');
+  }
+
+  /* ---------- визуализатор ---------- */
+  let actx = null, an = null, buf = null, beat = 0;
+  const fine = !touch && matchMedia('(hover: hover)').matches;
+  function initAnalyser() {
+    if (!fine || actx) return;
+    try {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = actx.createMediaElementSource(audio);
+      an = actx.createAnalyser();
+      an.fftSize = 256; an.smoothingTimeConstant = .78;
+      src.connect(an); an.connect(actx.destination);
+      buf = new Uint8Array(an.frequencyBinCount);
+    } catch { an = null; }
+  }
+  const vc = $('viz'), vx = vc.getContext('2d');
+  let vw = 0, vh = 0, bars = [];
+  function sizeViz() {
+    const r = vc.getBoundingClientRect();
+    vw = r.width; vh = r.height;
+    vc.width = vw * dpr; vc.height = vh * dpr;
+    vx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bars = new Array(Math.max(16, Math.floor(vw / 9))).fill(0);
+  }
+  function viz() {
+    const playing = !audio.paused;
+    const n = bars.length, t = performance.now() / 1000;
+    if (an && playing) an.getByteFrequencyData(buf);
+    let low = 0;
+    for (let i = 0; i < n; i++) {
+      let v;
+      if (an && playing) {
+        const k = Math.min(buf.length - 1, Math.floor(Math.pow(i / n, 1.6) * buf.length * .72));
+        v = buf[k] / 255;
+        if (i < n * .12) low += v;
+      } else if (playing) {
+        v = .25 + .45 * Math.abs(Math.sin(t * 2.1 + i * .55) * Math.sin(t * 1.3 + i * .21)) + .15 * Math.sin(t * 5 + i);
+        if (i < n * .12) low += v * .7;
+      } else v = .06;
+      bars[i] += (v - bars[i]) * .3;
+    }
+    beat += ((playing ? low / Math.max(1, Math.floor(n * .12)) : 0) - beat) * .25;
+    if (glows) glows.style.opacity = (.55 + beat * .6).toFixed(2);
+    vx.clearRect(0, 0, vw, vh);
+    const acc = accRgb;
+    const bw = vw / n;
+    const grad = vx.createLinearGradient(0, vh, 0, 0);
+    grad.addColorStop(0, `rgba(${acc},.95)`); grad.addColorStop(1, 'rgba(255,208,122,.95)');
+    vx.fillStyle = grad;
+    for (let i = 0; i < n; i++) {
+      const hgt = Math.max(2, bars[i] * vh);
+      const x = i * bw + bw * .2, w = bw * .6;
+      vx.beginPath();
+      if (vx.roundRect) vx.roundRect(x, (vh - hgt) / 2, w, hgt, w / 2); else vx.rect(x, (vh - hgt) / 2, w, hgt);
+      vx.fill();
+    }
+  }
+  function frame() {
+    if (!document.hidden) { if (!reduced) snow(); viz(); fxStep(); }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- салют ---------- */
+  const fc = $('fx'), fx = fc.getContext('2d');
+  let parts = [], rockets = [], fxUntil = 0;
+  function sizeFx() { fc.width = innerWidth * dpr; fc.height = innerHeight * dpr; fx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function fireworks(ms) { fxUntil = Date.now() + ms; }
+  function fxStep() {
+    if (!fxUntil && !parts.length && !rockets.length) return;
+    const W = innerWidth, H = innerHeight;
+    if (Date.now() < fxUntil && Math.random() < .06) rockets.push({x: W * (.15 + Math.random() * .7), y: H, vy: -(H / 75) * (.75 + Math.random() * .3), c: COLORS[Math.floor(Math.random() * COLORS.length)]});
+    if (Date.now() > fxUntil) fxUntil = 0;
+    fx.globalCompositeOperation = 'destination-out';
+    fx.fillStyle = 'rgba(0,0,0,.22)';
+    fx.fillRect(0, 0, W, H);
+    fx.globalCompositeOperation = 'lighter';
+    rockets = rockets.filter(r => {
+      r.y += r.vy; r.vy += H / 7000;
+      fx.fillStyle = r.c; fx.fillRect(r.x - 1.5, r.y, 3, 8);
+      if (r.vy >= -1.5) {
+        const k = 70 + Math.floor(Math.random() * 40);
+        for (let i = 0; i < k; i++) {
+          const a = Math.random() * 6.283, s = 1 + Math.random() * 4.2;
+          parts.push({x: r.x, y: r.y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, l: 1, c: Math.random() < .25 ? '#fff' : r.c});
+        }
+        return false;
+      }
+      return true;
+    });
+    parts = parts.filter(p => {
+      p.x += p.vx; p.y += p.vy; p.vy += .05; p.vx *= .985; p.vy *= .985; p.l -= .011;
+      if (p.l <= 0) return false;
+      fx.globalAlpha = p.l; fx.fillStyle = p.c;
+      fx.beginPath(); fx.arc(p.x, p.y, 1.8, 0, 6.283); fx.fill();
+      return true;
+    });
+    fx.globalAlpha = 1;
+    if (!fxUntil && !parts.length && !rockets.length) fx.clearRect(0, 0, W, H);
+  }
+
+  /* ---------- запуск ---------- */
+  function resize() { sizeSnow(); sizeViz(); sizeFx(); garland(); }
+  let rt;
+  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); });
+  resize();
+  requestAnimationFrame(frame);
+  tick();
+
+  async function boot() {
+    try {
+      data = await loadPlaylist();
+    } catch {
+      $('sum').textContent = 'Плейлист не загрузился, обновите страницу';
+      return;
+    }
+    setList(build(data, null));
+    const lp = livePos();
+    if (lp) show(list[lp.i]);
+    curId = null;
+    mark(); markAir();
+    const st = await loadState();
+    if (st) {
+      setList(build(data, st));
+      if (!started) { const p = livePos(); if (p) show(list[p.i]); }
+    }
+    ping(true);
+  }
+  boot();
+
+  // порядок из админки и новые треки подхватываются без перезагрузки
+  setInterval(async () => { const st = await loadState(); if (st && data) setList(build(data, st)); }, 120000);
+  setInterval(async () => {
+    try { const d = await loadPlaylist(); if (d && d.updated !== data.updated) { data = d; setList(build(data, await loadState())); } } catch {}
+  }, 600000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) ping(true); });
+})();
+</script>
+<script src="/metrika.js"></script>
+</body>
+</html>

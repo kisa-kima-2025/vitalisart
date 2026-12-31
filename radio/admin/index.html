@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Радио Вита · управление</title>
+<meta name="theme-color" content="#0b0614">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0614;--ink:#f8f1fb;--mut:#b9abc1;--line:rgba(255,255,255,.1);--card:rgba(26,14,36,.75);--coral:#ff5b3a;--pink:#ff3d6e;--gold:#ffd07a;--ok:#6fe3b0;--warn:#ffb35c}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--bg);color:var(--ink);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{font:15px/1.5 Manrope,system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(90% 60% at 50% -10%,#2b1238,transparent 60%),linear-gradient(#0e0718,#06030b)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:10px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:22px clamp(12px,3vw,32px) 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+header h1{font:800 clamp(22px,3vw,28px)/1.1 "Exo 2",sans-serif;margin-right:auto}
+header h1 small{display:block;font:500 13px Manrope,sans-serif;color:var(--mut);margin-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;font-weight:800;font-size:14px;background:rgba(255,255,255,.07);border:1px solid var(--line);text-decoration:none;transition:.2s;white-space:nowrap}
+.btn:hover{border-color:rgba(255,255,255,.3)}
+.btn.pri{background:linear-gradient(135deg,var(--coral),var(--pink));border-color:transparent;box-shadow:0 10px 26px -10px rgba(255,70,90,.8)}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.btn svg{width:18px;height:18px}
+.btn.busy svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+h2{font:800 19px/1.2 "Exo 2",sans-serif}
+.sub{color:var(--mut);font-size:13px;margin-top:4px}
+
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stat{padding:16px}
+.stat b{display:block;font:800 clamp(24px,3vw,32px)/1 "Exo 2",sans-serif;font-variant-numeric:tabular-nums}
+.stat span{display:block;color:var(--mut);font-size:13px;margin-top:8px;line-height:1.3}
+.stat.live b{color:var(--gold)}
+.stat.live span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3b4a;margin-right:6px;vertical-align:1px;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,74,.6)}70%{box-shadow:0 0 0 8px rgba(255,59,74,0)}100%{box-shadow:0 0 0 0 rgba(255,59,74,0)}}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;align-items:start}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 6px}
+.status{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mut);font-size:13px;margin:8px 0 4px}
+.status b{color:var(--ink);font-weight:700}
+.note{margin-top:10px;padding:10px 14px;border-radius:14px;background:rgba(255,208,122,.08);border:1px solid rgba(255,208,122,.3);color:#ffe2ad;font-size:13px}
+.onair{margin-top:12px;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(255,59,74,.08);border:1px solid rgba(255,59,74,.3)}
+.onair img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.onair small{display:block;color:#ff9aa3;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.onair b{display:block;font-weight:800}
+
+ul.pl{list-style:none;padding:0;margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:34px 26px 48px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 8px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid transparent;transition:background .2s,opacity .2s}
+.row:hover{background:rgba(255,255,255,.06)}
+.row.off{opacity:.5}
+.row.off .nm{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.4)}
+.row.ghost{opacity:.3}
+.row.chosen{background:rgba(255,91,58,.14);border-color:rgba(255,91,58,.5)}
+.hd{width:34px;height:40px;display:grid;place-items:center;color:var(--mut);cursor:grab;touch-action:none;border-radius:10px}
+.hd:active{cursor:grabbing}
+.hd svg{width:18px;height:18px}
+.no{color:var(--mut);font:700 13px "Exo 2",sans-serif;text-align:center}
+.row img{width:48px;height:48px;border-radius:11px;object-fit:cover;background:#251733}
+.tx{min-width:0}
+.nm{display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vs{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:12px;color:var(--mut)}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.02em}
+.tag.new{background:rgba(255,208,122,.15);color:var(--gold)}
+.tag.gone{background:rgba(255,91,58,.15);color:#ff9b85}
+.du{font:700 13px "Exo 2",sans-serif;color:var(--mut);font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:2px}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--mut);transition:.2s}
+.ic:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.ic svg{width:19px;height:19px}
+.ic.mv{display:none}
+.nosort .ic.mv{display:grid}
+.nosort .hd{display:none}
+.nosort .row{grid-template-columns:26px 48px minmax(0,1fr) auto auto}
+
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;margin-top:16px;padding-bottom:22px;position:relative}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;height:100%;position:relative}
+.col i{display:block;width:100%;max-width:26px;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--gold),var(--coral));min-height:2px}
+.col em{position:absolute;bottom:-20px;font-style:normal;font-size:11px;color:var(--mut);white-space:nowrap}
+.col b{font:700 11px "Exo 2";color:var(--ink)}
+.legend{display:flex;gap:14px;color:var(--mut);font-size:12px;margin-top:6px}
+ol.top{list-style:none;padding:0;margin-top:12px;display:flex;flex-direction:column;gap:8px;counter-reset:t}
+ol.top li{display:grid;grid-template-columns:22px 40px minmax(0,1fr) auto;gap:10px;align-items:center;counter-increment:t}
+ol.top li::before{content:counter(t);color:var(--mut);font:700 13px "Exo 2";text-align:center}
+ol.top img{width:40px;height:40px;border-radius:9px;object-fit:cover}
+ol.top b{font:800 15px "Exo 2";font-variant-numeric:tabular-nums}
+.empty{color:var(--mut);font-size:13px;margin-top:12px}
+.side{display:flex;flex-direction:column;gap:16px}
+
+.gate{max-width:520px;margin:12vh auto 0;text-align:center}
+.gate h2{font-size:26px;margin-bottom:10px}
+.gate p{color:var(--mut)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:50;transform:translate(-50%,20px);opacity:0;padding:11px 18px;border-radius:999px;background:#fff;color:#1b1020;font-weight:800;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.45);transition:.3s;pointer-events:none;max-width:calc(100vw - 24px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{background:#ff5b3a;color:#fff}
+.savebar{position:sticky;bottom:12px;z-index:20;margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px 10px 18px;border-radius:999px;background:rgba(40,18,48,.92);border:1px solid rgba(255,91,58,.5);box-shadow:0 14px 40px -10px rgba(0,0,0,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.savebar span{margin-right:auto;font-weight:700;font-size:14px}
+
+@media (max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:1fr}}
+@media (max-width:560px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card{padding:14px;border-radius:20px}
+  .row{grid-template-columns:30px 40px minmax(0,1fr) auto;gap:8px}
+  .row .no{display:none}
+  .row img{width:40px;height:40px}
+  .row .du{display:none}
+  .nosort .row{grid-template-columns:40px minmax(0,1fr) auto}
+  .btn{min-height:40px;padding:0 14px}
+  .savebar{border-radius:20px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></g></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.1A9.9 9.9 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></g></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16m0 4v-4h-4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header>
+    <h1>Радио Вита · управление<small>Порядок эфира, песни из папки Radio и статистика</small></h1>
+    <a class="btn" href="/radio/" target="_blank" rel="noopener">Открыть радио</a>
+  </header>
+
+  <div class="gate card" id="gate" hidden>
+    <h2>Нужна секретная ссылка</h2>
+    <p>Откройте управление по полной ссылке с ключом. Без ключа порядок эфира сохранить нельзя.</p>
+  </div>
+
+  <div id="app">
+    <section class="stats" aria-label="Статистика">
+      <div class="card stat live"><b id="sNow">–</b><span>сейчас слушают</span></div>
+      <div class="card stat"><b id="sTL">–</b><span>слушателей сегодня</span></div>
+      <div class="card stat"><b id="sTP">–</b><span>прослушиваний сегодня</span></div>
+      <div class="card stat"><b id="sAvg">–</b><span>минут в среднем на слушателя сегодня</span></div>
+      <div class="card stat"><b id="sAL">–</b><span>слушателей за всё время</span></div>
+      <div class="card stat"><b id="sAP">–</b><span>прослушиваний за всё время</span></div>
+    </section>
+
+    <div class="grid">
+      <section class="card" aria-labelledby="ph">
+        <h2 id="ph">Плейлист эфира</h2>
+        <p class="sub">Перетаскивайте песни за ручку слева, скрывайте глазом справа и сохраняйте. Новые слушатели услышат новый порядок сразу, открытые плееры подхватят его за пару минут.</p>
+        <div class="bar">
+          <button type="button" class="btn" id="bRefresh"><svg><use href="#i-sync"/></svg>Обновить из Google Drive</button>
+          <button type="button" class="btn" id="bSort" aria-pressed="false">Кнопки вверх и вниз</button>
+        </div>
+        <div class="status" id="status"></div>
+        <div class="note" id="note" hidden></div>
+        <div class="onair" id="onair" hidden><img id="oaImg" alt=""><div><small>сейчас в общем эфире</small><b id="oaName"></b><span class="sub" id="oaTime"></span></div></div>
+        <ul class="pl" id="pl"></ul>
+        <div class="savebar" id="savebar" hidden>
+          <span id="dirtyTxt">Есть несохранённые изменения</span>
+          <button type="button" class="btn" id="bUndo">Отменить</button>
+          <button type="button" class="btn pri" id="bSave"><svg><use href="#i-save"/></svg>Сохранить эфир</button>
+        </div>
+      </section>
+
+      <div class="side">
+        <section class="card" aria-labelledby="ch">
+          <h2 id="ch">По дням</h2>
+          <p class="sub">Слушатели за последние две недели, по московскому времени</p>
+          <div class="chart" id="chart"></div>
+          <div class="legend" id="legend"></div>
+        </section>
+        <section class="card" aria-labelledby="th">
+          <h2 id="th">Самые слушаемые</h2>
+          <p class="sub">Прослушивание засчитывается после 30 секунд звучания</p>
+          <ol class="top" id="top"></ol>
+          <p class="empty" id="topEmpty">Пока нет прослушиваний</p>
+        </section>
+        <p class="sub" id="upd"></p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.6/Sortable.min.js" integrity="sha512-csIng5zcB+XpulRUa+ev1zKo7zRNGpEaVfNB9On1no9KYTEY/rLGAEEpvgdw6nim1WdTuihZY1eqZ31K7/fZjw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(() => {
+  'use strict';
+  const API = 'https://n8n.marais.top/webhook/vitalis-radio';
+  const EPOCH = Date.UTC(2026, 11, 30, 21, 0, 0);
+  const $ = id => document.getElementById(id);
+  const ss = {get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} }};
+  const key = (new URLSearchParams(location.hash.slice(1)).get('k') || ss.get('vr-k') || '').trim();
+  if (key) ss.set('vr-k', key);
+  if (!key) { $('gate').hidden = false; $('app').hidden = true; return; }
+
+  const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const when = iso => { if (!iso) return 'ещё не было'; const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString('ru-RU', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow'}) + ' МСК'; };
+  const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
+  const toast = (msg, err) => { const t = $('toast'); t.textContent = msg; t.classList.toggle('err', !!err); t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3600); };
+  async function getJSON(url, ms = 12000) {
+    const c = new AbortController();
+    const h = setTimeout(() => c.abort(), ms);
+    try {
+      const r = await fetch(url, {cache: 'no-store', signal: c.signal});
+      const d = await r.json().catch(() => ({}));
+      return {ok: r.ok, status: r.status, d};
+    } finally { clearTimeout(h); }
+  }
+
+  let pub = null;          // radio/playlist.json: то, что уже на сайте
+  let state = null;        // порядок и скрытые из n8n
+  let drive = null;        // файлы в папке Radio
+  let rows = [];           // [{id, hidden}] текущий вид в админке
+  let saved = '';          // подпись сохранённого вида
+  const byId = () => new Map((pub ? pub.tracks : []).map(t => [t.id, t]));
+  const sig = r => r.map(x => x.id + (x.hidden ? '-' : '+')).join(',');
+
+  function fromDriveName(n) {
+    let t = String(n || '').replace(/\.(mp3|m4a|wav|flac|ogg)$/i, '').trim();
+    for (let i = 0; i < 3; i++) t = t.replace(/\s+OV-[A-Z0-9]+$/, '').replace(/\s*(?:-\s*)?\b\d{1,3}(?:-\d+)?\s*m(?:\s*cut)?$/i, '').replace(/\s+-\s+\d[\w-]*$/, '').replace(/\s+(?:cut|m)$/i, '');
+    return t.trim() || n;
+  }
+  function info(id) {
+    const t = byId().get(id);
+    if (t) return t;
+    const f = drive && drive.find(x => x.id === id);
+    const title = f ? fromDriveName(f.name) : id;
+    const m = title.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+    return {id, title, name: m ? m[1] : title, version: m ? m[2] : '', duration: 0, thumb: '', pending: true};
+  }
+
+  function compose() {
+    const tracks = pub ? pub.tracks : [];
+    const ids = tracks.map(t => t.id);
+    if (drive) drive.forEach(f => { if (!ids.includes(f.id)) ids.push(f.id); });
+    let order = ids.slice();
+    const st = state || (pub && pub.state) || {order: [], hidden: []};
+    if (st.order && st.order.length) {
+      const pos = new Map(st.order.map((id, i) => [id, i]));
+      const base = new Map(ids.map((id, i) => [id, i]));
+      order.sort((a, b) => (pos.has(a) ? pos.get(a) : 1e6 + base.get(a)) - (pos.has(b) ? pos.get(b) : 1e6 + base.get(b)));
+    }
+    const hidden = new Set(st.hidden || []);
+    rows = order.map(id => ({id, hidden: hidden.has(id)}));
+    saved = sig(rows);
+    render();
+  }
+
+  function render() {
+    const inDrive = drive ? new Set(drive.map(f => f.id)) : null;
+    const pubIds = new Set((pub ? pub.tracks : []).map(t => t.id));
+    $('pl').innerHTML = rows.map((r, i) => {
+      const t = info(r.id);
+      const tags = [];
+      if (!pubIds.has(r.id)) tags.push('<span class="tag new">ждёт публикации</span>');
+      if (inDrive && !inDrive.has(r.id)) tags.push('<span class="tag gone">удалена из папки</span>');
+      if (r.hidden) tags.push('<span>скрыта из эфира</span>');
+      return `<li class="row${r.hidden ? ' off' : ''}" data-id="${esc(r.id)}">` +
+        `<span class="hd" aria-hidden="true"><svg><use href="#i-grip"/></svg></span>` +
+        `<span class="no">${i + 1}</span>` +
+        `<img src="${esc(t.thumb ? '/radio/' + t.thumb : '/favicon.svg')}" alt="" width="48" height="48" loading="lazy">` +
+        `<span class="tx"><span class="nm">${esc(t.name || t.title)}</span><span class="vs">${t.version ? `<span>${esc(t.version)}</span>` : ''}${tags.join('')}</span></span>` +
+        `<span class="du">${t.duration ? fmt(t.duration) : ''}</span>` +
+        `<span class="acts">` +
+        `<button type="button" class="ic mv" data-a="up" aria-label="Выше"><svg><use href="#i-up"/></svg></button>` +
+        `<button type="button" class="ic mv" data-a="down" aria-label="Ниже"><svg><use href="#i-down"/></svg></button>` +
+        `<button type="button" class="ic" data-a="vis" aria-label="${r.hidden ? 'Вернуть в эфир' : 'Скрыть из эфира'}" title="${r.hidden ? 'Вернуть в эфир' : 'Скрыть из эфира'}"><svg><use href="#${r.hidden ? 'i-eyeoff' : 'i-eye'}"/></svg></button>` +
+        `</span></li>`;
+    }).join('');
+    dirty();
+    statusLine();
+    onAir();
+  }
+  function dirty() {
+    const d = sig(rows) !== saved;
+    $('savebar').hidden = !d;
+  }
+  function statusLine() {
+    const pubSet = new Set((pub ? pub.tracks : []).map(t => t.id));
+    const vis = rows.filter(r => !r.hidden && pubSet.has(r.id)).map(r => info(r.id));
+    const total = vis.reduce((s, t) => s + (t.duration || 0), 0);
+    const parts = [
+      `<span>В эфире: <b>${vis.length} ${plural(vis.length, ['песня', 'песни', 'песен'])}, ${Math.round(total / 60)} мин</b></span>`,
+      `<span>Сайт обновлён: <b>${when(pub && pub.updated)}</b></span>`,
+      `<span>Порядок сохранён: <b>${when(state && state.saved)}</b></span>`
+    ];
+    if (drive) parts.push(`<span>В папке Radio: <b>${drive.length} ${plural(drive.length, ['файл', 'файла', 'файлов'])}</b></span>`);
+    $('status').innerHTML = parts.join('');
+    const pubIds = new Set((pub ? pub.tracks : []).map(t => t.id));
+    const waiting = rows.filter(r => !pubIds.has(r.id)).length;
+    const gone = drive ? rows.filter(r => !drive.some(f => f.id === r.id)).length : 0;
+    const notes = [];
+    if (waiting) notes.push(`${waiting} ${plural(waiting, ['новая песня ждёт', 'новые песни ждут', 'новых песен ждут'])} публикации. Сайт проверяет папку каждые 5 минут и выкладывает песни сам, обычно за 5–15 минут.`);
+    if (gone) notes.push(`${gone} ${plural(gone, ['песня удалена', 'песни удалены', 'песен удалены'])} из папки и пропадут с сайта при следующей проверке.`);
+    $('note').hidden = !notes.length;
+    $('note').textContent = notes.join(' ');
+  }
+  function onAir() {
+    const pubIds = new Set((pub ? pub.tracks : []).map(t => t.id));
+    const st = state || {};
+    // эфир идёт по сохранённому порядку: считаем по нему, а не по несохранённому виду
+    let list = (pub ? pub.tracks : []).slice();
+    if (st.order && st.order.length) {
+      const pos = new Map(st.order.map((id, i) => [id, i]));
+      const base = new Map(list.map((t, i) => [t.id, i]));
+      list.sort((a, b) => (pos.has(a.id) ? pos.get(a.id) : 1e6 + base.get(a.id)) - (pos.has(b.id) ? pos.get(b.id) : 1e6 + base.get(b.id)));
+    }
+    const hidden = new Set(state ? state.hidden || [] : list.filter(t => t.hidden).map(t => t.id));
+    list = list.filter(t => !hidden.has(t.id) && pubIds.has(t.id));
+    const total = list.reduce((s, t) => s + t.duration, 0);
+    if (!total) { $('onair').hidden = true; return; }
+    let x = ((Date.now() - EPOCH) / 1000) % total;
+    let t = list[0];
+    for (const tr of list) { if (x < tr.duration) { t = tr; break; } x -= tr.duration; }
+    $('onair').hidden = false;
+    $('oaImg').src = t.thumb ? '/radio/' + t.thumb : '/favicon.svg';
+    $('oaName').textContent = t.title;
+    $('oaTime').textContent = `${fmt(x)} из ${fmt(t.duration)}`;
+  }
+
+  $('pl').addEventListener('click', e => {
+    const b = e.target.closest('button[data-a]');
+    if (!b) return;
+    const id = b.closest('li').dataset.id;
+    const i = rows.findIndex(r => r.id === id);
+    if (b.dataset.a === 'vis') rows[i].hidden = !rows[i].hidden;
+    if (b.dataset.a === 'up' && i > 0) [rows[i - 1], rows[i]] = [rows[i], rows[i - 1]];
+    if (b.dataset.a === 'down' && i < rows.length - 1) [rows[i + 1], rows[i]] = [rows[i], rows[i + 1]];
+    render();
+  });
+
+  let sortable = null;
+  function initSort() {
+    if (!window.Sortable) { document.body.classList.add('nosort'); $('bSort').hidden = true; return; }
+    sortable = Sortable.create($('pl'), {
+      handle: '.hd', animation: 180, ghostClass: 'ghost', chosenClass: 'chosen',
+      delay: 0, touchStartThreshold: 4, scroll: true, bubbleScroll: true,
+      onEnd: () => {
+        const ids = [...$('pl').children].map(li => li.dataset.id);
+        const m = new Map(rows.map(r => [r.id, r]));
+        rows = ids.map(id => m.get(id));
+        render();
+      }
+    });
+  }
+  $('bSort').onclick = () => {
+    const on = document.body.classList.toggle('nosort');
+    $('bSort').setAttribute('aria-pressed', on);
+    $('bSort').textContent = on ? 'Перетаскивание' : 'Кнопки вверх и вниз';
+  };
+
+  $('bUndo').onclick = () => compose();
+  $('bSave').onclick = async () => {
+    const b = $('bSave');
+    b.disabled = true;
+    const order = rows.map(r => r.id).join(',');
+    const hidden = rows.filter(r => r.hidden).map(r => r.id).join(',');
+    try {
+      const r = await getJSON(`${API}/save?k=${encodeURIComponent(key)}&order=${encodeURIComponent(order)}&hidden=${encodeURIComponent(hidden)}`);
+      if (r.status === 403) { toast('Ключ в ссылке не подошёл, изменения не сохранены', true); return; }
+      if (!r.ok || !r.d.ok) throw new Error(r.status);
+      toast('Эфир сохранён');
+      await loadState();
+      compose();
+    } catch {
+      toast('Не удалось сохранить, попробуйте ещё раз', true);
+    } finally { b.disabled = false; }
+  };
+  $('bRefresh').onclick = async () => {
+    const b = $('bRefresh');
+    b.disabled = true; b.classList.add('busy');
+    try {
+      const r = await getJSON(`${API}/save?k=${encodeURIComponent(key)}`);
+      if (r.status === 403) { toast('Ключ в ссылке не подошёл', true); return; }
+      const keep = sig(rows) !== saved ? rows.slice() : null;
+      await Promise.all([loadDrive(), loadPub(), loadState()]);
+      compose();
+      if (keep) {
+        // несохранённую расстановку не теряем: добавляем к ней новые песни
+        const known = new Set(keep.map(x => x.id));
+        rows = keep.concat(rows.filter(x => !known.has(x.id)));
+        render();
+      }
+      const pubIds = new Set(pub.tracks.map(t => t.id));
+      const fresh = drive.filter(f => !pubIds.has(f.id)).length;
+      toast(fresh ? `В папке ${fresh} ${plural(fresh, ['новая песня', 'новые песни', 'новых песен'])}, на сайте появятся за 5–15 минут` : 'Папка проверена, всё уже на сайте');
+    } catch {
+      toast('Google Drive сейчас не ответил, попробуйте через минуту', true);
+    } finally { b.disabled = false; b.classList.remove('busy'); }
+  };
+
+  async function loadPub() {
+    const r = await fetch('/radio/playlist.json?v=' + Date.now(), {cache: 'no-store'});
+    pub = await r.json();
+  }
+  async function loadState() {
+    const r = await getJSON(API + '/state');
+    if (r.ok && Array.isArray(r.d.order)) state = r.d;
+  }
+  async function loadDrive() {
+    const r = await getJSON(API + '/files', 20000);
+    if (r.ok && Array.isArray(r.d.files)) drive = r.d.files.filter(f => String(f.mimeType || '').startsWith('audio') || /\.mp3$/i.test(f.name));
+  }
+
+  async function loadStats() {
+    try {
+      const r = await getJSON(API + '/stats', 15000);
+      if (!r.ok) return;
+      const s = r.d;
+      $('sNow').textContent = s.now ?? 0;
+      $('sTL').textContent = s.today ? s.today.listeners : 0;
+      $('sTP').textContent = s.today ? s.today.plays : 0;
+      $('sAvg').textContent = s.today ? s.today.avgMinutes : 0;
+      $('sAL').textContent = s.total ? s.total.listeners : 0;
+      $('sAP').textContent = s.total ? s.total.plays : 0;
+      const days = (s.byDay || []).slice(0, 14).reverse();
+      const mx = Math.max(1, ...days.map(d => d.listeners));
+      $('chart').innerHTML = days.length ? days.map(d => `<div class="col" title="${esc(d.day)}: ${d.listeners} слуш., ${d.plays} просл."><b>${d.listeners}</b><i style="height:${Math.round(d.listeners / mx * 100)}%"></i><em>${esc(d.day.slice(8, 10) + '.' + d.day.slice(5, 7))}</em></div>`).join('') : '<p class="empty">Данных пока нет</p>';
+      const top = (s.top || []).slice(0, 10);
+      $('topEmpty').hidden = !!top.length;
+      $('top').innerHTML = top.map(x => { const t = info(x.t); return `<li><img src="${esc(t.thumb ? '/radio/' + t.thumb : '/favicon.svg')}" alt=""><span class="tx"><span class="nm">${esc(t.title)}</span></span><b>${x.plays}</b></li>`; }).join('');
+      $('upd').textContent = 'Статистика обновлена ' + new Date().toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit', second: '2-digit'}) + ', обновляется каждые 30 секунд';
+    } catch {}
+  }
+
+  (async () => {
+    initSort();
+    try { await loadPub(); } catch { pub = {tracks: []}; }
+    compose();
+    await Promise.all([loadState(), loadDrive()]);
+    compose();
+    loadStats();
+  })();
+  setInterval(loadStats, 30000);
+  setInterval(onAir, 1000);
+  setInterval(async () => {
+    try {
+      const old = pub && pub.updated;
+      await loadPub();
+      if (pub.updated !== old) {
+        if (sig(rows) === saved) compose(); else render();
+        toast('Сайт обновился: новые песни опубликованы');
+      }
+    } catch {}
+  }, 60000);
+})();
+</script>
+</body>
+</html>

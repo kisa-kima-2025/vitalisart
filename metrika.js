@@ -45,7 +45,7 @@
     b.id = 'ck';
     b.setAttribute('role', 'region');
     b.setAttribute('aria-label', 'Согласие на статистику');
-    b.innerHTML = '<p>Можно посчитать ваше посещение? Яндекс Метрика сохранит cookie в браузере. <a href="privacy.html">Подробнее</a></p><div><button type="button" data-v="yes">Разрешить</button><button type="button" data-v="no">Отказаться</button></div>';
+    b.innerHTML = '<p>Можно посчитать ваше посещение? Яндекс Метрика сохранит cookie в браузере. <a href="/privacy.html">Подробнее</a></p><div><button type="button" data-v="yes">Разрешить</button><button type="button" data-v="no">Отказаться</button></div>';
     b.onclick = e => {
       const v = e.target.dataset.v;
       if (!v) return;
