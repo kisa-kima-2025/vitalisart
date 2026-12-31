@@ -66,13 +66,22 @@ def clean_title(title):
         t = re.sub(r'\s*(?:-\s*)?\b\d{1,3}(?:-\d+)?\s*m(?:\s*cut)?$', '', t, flags=re.I)
         t = re.sub(r'\s+-\s+\d[\w-]*$', '', t)
         t = re.sub(r'\s+(?:cut|m)$', '', t, flags=re.I)
+        t = re.sub(r'\)\s+\d{1,3}$', ')', t)
+        t = re.sub(r'\)\s+-\s+\d.*$', ')', t)
     return t.strip(' -') or (title or '').strip()
 
 
-def split_title(title):
+def split_title(title, file=''):
     """«ДНК (Country Rave)» → («ДНК», «Country Rave»): название и версия."""
     m = re.match(r'^(.*?)\s*\(([^()]+)\)\s*$', title)
-    return (m.group(1).strip(), m.group(2).strip()) if m else (title, '')
+    if m:
+        return m.group(1).strip(), m.group(2).strip()
+    m = re.match(r'^(.+?)\s+-\s+(.+)$', title)
+    if m:
+        return m.group(1).strip(), m.group(2).strip()
+    # версия только в имени файла: «УХ&Ч (Street) - 12 m.mp3»
+    m = re.search(r'\(([^()]+)\)', from_name(file)) if file else None
+    return title, (m.group(1).strip() if m else '')
 
 
 def cover_files(img_bytes, out_big, out_small):
@@ -122,7 +131,7 @@ def process(f, site, ff):
     album = text(tags, 'TALB')
     year = text(tags, 'TDRC')[:4]
     genre = text(tags, 'TCON')
-    name, version = split_title(title)
+    name, version = split_title(title, f['name'])
 
     audio_dir = os.path.join(site, 'radio', 'audio')
     cov_dir = os.path.join(site, 'radio', 'covers')

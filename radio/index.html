@@ -54,8 +54,8 @@ svg{display:block}
 /* шапка */
 .top{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin-bottom:clamp(14px,2vw,20px)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-width:0}
-.flake{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--coral),var(--pink));box-shadow:0 10px 30px -8px rgba(255,70,90,.8)}
-.flake svg{width:26px;height:26px;animation:spin 18s linear infinite}
+.logo{position:relative;width:50px;height:50px;flex:none;border-radius:50%;padding:2px;background:conic-gradient(from 210deg,var(--coral),var(--gold),var(--pink),var(--coral));box-shadow:0 10px 30px -8px rgba(255,70,90,.75)}
+.logo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #120a1a}
 .brand b{display:block;font:800 clamp(21px,2.6vw,28px)/1.05 "Exo 2",sans-serif;letter-spacing:.005em}
 .brand small{display:block;color:var(--mut);font-size:13px;line-height:1.3;margin-top:3px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:14px;white-space:nowrap;text-decoration:none}
@@ -81,18 +81,13 @@ main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap
 .mode .lv[aria-pressed=true]::before{background:#fff;animation:pulse 1.8s infinite}
 
 .deck{position:relative;width:var(--s);height:var(--s);margin:6px 0 2px}
-.disc{position:absolute;top:calc(var(--s)*.04);left:calc(var(--s)*.04);width:calc(var(--s)*.92);height:calc(var(--s)*.92);transition:transform 1s cubic-bezier(.2,.8,.2,1);border-radius:50%}
-.deck.spin .disc{transform:translateX(calc(var(--s)*.14))}
-.deck.spin .cover{transform:translateX(calc(var(--s)*-.12))}
-.disc i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 31%,#0a0a0d 31.5% 33%,transparent 33.5%),repeating-radial-gradient(circle,#121216 0 1.2px,#1d1c22 1.8px 3.2px);box-shadow:0 24px 60px -10px rgba(0,0,0,.75),inset 0 0 0 2px rgba(255,255,255,.05);animation:spin 2.4s linear infinite;animation-play-state:paused}
-.deck.spin .disc i{animation-play-state:running}
-.disc i::before{content:"";position:absolute;inset:33%;border-radius:50%;background:radial-gradient(circle,#0a0a0d 0 5%,rgba(0,0,0,0) 5.5%),var(--lbl,linear-gradient(135deg,var(--coral),var(--pink))) center/cover;box-shadow:0 0 0 3px #0b0b0e}
-.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.09) 12%,transparent 18% 58%,rgba(255,255,255,.07) 62%,transparent 68%);pointer-events:none}
-.cover{position:absolute;left:0;top:0;width:var(--s);height:var(--s);border-radius:24px;overflow:visible;box-shadow:0 34px 90px -24px rgba(var(--acc),.85),0 14px 40px -10px rgba(0,0,0,.7);transition:box-shadow 1.2s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.deck::before{content:"";position:absolute;inset:-9%;border-radius:40px;background:radial-gradient(closest-side,rgba(var(--acc),.55),transparent 75%);opacity:.35;transform:scale(.92);transition:opacity 1.2s,transform 1.2s,background 1.2s;pointer-events:none}
+.deck.spin::before{opacity:1;transform:scale(1);animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.6;transform:scale(1.04)}}
+.cover{position:absolute;left:0;top:0;width:var(--s);height:var(--s);border-radius:24px;overflow:visible;box-shadow:0 34px 90px -24px rgba(var(--acc),.85),0 14px 40px -10px rgba(0,0,0,.7);transition:box-shadow 1.2s}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px;opacity:0;transition:opacity .8s}
 .cover img.on{opacity:1}
 .cover::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none}
-.cap{position:absolute;left:-2.5%;top:-6.5%;width:105%;height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 .start{position:absolute;inset:0;z-index:3;display:grid;place-items:center;align-content:center;gap:12px;border-radius:24px;background:linear-gradient(180deg,rgba(10,6,18,.15),rgba(10,6,18,.62));color:#fff;font-weight:800;font-size:17px;transition:opacity .4s}
 .start span{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,var(--coral),var(--pink));box-shadow:0 16px 46px -8px rgba(255,70,90,.85);animation:breath 2.4s ease-in-out infinite}
 .start svg{width:38px;height:38px;margin-left:5px}
@@ -223,7 +218,7 @@ footer a:hover{color:var(--ink)}
   .th{width:48px;height:48px}
 }
 @media (prefers-reduced-motion:reduce){
-  .flake svg,.disc i,.start span,.garland .b,.garland .g,.eq i{animation:none!important}
+  .start span,.garland .b,.garland .g,.eq i{animation:none!important}
 }
 </style>
 </head>
@@ -251,7 +246,7 @@ footer a:hover{color:var(--ink)}
 <div class="wrap">
   <header class="top">
     <a class="brand" href="/radio/" aria-label="Новогоднее Радио Вита">
-      <span class="flake"><svg><use href="#i-flake"/></svg></span>
+      <span class="logo"><img src="logo.jpg" alt="VitAlis" width="46" height="46"></span>
       <span><b>Радио Вита</b><small>новогодний эфир песен VitAlis</small></span>
     </a>
     <span class="chip" id="cd" aria-live="off"><span>до Нового года</span> <b id="cdT">--:--:--</b> <small>МСК</small></span>
@@ -267,10 +262,8 @@ footer a:hover{color:var(--ink)}
       </div>
 
       <div class="deck" id="deck">
-        <div class="disc"><i></i></div>
         <div class="cover" id="cover">
           <img id="cvA" alt=""><img id="cvB" alt="">
-          <svg class="cap" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M2 22C3 13 12 8 22 10c5-7 17-9 25-3 8-7 21-6 28 1 9-6 21-5 27 2 8-6 21-6 28 1 8-5 19-4 25 3 9-4 19 0 23 7 5-1 9 3 9 8 0 3-2 4-4 4-2 0-3 2-3 5s-2 4-4 4-3-2-3-4v-4c0-1-1-2-3-2H58c-2 0-3 1-3 3v6c0 2-2 3-3 3s-3-1-3-3v-5c0-2-1-3-3-3H10c-3 0-8-2-8-7z"/><path fill="#dfe8f6" opacity=".7" d="M10 25h36c2 0 3 1 3 3H10c-3 0-5-1-6-3zM60 25h120c2 0 3 1 3 2H58c0-1 1-2 2-2z"/></svg>
           <button type="button" class="start" id="start"><span><svg><use href="#i-play"/></svg></span>Включить эфир</button>
         </div>
       </div>
@@ -620,7 +613,6 @@ footer a:hover{color:var(--ink)}
       am.classList.add('on'); bm.classList.remove('on');
     }
     $('mCv').src = t.thumb || src;
-    document.querySelector('.disc i').style.setProperty('--lbl', `url("${t.thumb || src}")`);
     $('tCur').textContent = '0:00';
     $('tDur').textContent = fmt(t.duration);
     mark();
