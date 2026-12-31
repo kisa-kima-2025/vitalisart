@@ -2,25 +2,24 @@ name: Радио Вита
 
 on:
   schedule:
-    - cron: "*/5 * * * *"   # каждые 5 минут проверяет папку Radio на Google Drive
-  workflow_dispatch:        # ручной запуск кнопкой Run workflow
+    - cron: "*/5 * * * *"   # запасная проверка; основной запуск делает n8n через workflow_dispatch
+  workflow_dispatch:        # ручной запуск кнопкой Run workflow или из n8n
 
 permissions:
   contents: write
   pages: write
   id-token: write
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  radio:
+  sync:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    # своя очередь: синхронизацию BandLink и радио не отменяют друг друга
+    concurrency:
+      group: radio-sync
+      cancel-in-progress: false
+    outputs:
+      changed: ${{ steps.save.outputs.changed }}
     steps:
       - uses: actions/checkout@v4
 
@@ -52,14 +51,26 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - if: steps.save.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        uses: actions/configure-pages@v5
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - if: steps.save.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: .
 
-      - if: steps.save.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v5
