@@ -197,6 +197,8 @@ ol.top b{font:800 15px "Exo 2";font-variant-numeric:tabular-nums}
   'use strict';
   const API = 'https://n8n.marais.top/webhook/vitalis-radio';
   const EPOCH = Date.UTC(2026, 11, 30, 21, 0, 0);
+  const NY = Date.UTC(2026, 11, 31, 21, 0, 0);
+  const MIDNIGHT = '1DTrB2oARYIJWytjsBG5j86YlPJhArIPp'; // как в плеере: этот трек стартует ровно в 00:00 МСК
   const $ = id => document.getElementById(id);
   const ss = {get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch {} }};
   const key = (new URLSearchParams(location.hash.slice(1)).get('k') || ss.get('vr-k') || '').trim();
@@ -320,7 +322,10 @@ ol.top b{font:800 15px "Exo 2";font-variant-numeric:tabular-nums}
     list = list.filter(t => !hidden.has(t.id) && pubIds.has(t.id));
     const total = list.reduce((s, t) => s + t.duration, 0);
     if (!total) { $('onair').hidden = true; return; }
-    let x = ((Date.now() - EPOCH) / 1000) % total;
+    const mi = list.findIndex(tr => tr.id === MIDNIGHT);
+    const anchor = mi >= 0 ? list.slice(0, mi).reduce((s, tr) => s + tr.duration, 0) : 0;
+    let x = mi >= 0 ? ((Date.now() - NY) / 1000 + anchor) % total : ((Date.now() - EPOCH) / 1000) % total;
+    if (x < 0) x += total;
     let t = list[0];
     for (const tr of list) { if (x < tr.duration) { t = tr; break; } x -= tr.duration; }
     $('onair').hidden = false;

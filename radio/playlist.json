@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:50:17Z",
+ "updated": "2026-12-31T18:55:13Z",
  "api": "https://n8n.marais.top/webhook/vitalis-radio",
  "state": {
   "order": [
@@ -99,7 +99,9 @@
    "thumb": "covers/19yP6tEuymcGkS9bSCsFLOlHoINidg6CN-s.jpg",
    "color": "#87614c",
    "size": 7152267,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.6,
+   "gain": 0.955
   },
   {
    "id": "1kF2CCV6kCNcEgieAJYDSUQvXqd2RA-t-",
@@ -118,7 +120,9 @@
    "thumb": "covers/1kF2CCV6kCNcEgieAJYDSUQvXqd2RA-t--s.jpg",
    "color": "#08091d",
    "size": 5356679,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.2,
+   "gain": 0.912
   },
   {
    "id": "100BhbUN1wMSJlBM4HQPqsA7R-H8trmSy",
@@ -137,7 +141,9 @@
    "thumb": "covers/100BhbUN1wMSJlBM4HQPqsA7R-H8trmSy-s.jpg",
    "color": "#0a1e3f",
    "size": 7008678,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.4,
+   "gain": 0.933
   },
   {
    "id": "1gGXSTn_qrmHWCvzxtVJpM-QGdA9D6Kzf",
@@ -156,7 +162,9 @@
    "thumb": "covers/1gGXSTn_qrmHWCvzxtVJpM-QGdA9D6Kzf-s.jpg",
    "color": "#653828",
    "size": 5357313,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.7,
+   "gain": 0.966
   },
   {
    "id": "1eW5kCpFeQ3nE2b-vVR7bl58VtWywu0qz",
@@ -175,7 +183,9 @@
    "thumb": "covers/1eW5kCpFeQ3nE2b-vVR7bl58VtWywu0qz-s.jpg",
    "color": "#b27241",
    "size": 5510896,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.5,
+   "gain": 0.944
   },
   {
    "id": "1VY2-Thp_IelRdpdAmduvBPESQ3HZUhFP",
@@ -194,7 +204,9 @@
    "thumb": "covers/1VY2-Thp_IelRdpdAmduvBPESQ3HZUhFP-s.jpg",
    "color": "#99121a",
    "size": 5007484,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.5,
+   "gain": 0.944
   },
   {
    "id": "1bTSLihGbOz6wWouyZg2p5fx6I9H-5DFx",
@@ -213,7 +225,9 @@
    "thumb": "covers/1bTSLihGbOz6wWouyZg2p5fx6I9H-5DFx-s.jpg",
    "color": "#b14c0d",
    "size": 6073292,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.3,
+   "gain": 0.923
   },
   {
    "id": "1fmQPhECXTesAUzh4j3xuvgMpncFS5r-N",
@@ -232,7 +246,9 @@
    "thumb": "covers/1fmQPhECXTesAUzh4j3xuvgMpncFS5r-N-s.jpg",
    "color": "#0f1b34",
    "size": 7411798,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.4,
+   "gain": 0.933
   },
   {
    "id": "1nImAaWqZvjclarTECLUyCAn8zB78F9XI",
@@ -251,7 +267,9 @@
    "thumb": "covers/1nImAaWqZvjclarTECLUyCAn8zB78F9XI-s.jpg",
    "color": "#10141b",
    "size": 5322817,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.0,
+   "gain": 0.794
   },
   {
    "id": "1kSMAHNT26oPLIP_DpRGt7iYGjNLESQAU",
@@ -270,7 +288,9 @@
    "thumb": "covers/1kSMAHNT26oPLIP_DpRGt7iYGjNLESQAU-s.jpg",
    "color": "#8c5c40",
    "size": 6114683,
-   "hidden": false
+   "hidden": false,
+   "lufs": -8.8,
+   "gain": 0.776
   },
   {
    "id": "1rKqImBW6xajrfFzm6ovpMSLDs_HgQMTQ",
@@ -289,7 +309,9 @@
    "thumb": "covers/1rKqImBW6xajrfFzm6ovpMSLDs_HgQMTQ-s.jpg",
    "color": "#5b3b33",
    "size": 6302120,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.9,
+   "gain": 0.989
   },
   {
    "id": "151NK3oaHDSQIKbYRV5EJBX-hOK5j8STJ",
@@ -308,7 +330,9 @@
    "thumb": "covers/151NK3oaHDSQIKbYRV5EJBX-hOK5j8STJ-s.jpg",
    "color": "#806248",
    "size": 7502087,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.1,
+   "gain": 0.804
   },
   {
    "id": "1QMODgNsyvc4ylEVthjnUCXL_B-Lp1n2G",
@@ -327,7 +351,9 @@
    "thumb": "covers/1QMODgNsyvc4ylEVthjnUCXL_B-Lp1n2G-s.jpg",
    "color": "#08364c",
    "size": 6833764,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.3,
+   "gain": 0.822
   },
   {
    "id": "1p4eD8ln1TabJHXNjPtbgXzokzn12IpLu",
@@ -346,7 +372,9 @@
    "thumb": "covers/1p4eD8ln1TabJHXNjPtbgXzokzn12IpLu-s.jpg",
    "color": "#132e56",
    "size": 6432521,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.5,
+   "gain": 0.944
   },
   {
    "id": "1LhhvFgyA0p_TfSS2AkPuM65vW563xagW",
@@ -365,7 +393,9 @@
    "thumb": "covers/1LhhvFgyA0p_TfSS2AkPuM65vW563xagW-s.jpg",
    "color": "#0c3a4f",
    "size": 6665737,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.4,
+   "gain": 0.832
   },
   {
    "id": "1dkKf1aCSgBIbn5a3UDktclt6QM5b_tjT",
@@ -384,7 +414,9 @@
    "thumb": "covers/1dkKf1aCSgBIbn5a3UDktclt6QM5b_tjT-s.jpg",
    "color": "#5a4541",
    "size": 6085215,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.3,
+   "gain": 0.822
   },
   {
    "id": "1jD8-IPxyllJm2uUzrgYKVpxF5XCbMplG",
@@ -403,7 +435,9 @@
    "thumb": "covers/1jD8-IPxyllJm2uUzrgYKVpxF5XCbMplG-s.jpg",
    "color": "#724d46",
    "size": 6598660,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.7,
+   "gain": 0.861
   },
   {
    "id": "1pgUjbbu394tJmak8kw5xrWYVnSzLB-sX",
@@ -422,7 +456,9 @@
    "thumb": "covers/1pgUjbbu394tJmak8kw5xrWYVnSzLB-sX-s.jpg",
    "color": "#81694f",
    "size": 5645078,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.6,
+   "gain": 0.955
   },
   {
    "id": "1Kw0sevRtahABdKik23naZd1FOmLTQvhc",
@@ -441,7 +477,9 @@
    "thumb": "covers/1Kw0sevRtahABdKik23naZd1FOmLTQvhc-s.jpg",
    "color": "#826951",
    "size": 5655115,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.1,
+   "gain": 1.0
   },
   {
    "id": "1Ks72BalSZaHHIAWvLRfUGd9CVZq-yNVM",
@@ -460,7 +498,9 @@
    "thumb": "covers/1Ks72BalSZaHHIAWvLRfUGd9CVZq-yNVM-s.jpg",
    "color": "#382719",
    "size": 4494038,
-   "hidden": false
+   "hidden": false,
+   "lufs": -13.7,
+   "gain": 1.0
   },
   {
    "id": "1_5nJPA1r40VtJXGazVdnRQSrHGESm9VM",
@@ -479,7 +519,9 @@
    "thumb": "covers/1_5nJPA1r40VtJXGazVdnRQSrHGESm9VM-s.jpg",
    "color": "#382719",
    "size": 4781192,
-   "hidden": false
+   "hidden": false,
+   "lufs": -13.8,
+   "gain": 1.0
   },
   {
    "id": "14X8kmT-wUFiMUYKG36O4BmD4DS4teuU8",
@@ -498,7 +540,9 @@
    "thumb": "covers/14X8kmT-wUFiMUYKG36O4BmD4DS4teuU8-s.jpg",
    "color": "#653828",
    "size": 5069545,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.3,
+   "gain": 0.923
   },
   {
    "id": "1oADW7LcMEzcqt19q-SnRnU5_lfF4wHJE",
@@ -517,7 +561,9 @@
    "thumb": "covers/1oADW7LcMEzcqt19q-SnRnU5_lfF4wHJE-s.jpg",
    "color": "#062245",
    "size": 7517122,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.3,
+   "gain": 0.923
   },
   {
    "id": "1QkkROh_uYHQ8ipJbhGcrPXTSLR2Txjel",
@@ -536,7 +582,9 @@
    "thumb": "covers/1QkkROh_uYHQ8ipJbhGcrPXTSLR2Txjel-s.jpg",
    "color": "#062245",
    "size": 7037523,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.1,
+   "gain": 0.902
   },
   {
    "id": "1D71gW30Eca1Ak7JrV6gXbyWPUCFp1PZY",
@@ -555,7 +603,9 @@
    "thumb": "covers/1D71gW30Eca1Ak7JrV6gXbyWPUCFp1PZY-s.jpg",
    "color": "#062245",
    "size": 7140958,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.5,
+   "gain": 0.944
   },
   {
    "id": "1mJ1dGWoeNXrOrHv7-9uZ6J4cHa6R7aP9",
@@ -574,7 +624,9 @@
    "thumb": "covers/1mJ1dGWoeNXrOrHv7-9uZ6J4cHa6R7aP9-s.jpg",
    "color": "#462b1e",
    "size": 6949109,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.1,
+   "gain": 1.0
   },
   {
    "id": "12nBV7t9UeLP62ICX0vcjF8JvRAp7tGsO",
@@ -593,7 +645,9 @@
    "thumb": "covers/12nBV7t9UeLP62ICX0vcjF8JvRAp7tGsO-s.jpg",
    "color": "#3c241f",
    "size": 6691441,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.7,
+   "gain": 0.966
   },
   {
    "id": "1xzl3z2Hc-dh_tt3pzdrPxIVoxyI_5r2Z",
@@ -612,7 +666,9 @@
    "thumb": "covers/1xzl3z2Hc-dh_tt3pzdrPxIVoxyI_5r2Z-s.jpg",
    "color": "#4c7bad",
    "size": 4917794,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.5,
+   "gain": 0.841
   },
   {
    "id": "1z4YONPvFII-T4-3LhekJppWV8TxhHhij",
@@ -631,7 +687,9 @@
    "thumb": "covers/1z4YONPvFII-T4-3LhekJppWV8TxhHhij-s.jpg",
    "color": "#81624e",
    "size": 4956093,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.9,
+   "gain": 0.989
   },
   {
    "id": "1q0tTxsr4EvNHkpIvyv0xhamLagDBDG91",
@@ -650,7 +708,9 @@
    "thumb": "covers/1q0tTxsr4EvNHkpIvyv0xhamLagDBDG91-s.jpg",
    "color": "#90735d",
    "size": 5250756,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.5,
+   "gain": 1.0
   },
   {
    "id": "1b_aO6o7AAKhJb_N8nDBdG5nI-oausy5L",
@@ -669,7 +729,9 @@
    "thumb": "covers/1b_aO6o7AAKhJb_N8nDBdG5nI-oausy5L-s.jpg",
    "color": "#05131f",
    "size": 5567972,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.8,
+   "gain": 0.871
   },
   {
    "id": "1deCvPDtony-GkdD7GkkvzwcN1_91kdJ_",
@@ -688,7 +750,9 @@
    "thumb": "covers/1deCvPDtony-GkdD7GkkvzwcN1_91kdJ_-s.jpg",
    "color": "#141205",
    "size": 7359121,
-   "hidden": false
+   "hidden": false,
+   "lufs": -14.2,
+   "gain": 1.0
   },
   {
    "id": "1Iqbu4mcOPS7qaNR896b-dmUMtjWhr_96",
@@ -707,7 +771,9 @@
    "thumb": "covers/1Iqbu4mcOPS7qaNR896b-dmUMtjWhr_96-s.jpg",
    "color": "#0c121b",
    "size": 4849492,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.2,
+   "gain": 0.813
   },
   {
    "id": "1ExJLB2Rl_vt00bYYoVqIfmwylL2NHtVq",
@@ -726,7 +792,9 @@
    "thumb": "covers/1ExJLB2Rl_vt00bYYoVqIfmwylL2NHtVq-s.jpg",
    "color": "#753e4d",
    "size": 5214368,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.6,
+   "gain": 0.851
   },
   {
    "id": "15WbmSsAvUVofmKofFs7TAVppdC2IcIX_",
@@ -745,7 +813,9 @@
    "thumb": "covers/15WbmSsAvUVofmKofFs7TAVppdC2IcIX_-s.jpg",
    "color": "#1c2730",
    "size": 4847603,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.7,
+   "gain": 0.861
   },
   {
    "id": "1dWC7bZJPXFHSpU-QV5-KY6NPqqNjpMh7",
@@ -764,7 +834,9 @@
    "thumb": "covers/1dWC7bZJPXFHSpU-QV5-KY6NPqqNjpMh7-s.jpg",
    "color": "#674534",
    "size": 5616244,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.0,
+   "gain": 1.0
   },
   {
    "id": "13cJ-vJ2boRxFwVix5uhMmW2ra6L-PQU_",
@@ -783,7 +855,9 @@
    "thumb": "covers/13cJ-vJ2boRxFwVix5uhMmW2ra6L-PQU_-s.jpg",
    "color": "#674534",
    "size": 5845694,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.4,
+   "gain": 0.933
   },
   {
    "id": "1alGQDGaqgEbEaZgUugygLq0Fy37m2rtn",
@@ -802,7 +876,9 @@
    "thumb": "covers/1alGQDGaqgEbEaZgUugygLq0Fy37m2rtn-s.jpg",
    "color": "#151f2d",
    "size": 5875781,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.2,
+   "gain": 0.912
   },
   {
    "id": "1bvQXH87O9Purl47MAhY4W3MX7pvohXjB",
@@ -821,7 +897,9 @@
    "thumb": "covers/1bvQXH87O9Purl47MAhY4W3MX7pvohXjB-s.jpg",
    "color": "#1e212f",
    "size": 7547821,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.6,
+   "gain": 0.851
   },
   {
    "id": "1Do_uAY0YuIfp1NtWsw-NQzS5soDptPi_",
@@ -840,7 +918,9 @@
    "thumb": "covers/1Do_uAY0YuIfp1NtWsw-NQzS5soDptPi_-s.jpg",
    "color": "#cf7d40",
    "size": 6077036,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.2,
+   "gain": 1.0
   },
   {
    "id": "1dlTPPlPupCkR6St2hNYAOEa_uHyqM2GF",
@@ -859,7 +939,9 @@
    "thumb": "covers/1dlTPPlPupCkR6St2hNYAOEa_uHyqM2GF-s.jpg",
    "color": "#733f4d",
    "size": 6475769,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.6,
+   "gain": 0.851
   },
   {
    "id": "13jpK2q8yMI9uYHrwQNTRt1RpLFOd3Rtx",
@@ -878,7 +960,9 @@
    "thumb": "covers/13jpK2q8yMI9uYHrwQNTRt1RpLFOd3Rtx-s.jpg",
    "color": "#100504",
    "size": 5455111,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.5,
+   "gain": 0.841
   },
   {
    "id": "1xbTOfEKUK9mCah8TVKcfXK7R8zuSfVZb",
@@ -897,7 +981,9 @@
    "thumb": "covers/1xbTOfEKUK9mCah8TVKcfXK7R8zuSfVZb-s.jpg",
    "color": "#0d0302",
    "size": 6325923,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.3,
+   "gain": 0.822
   },
   {
    "id": "1uNam9tWF7NInIfvku4uEXtvjX6npW16v",
@@ -916,7 +1002,9 @@
    "thumb": "covers/1uNam9tWF7NInIfvku4uEXtvjX6npW16v-s.jpg",
    "color": "#3f332e",
    "size": 6105869,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.1,
+   "gain": 0.804
   },
   {
    "id": "1Y2xZVHhCzk8-KpMyWjiOxoK5L3Lleirw",
@@ -935,7 +1023,9 @@
    "thumb": "covers/1Y2xZVHhCzk8-KpMyWjiOxoK5L3Lleirw-s.jpg",
    "color": "#923711",
    "size": 6826216,
-   "hidden": false
+   "hidden": false,
+   "lufs": -8.6,
+   "gain": 0.759
   },
   {
    "id": "1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5",
@@ -954,7 +1044,9 @@
    "thumb": "covers/1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5-s.jpg",
    "color": "#3b3429",
    "size": 5749141,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.6,
+   "gain": 0.851
   },
   {
    "id": "19wsBkkO8zXFFgXVWgoEdVwCP4J2b19qC",
@@ -973,7 +1065,9 @@
    "thumb": "covers/19wsBkkO8zXFFgXVWgoEdVwCP4J2b19qC-s.jpg",
    "color": "#8a261a",
    "size": 6595505,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.2,
+   "gain": 0.813
   },
   {
    "id": "18wQPCR0cMDC08HvC0aU-ZGlJDv9eD_nJ",
@@ -992,7 +1086,9 @@
    "thumb": "covers/18wQPCR0cMDC08HvC0aU-ZGlJDv9eD_nJ-s.jpg",
    "color": "#8f5732",
    "size": 5741626,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.9,
+   "gain": 0.881
   },
   {
    "id": "12QUaiNWZ9nSe6p6XY23vULMuD37rzEia",
@@ -1011,7 +1107,9 @@
    "thumb": "covers/12QUaiNWZ9nSe6p6XY23vULMuD37rzEia-s.jpg",
    "color": "#07090a",
    "size": 5069550,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.2,
+   "gain": 1.0
   },
   {
    "id": "1YLDZuWqJPRlOWC-FrZl_N14dV_7BfwZp",
@@ -1030,7 +1128,9 @@
    "thumb": "covers/1YLDZuWqJPRlOWC-FrZl_N14dV_7BfwZp-s.jpg",
    "color": "#686263",
    "size": 6305875,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.6,
+   "gain": 0.955
   },
   {
    "id": "1lOlON06pMxhoSF_C7ECfLwuoCWSOcYJG",
@@ -1049,7 +1149,9 @@
    "thumb": "covers/1lOlON06pMxhoSF_C7ECfLwuoCWSOcYJG-s.jpg",
    "color": "#716656",
    "size": 6671368,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.0,
+   "gain": 1.0
   },
   {
    "id": "1fSYIInrwnCoDAl3u8UNrzpSa5kga6OSq",
@@ -1068,7 +1170,9 @@
    "thumb": "covers/1fSYIInrwnCoDAl3u8UNrzpSa5kga6OSq-s.jpg",
    "color": "#7a5a44",
    "size": 6259481,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.9,
+   "gain": 0.881
   },
   {
    "id": "1udoDFv2e3B-NI4f2rPxA2myxkVRhwwJq",
@@ -1087,7 +1191,9 @@
    "thumb": "covers/1udoDFv2e3B-NI4f2rPxA2myxkVRhwwJq-s.jpg",
    "color": "#a45346",
    "size": 5157319,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.5,
+   "gain": 0.841
   },
   {
    "id": "1HERvKCFSakymmOxuk97N36AWYVjNyiB0",
@@ -1106,7 +1212,9 @@
    "thumb": "covers/1HERvKCFSakymmOxuk97N36AWYVjNyiB0-s.jpg",
    "color": "#432919",
    "size": 6119670,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.7,
+   "gain": 0.966
   },
   {
    "id": "1JVhbZt1r99G0xOOTFIw-PLfUtINWqdY6",
@@ -1125,7 +1233,9 @@
    "thumb": "covers/1JVhbZt1r99G0xOOTFIw-PLfUtINWqdY6-s.jpg",
    "color": "#83360e",
    "size": 6331585,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.9,
+   "gain": 0.881
   },
   {
    "id": "1LQVdsyO9yL8lp7XucTkQm0qkvPWjZJNO",
@@ -1144,7 +1254,9 @@
    "thumb": "covers/1LQVdsyO9yL8lp7XucTkQm0qkvPWjZJNO-s.jpg",
    "color": "#081217",
    "size": 5559175,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.2,
+   "gain": 0.912
   },
   {
    "id": "1tyEqxiSDGx-1OhEqmTRP6H9vf8WRMVYR",
@@ -1163,7 +1275,9 @@
    "thumb": "covers/1tyEqxiSDGx-1OhEqmTRP6H9vf8WRMVYR-s.jpg",
    "color": "#02090c",
    "size": 6288315,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.5,
+   "gain": 0.944
   },
   {
    "id": "1le8JSckRjnn0b9dzp6Y3IMg1V-L_Fu1z",
@@ -1182,7 +1296,9 @@
    "thumb": "covers/1le8JSckRjnn0b9dzp6Y3IMg1V-L_Fu1z-s.jpg",
    "color": "#363033",
    "size": 5434426,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.5,
+   "gain": 0.944
   },
   {
    "id": "1PnMixZEUDRJ1g3ozwqBMTzWpFTz0FDWf",
@@ -1201,7 +1317,9 @@
    "thumb": "covers/1PnMixZEUDRJ1g3ozwqBMTzWpFTz0FDWf-s.jpg",
    "color": "#02090c",
    "size": 5414993,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.6,
+   "gain": 0.955
   },
   {
    "id": "1DLTKUKl0TSGuahVnRqAGs86U8RIe4dyC",
@@ -1220,7 +1338,9 @@
    "thumb": "covers/1DLTKUKl0TSGuahVnRqAGs86U8RIe4dyC-s.jpg",
    "color": "#e18e41",
    "size": 7276378,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.4,
+   "gain": 0.832
   },
   {
    "id": "10Pd1m-OBGHIYjxwPA_RRqEaCKLorc_FD",
@@ -1239,7 +1359,9 @@
    "thumb": "covers/10Pd1m-OBGHIYjxwPA_RRqEaCKLorc_FD-s.jpg",
    "color": "#000713",
    "size": 6327175,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.2,
+   "gain": 0.912
   },
   {
    "id": "1DTrB2oARYIJWytjsBG5j86YlPJhArIPp",
@@ -1258,7 +1380,9 @@
    "thumb": "covers/1DTrB2oARYIJWytjsBG5j86YlPJhArIPp-s.jpg",
    "color": "#092750",
    "size": 6699599,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.9,
+   "gain": 0.989
   },
   {
    "id": "165AeeWavOzkbLf4rIK35BsPER0cJmlWQ",
@@ -1277,7 +1401,9 @@
    "thumb": "covers/165AeeWavOzkbLf4rIK35BsPER0cJmlWQ-s.jpg",
    "color": "#703017",
    "size": 8013691,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.8,
+   "gain": 0.871
   },
   {
    "id": "1Wpz8cEAzRvrxhdHg_Nm1xTs2zyChs8S7",
@@ -1296,7 +1422,9 @@
    "thumb": "covers/1Wpz8cEAzRvrxhdHg_Nm1xTs2zyChs8S7-s.jpg",
    "color": "#641f10",
    "size": 7799895,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.2,
+   "gain": 0.813
   },
   {
    "id": "1Fyh9-pSQzNZHrYLmcB8u8DxzcoDD_U13",
@@ -1315,7 +1443,9 @@
    "thumb": "covers/1Fyh9-pSQzNZHrYLmcB8u8DxzcoDD_U13-s.jpg",
    "color": "#86583a",
    "size": 6527813,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.0,
+   "gain": 1.0
   },
   {
    "id": "1fTi41E8NzVCeIraEtPSD_UYOznduiBzy",
@@ -1334,7 +1464,9 @@
    "thumb": "covers/1fTi41E8NzVCeIraEtPSD_UYOznduiBzy-s.jpg",
    "color": "#b5503d",
    "size": 7200508,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.4,
+   "gain": 0.933
   },
   {
    "id": "1f7SngGOzMJ8AtMquqDphauj9XyDlANya",
@@ -1353,7 +1485,9 @@
    "thumb": "covers/1f7SngGOzMJ8AtMquqDphauj9XyDlANya-s.jpg",
    "color": "#c01f19",
    "size": 7361630,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.3,
+   "gain": 1.0
   },
   {
    "id": "1tLBvN3o-g8uTTm2zOy7THTdr5DiEhcZD",
@@ -1372,7 +1506,9 @@
    "thumb": "covers/1tLBvN3o-g8uTTm2zOy7THTdr5DiEhcZD-s.jpg",
    "color": "#070c13",
    "size": 6230007,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.6,
+   "gain": 0.851
   },
   {
    "id": "1w_qIgAvi7pnNa1MiXHLwdRPd6Nfrn9-8",
@@ -1391,7 +1527,9 @@
    "thumb": "covers/1w_qIgAvi7pnNa1MiXHLwdRPd6Nfrn9-8-s.jpg",
    "color": "#926342",
    "size": 5165473,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.5,
+   "gain": 0.944
   },
   {
    "id": "1Eus5OMfRX7GZtHTk5Ge6vba1doHsOJbl",
@@ -1410,7 +1548,9 @@
    "thumb": "covers/1Eus5OMfRX7GZtHTk5Ge6vba1doHsOJbl-s.jpg",
    "color": "#c15a3a",
    "size": 7314627,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.9,
+   "gain": 1.0
   },
   {
    "id": "1SdibjXBAT78bpg1cTMHvIg1qQnaweAzZ",
@@ -1429,7 +1569,9 @@
    "thumb": "covers/1SdibjXBAT78bpg1cTMHvIg1qQnaweAzZ-s.jpg",
    "color": "#b68634",
    "size": 5658895,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.0,
+   "gain": 1.0
   },
   {
    "id": "1NIXVpidz2da7B9YilmXWVG46U3StLrVF",
@@ -1448,7 +1590,9 @@
    "thumb": "covers/1NIXVpidz2da7B9YilmXWVG46U3StLrVF-s.jpg",
    "color": "#06272b",
    "size": 6307787,
-   "hidden": false
+   "hidden": false,
+   "lufs": -11.6,
+   "gain": 1.0
   },
   {
    "id": "1www_h4QRnJ0j3rGMHv6c_U4JwgZiztUv",
@@ -1467,7 +1611,9 @@
    "thumb": "covers/1www_h4QRnJ0j3rGMHv6c_U4JwgZiztUv-s.jpg",
    "color": "#841d23",
    "size": 5683956,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.7,
+   "gain": 0.861
   },
   {
    "id": "1HmlGciCnF8T5WwfbqlnXRwh4WhE9JsCR",
@@ -1486,7 +1632,9 @@
    "thumb": "covers/1HmlGciCnF8T5WwfbqlnXRwh4WhE9JsCR-s.jpg",
    "color": "#695965",
    "size": 5518446,
-   "hidden": false
+   "hidden": false,
+   "lufs": -10.0,
+   "gain": 0.891
   },
   {
    "id": "1lkpSt9TN7DjDH9Nl8pzP7O4MQkOlY3KU",
@@ -1505,7 +1653,9 @@
    "thumb": "covers/1lkpSt9TN7DjDH9Nl8pzP7O4MQkOlY3KU-s.jpg",
    "color": "#2f4b76",
    "size": 11506354,
-   "hidden": false
+   "hidden": false,
+   "lufs": -9.8,
+   "gain": 0.871
   }
  ]
 }

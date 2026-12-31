@@ -335,6 +335,7 @@ footer a:hover{color:var(--ink)}
   const API = 'https://n8n.marais.top/webhook/vitalis-radio';
   const EPOCH = Date.UTC(2026, 11, 30, 21, 0, 0); // точка отсчёта общего эфира: 31.12.2026, 00:00 МСК
   const NY = Date.UTC(2026, 11, 31, 21, 0, 0);    // Новый год по Москве
+  const MIDNIGHT = '1DTrB2oARYIJWytjsBG5j86YlPJhArIPp'; // «Рождественский вальс (Duet)» начинается ровно в 00:00 МСК
   const $ = id => document.getElementById(id);
   const body = document.body;
   const store = {
@@ -409,7 +410,10 @@ footer a:hover{color:var(--ink)}
   function livePos() {
     const total = list.reduce((s, t) => s + t.duration, 0);
     if (!total) return null;
-    let x = ((now() - EPOCH) / 1000) % total;
+    // эфир привязан к полуночи: полночный трек стартует в 00:00 по Москве, остальные идут по кругу вокруг него
+    const mi = list.findIndex(t => t.id === MIDNIGHT);
+    const anchor = mi >= 0 ? list.slice(0, mi).reduce((s, t) => s + t.duration, 0) : 0;
+    let x = mi >= 0 ? ((now() - NY) / 1000 + anchor) % total : ((now() - EPOCH) / 1000) % total;
     if (x < 0) x += total;
     for (let i = 0; i < list.length; i++) {
       if (x < list[i].duration) return {i, off: x};
@@ -427,6 +431,8 @@ footer a:hover{color:var(--ink)}
     pending = off > 1 ? {off, at: now()} : null;
     heard = 0; counted = false; lastT = 0;
     audio.src = t.src;
+    gain = t.gain > 0 && t.gain <= 1 ? t.gain : 1;
+    applyVol();
     show(t);
     if (play) go();
   }
@@ -688,15 +694,17 @@ footer a:hover{color:var(--ink)}
   paintShuf(); paintRep();
 
   const vol = $('vol');
+  let gain = 1;
+  const applyVol = () => { audio.volume = Math.max(0, Math.min(1, (+vol.value) * gain)); };
   const setVol = v => {
-    audio.volume = v;
     vol.value = v;
+    applyVol();
     vol.style.setProperty('--p', v * 100 + '%');
-    $('bMute').querySelector('use').setAttribute('href', v === 0 || audio.muted ? '#i-mute' : '#i-vol');
+    $('bMute').querySelector('use').setAttribute('href', +v === 0 || audio.muted ? '#i-mute' : '#i-vol');
   };
   setVol(Math.min(1, Math.max(0, parseFloat(store.get('vr-vol') ?? '1') || 0)) || 1);
   vol.addEventListener('input', () => { audio.muted = false; setVol(+vol.value); store.set('vr-vol', vol.value); });
-  $('bMute').onclick = () => { audio.muted = !audio.muted; setVol(audio.volume); };
+  $('bMute').onclick = () => { audio.muted = !audio.muted; setVol(+vol.value); };
 
   $('bSleep').onclick = () => {
     const steps = [0, 15, 30, 60];
@@ -713,7 +721,7 @@ footer a:hover{color:var(--ink)}
     if (ms <= 0) {
       sleepEnd = 0; paintSleep();
       const v0 = audio.volume; let k = 0;
-      const fade = setInterval(() => { k++; audio.volume = Math.max(0, v0 * (1 - k / 40)); if (k >= 40) { clearInterval(fade); audio.pause(); audio.volume = v0; } }, 150);
+      const fade = setInterval(() => { k++; audio.volume = Math.max(0, v0 * (1 - k / 40)); if (k >= 40) { clearInterval(fade); audio.pause(); applyVol(); } }, 150);
       return;
     }
     b.classList.add('on');

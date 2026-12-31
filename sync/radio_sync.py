@@ -44,6 +44,27 @@ def ffmpeg_bin():
     return imageio_ffmpeg.get_ffmpeg_exe()
 
 
+TARGET_LUFS = -11.0
+
+
+def loudness(ff, path):
+    """Интегральная громкость трека (LUFS) и множитель громкости для выравнивания эфира."""
+    r = subprocess.run([ff, '-hide_banner', '-nostats', '-i', path, '-af', 'ebur128', '-f', 'null', '-'],
+                       capture_output=True, text=True)
+    lufs = None
+    for line in reversed(r.stderr.splitlines()):
+        if line.strip().startswith('I:'):
+            try:
+                lufs = float(line.split()[1])
+            except ValueError:
+                pass
+            break
+    if lufs is None:
+        return None, 1.0
+    # только приглушаем громкие треки: браузер не умеет делать громче 100%
+    return round(lufs, 1), round(min(1.0, 10 ** ((TARGET_LUFS - lufs) / 20)), 3)
+
+
 def text(tags, key):
     v = tags.get(key) if tags else None
     if v is None:
@@ -158,6 +179,7 @@ def process(f, site, ff):
         except Exception as e:
             print('  обложка не прочиталась:', e)
     shutil.rmtree(tmp, ignore_errors=True)
+    lufs, gain = loudness(ff, dst)
     return {
         'id': fid, 'md5': f.get('md5Checksum', ''), 'file': f['name'],
         'title': title, 'name': name, 'version': version, 'artist': artist,
@@ -165,6 +187,7 @@ def process(f, site, ff):
         'duration': round(MP3(dst).info.length, 2),
         'src': f'audio/{fid}.mp3', 'cover': cover, 'thumb': thumb, 'color': color,
         'size': os.path.getsize(dst),
+        'lufs': lufs, 'gain': gain,
     }
 
 
@@ -194,6 +217,10 @@ def main():
         if t and t.get('md5') == f.get('md5Checksum') and os.path.exists(os.path.join(site, 'radio', t['src'])):
             if t.get('file') != f['name']:
                 t['file'] = f['name']
+                changed = True
+            if 'gain' not in t:
+                ff = ff or ffmpeg_bin()
+                t['lufs'], t['gain'] = loudness(ff, os.path.join(site, 'radio', t['src']))
                 changed = True
             tracks[f['id']] = t
             continue
