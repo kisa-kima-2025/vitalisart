@@ -1,10 +1,11 @@
 {
- "updated": "2026-12-31T19:00:07Z",
+ "updated": "2026-12-31T22:50:00Z",
  "api": "https://n8n.marais.top/webhook/vitalis-radio",
  "state": {
   "order": [
    "19yP6tEuymcGkS9bSCsFLOlHoINidg6CN",
    "1kF2CCV6kCNcEgieAJYDSUQvXqd2RA-t-",
+   "1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5",
    "100BhbUN1wMSJlBM4HQPqsA7R-H8trmSy",
    "1gGXSTn_qrmHWCvzxtVJpM-QGdA9D6Kzf",
    "1eW5kCpFeQ3nE2b-vVR7bl58VtWywu0qz",
@@ -47,7 +48,6 @@
    "1dlTPPlPupCkR6St2hNYAOEa_uHyqM2GF",
    "1QMODgNsyvc4ylEVthjnUCXL_B-Lp1n2G",
    "1dkKf1aCSgBIbn5a3UDktclt6QM5b_tjT",
-   "1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5",
    "1Fyh9-pSQzNZHrYLmcB8u8DxzcoDD_U13",
    "1VY2-Thp_IelRdpdAmduvBPESQ3HZUhFP",
    "1xbTOfEKUK9mCah8TVKcfXK7R8zuSfVZb",
@@ -80,7 +80,7 @@
    "1lkpSt9TN7DjDH9Nl8pzP7O4MQkOlY3KU"
   ],
   "hidden": [],
-  "saved": "2026-12-31T18:59:27.493Z"
+  "saved": "2026-12-31T19:22:11.848Z"
  },
  "tracks": [
   {
@@ -124,6 +124,27 @@
    "hidden": false,
    "lufs": -10.2,
    "gain": 0.912
+  },
+  {
+   "id": "1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5",
+   "md5": "87677e75560d7fe49648149f5415488e",
+   "file": "Плацебо (acoustic) - 51 m.mp3",
+   "title": "Плацебо (acoustic)",
+   "name": "Плацебо",
+   "version": "acoustic",
+   "artist": "VitAlis",
+   "album": "",
+   "year": "2026",
+   "genre": "",
+   "duration": 239.52,
+   "src": "audio/1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5.mp3",
+   "cover": "covers/1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5.jpg",
+   "thumb": "covers/1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5-s.jpg",
+   "color": "#3b3429",
+   "size": 5749141,
+   "hidden": false,
+   "lufs": -9.6,
+   "gain": 0.851
   },
   {
    "id": "100BhbUN1wMSJlBM4HQPqsA7R-H8trmSy",
@@ -1006,27 +1027,6 @@
    "hidden": false,
    "lufs": -9.3,
    "gain": 0.822
-  },
-  {
-   "id": "1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5",
-   "md5": "87677e75560d7fe49648149f5415488e",
-   "file": "Плацебо (acoustic) - 51 m.mp3",
-   "title": "Плацебо (acoustic)",
-   "name": "Плацебо",
-   "version": "acoustic",
-   "artist": "VitAlis",
-   "album": "",
-   "year": "2026",
-   "genre": "",
-   "duration": 239.52,
-   "src": "audio/1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5.mp3",
-   "cover": "covers/1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5.jpg",
-   "thumb": "covers/1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5-s.jpg",
-   "color": "#3b3429",
-   "size": 5749141,
-   "hidden": false,
-   "lufs": -9.6,
-   "gain": 0.851
   },
   {
    "id": "1Fyh9-pSQzNZHrYLmcB8u8DxzcoDD_U13",
