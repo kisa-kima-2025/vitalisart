@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://n8n.marais.top">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0a0612;--ink:#f8f1fb;--mut:#bcaec4;--line:rgba(255,255,255,.1);--glass:rgba(24,13,33,.56);--coral:#ff5b3a;--pink:#ff3d6e;--gold:#ffd07a;--acc:176,65,138;--s:clamp(230px,calc(100vh - 556px),380px)}
+:root{--bg:#0a0612;--ink:#f8f1fb;--mut:#bcaec4;--line:rgba(255,255,255,.1);--glass:rgba(24,13,33,.56);--coral:#ff5b3a;--pink:#ff3d6e;--gold:#ffd07a;--acc:176,65,138;--s:clamp(230px,calc(100vh - 568px),380px)}
 [hidden]{display:none!important}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;color-scheme:dark}
@@ -99,7 +99,11 @@ main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap
 .t-meta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:10px;color:var(--mut);font-size:15px}
 .ver{padding:3px 11px;border-radius:999px;background:rgba(var(--acc),.26);border:1px solid rgba(var(--acc),.55);color:#fff;font-size:13px;font-weight:700;transition:background 1.2s,border-color 1.2s}
 .ver:empty{display:none}
-canvas.viz{width:100%;max-width:560px;height:30px;display:block}
+canvas.viz{width:100%;max-width:560px;height:42px;display:block}
+.tags{width:100%;max-width:560px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 14px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line);line-height:1.15}
+.tags:empty{display:none}
+.tags span{font:700 var(--f,14px)/1.1 "Exo 2",sans-serif;color:rgba(248,241,251,var(--o,.6));letter-spacing:.01em;white-space:nowrap;transition:color .6s,text-shadow .6s}
+.tags span.on{color:var(--gold);text-shadow:0 0 14px rgba(255,208,122,.55)}
 
 .prog{width:100%;max-width:560px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:10px;font:600 13px "Exo 2",sans-serif;font-variant-numeric:tabular-nums;color:var(--mut)}
 .prog span:last-child{text-align:right}
@@ -322,6 +326,8 @@ footer a:hover{color:var(--ink)}
         <button type="button" class="pill" id="bSleep" title="Таймер сна"><svg><use href="#i-moon"/></svg><span id="sleepT">Таймер сна</span></button>
         <button type="button" class="pill" id="bShare"><svg><use href="#i-share"/></svg>Поделиться</button>
       </div>
+
+      <div class="tags" id="tags" aria-label="Стили эфира"></div>
     </section>
 
     <section class="card list" aria-label="Плейлист">
@@ -427,6 +433,7 @@ footer a:hover{color:var(--ink)}
     if (sig(next) === sig(list)) return;
     list = next;
     renderList();
+    renderTags();
   }
   /* избранное хранится в браузере слушателя; на сервер уходит только анонимная отметка для статистики */
   let favs = (() => { try { const a = JSON.parse(store.get('vr-fav') || '[]'); return Array.isArray(a) ? a.filter(x => typeof x === 'string') : []; } catch { return []; } })();
@@ -464,13 +471,15 @@ footer a:hover{color:var(--ink)}
     pending = off > 1 ? {off, at: now()} : null;
     heard = 0; counted = false; lastT = 0;
     audio.src = t.src;
+    vizLoad(t);
     gain = t.gain > 0 && t.gain <= 1 ? t.gain : 1;
     applyVol();
     show(t);
     if (play) go();
   }
   function go() {
-    initAnalyser();
+    const ct = cur();
+    if (!ct || !ct.viz) initAnalyser();  // спектр посчитан заранее; живой анализатор нужен только для новых песен
     if (actx && actx.state === 'suspended') actx.resume();
     $('bPlay').classList.add('busy');
     const p = audio.play();
@@ -646,6 +655,7 @@ footer a:hover{color:var(--ink)}
     $('mSub').textContent = [t.version, t.artist].filter(Boolean).join(' · ');
     accRgb = hexRgb(t.color);
     document.documentElement.style.setProperty('--acc', accRgb);
+    paintTags(t);
     const src = t.cover || '/favicon.svg';
     const a = $(cvFlip ? 'cvA' : 'cvB'), b = $(cvFlip ? 'cvB' : 'cvA');
     if (b.getAttribute('src') !== src) {
@@ -949,7 +959,68 @@ footer a:hover{color:var(--ink)}
     glows = document.getElementById('glows');
   }
 
-  /* ---------- визуализатор ---------- */
+  /* ---------- облако стилей ---------- */
+  // стиль берётся из версии трека («Country Rave», «инди-фолк»…): синонимы на русском и английском сводятся к одному тегу
+  const STYLE = {
+    veranda: 'Веранда', 'веранда': 'Веранда', rave: 'Рейв', 'рейв': 'Рейв', indie: 'Инди', 'инди': 'Инди',
+    rock: 'Рок', 'рок': 'Рок', rocknroll: 'Рок-н-ролл', folk: 'Фолк', 'фолк': 'Фолк',
+    acoustic: 'Акустика', 'акустика': 'Акустика', country: 'Кантри', 'кантри': 'Кантри',
+    blues: 'Блюз', 'блюз': 'Блюз', celtic: 'Кельтик', irish: 'Кельтик', breton: 'Бретань',
+    balkan: 'Балканы', tango: 'Танго', 'танго': 'Танго', milonga: 'Танго', 'милонга': 'Танго',
+    jazz: 'Джаз', reggae: 'Регги', 'регги': 'Регги', noir: 'Нуар', breakbeat: 'Брейкбит',
+    tavern: 'Таверна', street: 'Стрит', orlean: 'Новый Орлеан', shuffle: 'Шаффл', 'шаффл': 'Шаффл',
+    'перепляс': 'Перепляс', artschool: 'Арт-скул', postclassical: 'Пост-классика', darkpop: 'Дарк-поп',
+    ballad: 'Баллада', hypno: 'Гипно', 'гипно': 'Гипно', rnb: 'R&B'
+  };
+  function stylesOf(t) {
+    const src = ((t.version || '') + ' ' + (t.genre || '')).toLowerCase()
+      .replace(/r-n-r|рок-н-ролл|rock'?n'?roll/g, ' rocknroll ')
+      .replace(/арт-скул/g, ' artschool ').replace(/post-classical/g, ' postclassical ')
+      .replace(/dark-pop|дарк-поп/g, ' darkpop ').replace(/r&b/g, ' rnb ');
+    const out = new Set();
+    for (const w of src.split(/[^a-zа-яё]+/)) if (STYLE[w]) out.add(STYLE[w]);
+    return [...out];
+  }
+  function renderTags() {
+    const cnt = new Map();
+    list.forEach(t => stylesOf(t).forEach(s => cnt.set(s, (cnt.get(s) || 0) + 1)));
+    const items = [...cnt].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ru'));
+    const el = $('tags');
+    if (!items.length) { el.textContent = ''; return; }
+    const max = items[0][1];
+    // самые частые в середине облака, редкие по краям
+    const row = [];
+    items.forEach((it, i) => { if (i % 2) row.push(it); else row.unshift(it); });
+    el.innerHTML = row.map(([s, n]) => {
+      const k = max > 1 ? Math.sqrt((n - 1) / (max - 1)) : 1;
+      return `<span data-s="${esc(s)}" style="--f:${(12.5 + 15 * k).toFixed(1)}px;--o:${(.42 + .5 * k).toFixed(2)}" title="${n} ${plural(n, ['песня', 'песни', 'песен'])}">${esc(s)}</span>`;
+    }).join('');
+    const t = cur() || (stageId && list.find(x => x.id === stageId));
+    if (t) paintTags(t);
+  }
+  function paintTags(t) {
+    const on = new Set(stylesOf(t));
+    document.querySelectorAll('#tags span').forEach(e => e.classList.toggle('on', on.has(e.dataset.s)));
+  }
+
+  /* ---------- эквалайзер ---------- */
+  // спектр каждой песни посчитан заранее (20 кадров в секунду, 16 полос от баса к верхам), поэтому
+  // полосы честно танцуют под музыку и на телефоне, и при любой громкости
+  const VFPS = 20, VB = 16;
+  const vizCache = new Map();
+  let vizCur = null, vizFor = null;
+  function vizLoad(t) {
+    vizFor = t ? t.id : null;
+    vizCur = t && vizCache.get(t.id) || null;
+    if (!t || !t.viz || vizCur) return;
+    fetch(t.viz).then(r => r.ok ? r.arrayBuffer() : null).then(b => {
+      if (!b) return;
+      const a = new Uint8Array(b);
+      vizCache.set(t.id, a);
+      if (vizCache.size > 6) vizCache.delete(vizCache.keys().next().value);
+      if (vizFor === t.id) vizCur = a;
+    }).catch(() => {});
+  }
   let actx = null, an = null, buf = null, beat = 0;
   const fine = !touch && matchMedia('(hover: hover)').matches;
   function initAnalyser() {
@@ -958,52 +1029,94 @@ footer a:hover{color:var(--ink)}
       actx = new (window.AudioContext || window.webkitAudioContext)();
       const src = actx.createMediaElementSource(audio);
       an = actx.createAnalyser();
-      an.fftSize = 256; an.smoothingTimeConstant = .78;
+      an.fftSize = 2048; an.smoothingTimeConstant = .6;
+      an.minDecibels = -85; an.maxDecibels = -25;
       src.connect(an); an.connect(actx.destination);
       buf = new Uint8Array(an.frequencyBinCount);
     } catch { an = null; }
   }
+  // цвет полосы по частоте: бас тёплый коралловый, середина золотая, верха мятные и сиреневые
+  const PAL = [[0, [255, 84, 62]], [.3, [255, 152, 70]], [.52, [255, 211, 125]], [.76, [110, 228, 196]], [1, [160, 140, 255]]];
+  function palAt(p) {
+    for (let i = 1; i < PAL.length; i++) if (p <= PAL[i][0]) {
+      const [p0, c0] = PAL[i - 1], [p1, c1] = PAL[i], k = (p - p0) / (p1 - p0);
+      return c0.map((v, j) => Math.round(v + (c1[j] - v) * k));
+    }
+    return PAL[PAL.length - 1][1];
+  }
   const vc = $('viz'), vx = vc.getContext('2d');
-  let vw = 0, vh = 0, bars = [];
+  let vw = 0, vh = 0, bars = [], peaks = [], hold = [], cols = [], lastF = 0;
   function sizeViz() {
     const r = vc.getBoundingClientRect();
     vw = r.width; vh = r.height;
     vc.width = vw * dpr; vc.height = vh * dpr;
     vx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    bars = new Array(Math.max(16, Math.floor(vw / 9))).fill(0);
+    const n = Math.max(24, Math.min(48, Math.floor(vw / 11)));
+    bars = new Array(n).fill(0); peaks = new Array(n).fill(0); hold = new Array(n).fill(0);
+    cols = bars.map((_, i) => palAt(i / (n - 1)));
+  }
+  function sampleViz(i, n, fr) {
+    // полоса i из n: плавно между 16 заранее посчитанными полосами и между соседними кадрами
+    const a = vizCur, frames = a.length / VB;
+    const f0 = Math.min(frames - 1, Math.floor(fr)), f1 = Math.min(frames - 1, f0 + 1), kt = fr - Math.floor(fr);
+    const x = i / (n - 1) * (VB - 1), b0 = Math.floor(x), b1 = Math.min(VB - 1, b0 + 1), kb = x - b0;
+    const v0 = a[f0 * VB + b0] + (a[f0 * VB + b1] - a[f0 * VB + b0]) * kb;
+    const v1 = a[f1 * VB + b0] + (a[f1 * VB + b1] - a[f1 * VB + b0]) * kb;
+    return (v0 + (v1 - v0) * kt) / 255;
   }
   function viz() {
     const playing = !audio.paused;
     const n = bars.length, t = performance.now() / 1000;
-    if (an && playing) an.getByteFrequencyData(buf);
-    let low = 0;
+    const dt = Math.min(.1, lastF ? t - lastF : .016); lastF = t;
+    const pre = vizCur && vizFor === curId;
+    const fr = audio.currentTime * VFPS;
+    if (!pre && an && playing) an.getByteFrequencyData(buf);
+    let low = 0, nl = Math.max(2, Math.round(n * .14));
     for (let i = 0; i < n; i++) {
       let v;
-      if (an && playing) {
-        const k = Math.min(buf.length - 1, Math.floor(Math.pow(i / n, 1.6) * buf.length * .72));
-        v = buf[k] / 255;
-        if (i < n * .12) low += v;
-      } else if (playing) {
-        v = .25 + .45 * Math.abs(Math.sin(t * 2.1 + i * .55) * Math.sin(t * 1.3 + i * .21)) + .15 * Math.sin(t * 5 + i);
-        if (i < n * .12) low += v * .7;
-      } else v = .06;
-      bars[i] += (v - bars[i]) * .3;
+      if (!playing) v = 0;
+      else if (pre) v = sampleViz(i, n, fr);
+      else if (an) {
+        // живой анализатор: полосы по логарифмической шкале частот от 45 Гц до 13 кГц
+        const hz = 45 * Math.pow(13000 / 45, i / (n - 1)), bin = hz / (actx.sampleRate / 2) * buf.length;
+        const k0 = Math.max(1, Math.floor(bin * .89)), k1 = Math.max(k0 + 1, Math.ceil(bin * 1.12));
+        let m = 0; for (let k = k0; k < k1 && k < buf.length; k++) m = Math.max(m, buf[k]);
+        v = Math.pow(m / 255, 1.4);
+      } else v = .2 + .4 * Math.abs(Math.sin(t * 2.1 + i * .55) * Math.sin(t * 1.3 + i * .21)) + .12 * Math.sin(t * 5 + i);
+      v = Math.max(0, Math.min(1, v));
+      // быстрый подъём, мягкий спад: видно каждый удар
+      bars[i] += (v - bars[i]) * (v > bars[i] ? .6 : .16);
+      if (bars[i] >= peaks[i]) { peaks[i] = bars[i]; hold[i] = .35; }
+      else if ((hold[i] -= dt) < 0) peaks[i] = Math.max(bars[i], peaks[i] - dt * .9);
+      if (i < nl) low += bars[i];
     }
-    beat += ((playing ? low / Math.max(1, Math.floor(n * .12)) : 0) - beat) * .25;
+    beat += ((playing ? low / nl : 0) - beat) * .25;
     if (glows) glows.style.opacity = (.55 + beat * .6).toFixed(2);
     vx.clearRect(0, 0, vw, vh);
-    const acc = accRgb;
-    const bw = vw / n;
-    const grad = vx.createLinearGradient(0, vh, 0, 0);
-    grad.addColorStop(0, `rgba(${acc},.95)`); grad.addColorStop(1, 'rgba(255,208,122,.95)');
-    vx.fillStyle = grad;
+    const bw = vw / n, w = Math.max(2, bw * .62), base = vh - 3;
     for (let i = 0; i < n; i++) {
-      const hgt = Math.max(2, bars[i] * vh);
-      const x = i * bw + bw * .2, w = bw * .6;
+      const v = bars[i], [r, g, b] = cols[i], x = i * bw + (bw - w) / 2;
+      const hgt = Math.max(2, v * (base - 4));
+      // тихо: полоса приглушённая и полупрозрачная; громко: яркая, со светлой верхушкой и свечением
+      const gr = vx.createLinearGradient(0, base, 0, base - hgt);
+      gr.addColorStop(0, `rgba(${r},${g},${b},${(.28 + .5 * v).toFixed(2)})`);
+      gr.addColorStop(1, `rgba(${Math.round(r + (255 - r) * .45 * v)},${Math.round(g + (255 - g) * .45 * v)},${Math.round(b + (255 - b) * .45 * v)},${(.45 + .55 * v).toFixed(2)})`);
+      vx.fillStyle = gr;
+      if (v > .55) { vx.shadowColor = `rgba(${r},${g},${b},.75)`; vx.shadowBlur = 10 * v; } else vx.shadowBlur = 0;
       vx.beginPath();
-      if (vx.roundRect) vx.roundRect(x, (vh - hgt) / 2, w, hgt, w / 2); else vx.rect(x, (vh - hgt) / 2, w, hgt);
+      if (vx.roundRect) vx.roundRect(x, base - hgt, w, hgt, Math.min(w / 2, 3)); else vx.rect(x, base - hgt, w, hgt);
       vx.fill();
+      // пик: тонкая черта, которая держится и медленно опускается
+      if (playing && peaks[i] > .04) {
+        vx.shadowBlur = 0;
+        vx.fillStyle = `rgba(${Math.round(r + (255 - r) * .6)},${Math.round(g + (255 - g) * .6)},${Math.round(b + (255 - b) * .6)},.9)`;
+        vx.fillRect(x, base - Math.max(2, peaks[i] * (base - 4)) - 3, w, 2);
+      }
     }
+    vx.shadowBlur = 0;
+    // отражение на «полу»
+    vx.fillStyle = 'rgba(255,255,255,.07)';
+    vx.fillRect(0, base + 1, vw, 1);
   }
   function frame() {
     if (!document.hidden) { if (!reduced) snow(); viz(); fxStep(); }

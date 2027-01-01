@@ -30,7 +30,7 @@ jobs:
       - name: Проверить папку Radio и обновить плейлист
         id: sync
         run: |
-          pip install --quiet mutagen pillow
+          pip install --quiet mutagen pillow numpy
           python sync/radio_sync.py --site .
 
       - name: Сохранить изменения в репозитории

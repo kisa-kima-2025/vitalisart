@@ -65,6 +65,59 @@ def loudness(ff, path):
     return round(lufs, 1), round(min(1.0, 10 ** ((TARGET_LUFS - lufs) / 20)), 3)
 
 
+VIZ_FPS = 20      # кадров спектра в секунду
+VIZ_BANDS = 16    # полос от баса к верхам
+VIZ_SR = 22050
+
+
+def viz_data(ff, path):
+    """Спектр песни для эквалайзера: VIZ_FPS кадров в секунду, VIZ_BANDS полос, байт 0..255 на полосу.
+    Считается заранее, поэтому эквалайзер честно танцует под музыку и на телефоне, и при любой громкости."""
+    import numpy as np
+    r = subprocess.run([ff, '-hide_banner', '-loglevel', 'error', '-i', path, '-ac', '1', '-ar', str(VIZ_SR),
+                        '-f', 'f32le', '-'], capture_output=True, check=True)
+    x = np.frombuffer(r.stdout, dtype=np.float32)
+    if x.size < VIZ_SR:
+        return None
+    n_fft, hop = 2048, VIZ_SR / VIZ_FPS
+    frames = int(x.size / hop)
+    win = np.hanning(n_fft).astype(np.float32)
+    xp = np.pad(x, (n_fft // 2, n_fft // 2))
+    freqs = np.fft.rfftfreq(n_fft, 1 / VIZ_SR)
+    edges = np.geomspace(45, 13000, VIZ_BANDS + 1)
+    idx = [np.where((freqs >= edges[b]) & (freqs < edges[b + 1]))[0] for b in range(VIZ_BANDS)]
+    idx = [i if i.size else np.array([int(np.argmin(np.abs(freqs - edges[b])))]) for b, i in enumerate(idx)]
+    out = np.zeros((frames, VIZ_BANDS), dtype=np.float32)
+    step = 512
+    for s0 in range(0, frames, step):
+        ks = np.arange(s0, min(frames, s0 + step))
+        starts = (ks * hop).astype(np.int64)
+        seg = np.stack([xp[a:a + n_fft] for a in starts]) * win
+        p = np.abs(np.fft.rfft(seg, axis=1)) ** 2
+        out[ks] = np.stack([p[:, i].mean(axis=1) for i in idx], axis=1)
+    db = 10 * np.log10(out + 1e-12)
+    loud = db.max(axis=1) > db.max() - 60           # кадры без тишины
+    ref = db[loud] if loud.any() else db
+    top = np.percentile(ref, 99.5)
+    # тихие полосы не раздуваем до полной высоты; верхам даём запас побольше, в музыке их всегда меньше
+    ceil = np.maximum(np.percentile(ref, 99, axis=0), top - np.linspace(13, 24, VIZ_BANDS))
+    v = np.clip((db - (ceil - 34)) / 34, 0, 1) ** 1.7
+    return (v * 255 + .5).astype(np.uint8).tobytes()
+
+
+def write_viz(ff, site, t):
+    """Записывает radio/viz/<id>.bin и отмечает его в треке."""
+    rel = f'viz/{t["id"]}.bin'
+    data = viz_data(ff, os.path.join(site, 'radio', t['src']))
+    if not data:
+        t.pop('viz', None)
+        return
+    os.makedirs(os.path.join(site, 'radio', 'viz'), exist_ok=True)
+    with open(os.path.join(site, 'radio', rel), 'wb') as fh:
+        fh.write(data)
+    t['viz'] = rel
+
+
 def text(tags, key):
     v = tags.get(key) if tags else None
     if v is None:
@@ -222,6 +275,13 @@ def main():
                 ff = ff or ffmpeg_bin()
                 t['lufs'], t['gain'] = loudness(ff, os.path.join(site, 'radio', t['src']))
                 changed = True
+            if not t.get('viz') or not os.path.exists(os.path.join(site, 'radio', t['viz'])):
+                ff = ff or ffmpeg_bin()
+                try:
+                    write_viz(ff, site, t)
+                    changed = True
+                except Exception as e:
+                    print('  спектр не посчитался:', e)
             tracks[f['id']] = t
             continue
         ff = ff or ffmpeg_bin()
@@ -229,6 +289,10 @@ def main():
         try:
             tracks[f['id']] = process(f, site, ff)
             changed = True
+            try:
+                write_viz(ff, site, tracks[f['id']])
+            except Exception as e:
+                print('  спектр не посчитался:', e)
         except Exception as e:
             print('  пропущен:', e)
             if t:
@@ -237,7 +301,7 @@ def main():
     for fid, t in known.items():
         if fid not in tracks:
             print('Удалён из папки:', t.get('file') or t.get('title'))
-            for p in (t.get('src'), t.get('cover'), t.get('thumb')):
+            for p in (t.get('src'), t.get('cover'), t.get('thumb'), t.get('viz')):
                 if p:
                     try:
                         os.remove(os.path.join(site, 'radio', p))
