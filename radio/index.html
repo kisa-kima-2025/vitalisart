@@ -181,6 +181,7 @@ li .tr{flex:1;min-width:0;display:grid;grid-template-columns:26px 52px minmax(0,
 @keyframes starpop{40%{transform:scale(1.45) rotate(-12deg)}100%{transform:scale(1)}}
 .star{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mut);background:rgba(255,255,255,.06);border:1px solid var(--line);transition:color .2s,background .2s}
 .star:hover{color:var(--ink)}
+.star[hidden]{display:none}
 .star.on{background:rgba(255,208,122,.12);border-color:rgba(255,208,122,.45)}
 .empty{padding:18px 14px 24px;color:var(--mut);font-size:14px;line-height:1.5}
 .empty b{color:var(--gold)}
@@ -389,6 +390,8 @@ footer a:hover{color:var(--ink)}
   audio.preload = 'auto';
 
   let data = null, list = [], curId = null, mode = 'live';
+  // джинглы из подпапки Jingles: в общем эфире после каждых jEvery песен, в «Моём плейлисте» после jEvery песен подряд
+  let jingles = [], jEvery = 3, jingNow = null, sinceJ = 0;
   let shuffle = store.get('vr-shuf') === '1';
   let repeat = store.get('vr-rep') || 'all';
   let started = false, clockOff = 0, pending = null, heard = 0, counted = false, lastT = 0;
@@ -435,6 +438,10 @@ footer a:hover{color:var(--ink)}
     }
     return tr.filter(t => !hidden.has(t.id) && t.duration > 0);
   }
+  function setJingles(d) {
+    jingles = (d && d.jingles || []).filter(j => j.src && j.duration > 0).map(j => Object.assign({}, j, {jingle: true}));
+    jEvery = Math.max(1, (d && d.jingleEvery) || 3);
+  }
   function setList(next) {
     const sig = a => a.map(t => t.id).join(',');
     if (sig(next) === sig(list)) return;
@@ -461,24 +468,35 @@ footer a:hover{color:var(--ink)}
   const cur = () => list.find(t => t.id === curId) || (data && data.tracks.find(t => t.id === curId));
 
   /* ---------- общий эфир ---------- */
+  function liveSeq() {
+    // порядок эфира: песни, а после каждой jEvery-й песни джингл, по кругу
+    const out = [];
+    list.forEach((t, i) => {
+      out.push({t, i});
+      if (jingles.length && (i + 1) % jEvery === 0) out.push({t: jingles[((i + 1) / jEvery - 1) % jingles.length], i, j: true});
+    });
+    return out;
+  }
   function livePos() {
-    const total = list.reduce((s, t) => s + t.duration, 0);
+    const sq = liveSeq();
+    const total = sq.reduce((s, x) => s + x.t.duration, 0);
     if (!total) return null;
     // эфир привязан к полуночи: полночный трек стартует в 00:00 по Москве, остальные идут по кругу вокруг него
-    const mi = list.findIndex(t => t.id === MIDNIGHT);
-    const anchor = mi >= 0 ? list.slice(0, mi).reduce((s, t) => s + t.duration, 0) : 0;
+    const mi = sq.findIndex(x => !x.j && x.t.id === MIDNIGHT);
+    const anchor = mi >= 0 ? sq.slice(0, mi).reduce((s, x) => s + x.t.duration, 0) : 0;
     let x = mi >= 0 ? ((now() - NY) / 1000 + anchor) % total : ((now() - EPOCH) / 1000) % total;
     if (x < 0) x += total;
-    for (let i = 0; i < list.length; i++) {
-      if (x < list[i].duration) return {i, off: x};
-      x -= list[i].duration;
+    for (const it of sq) {
+      if (x < it.t.duration) return {i: it.i, t: it.t, j: !!it.j, off: x};
+      x -= it.t.duration;
     }
-    return {i: 0, off: 0};
+    return {i: 0, t: list[0], j: false, off: 0};
   }
 
   /* ---------- проигрывание ---------- */
   function load(t, off, play) {
     if (!t) return;
+    jingNow = null;
     if (curId && curId !== t.id) history.push(curId);
     if (history.length > 50) history.shift();
     curId = t.id;
@@ -491,8 +509,20 @@ footer a:hover{color:var(--ink)}
     show(t);
     if (play) go();
   }
+  function playJingle(j, off) {
+    // джингл играет тем же плеером; текущая песня (curId) не меняется, чтобы «следующая» шла дальше по списку
+    jingNow = j; sinceJ = 0;
+    pending = off > 1 ? {off, at: now()} : null;
+    heard = 0; counted = true; lastT = 0;
+    audio.src = j.src;
+    vizLoad(j);
+    gain = j.gain > 0 && j.gain <= 1 ? j.gain : 1;
+    applyVol();
+    showJingle(j);
+    go();
+  }
   function go() {
-    const ct = cur();
+    const ct = jingNow || cur();
     if (!ct || !ct.viz) initAnalyser();  // спектр посчитан заранее; живой анализатор нужен только для новых песен
     if (actx && actx.state === 'suspended') actx.resume();
     $('bPlay').classList.add('busy');
@@ -505,8 +535,18 @@ footer a:hover{color:var(--ink)}
   function startLive() {
     const lp = livePos();
     if (!lp) return;
-    const t = list[lp.i];
-    if (t.id === curId && audio.src && !audio.ended && audio.readyState > 0) {
+    // часы и звук могут разойтись на секунду: если только что доигравшее ещё «в эфире», ждём его конца по часам
+    const rem = lp.t.duration - lp.off;
+    const same = lp.j ? !!jingNow && jingNow.id === lp.t.id : !jingNow && lp.t.id === curId;
+    if (same && audio.ended && rem < 3) { setTimeout(startLive, rem * 1000 + 60); return; }
+    if (lp.j) {
+      curId = list[lp.i].id;
+      if (same && !audio.ended && audio.readyState > 0) { go(); return; }
+      playJingle(lp.t, lp.off);
+      return;
+    }
+    const t = lp.t;
+    if (!jingNow && t.id === curId && audio.src && !audio.ended && audio.readyState > 0) {
       const target = lp.off;
       if (Math.abs(audio.currentTime - target) > 4) audio.currentTime = target;
       go();
@@ -557,6 +597,11 @@ footer a:hover{color:var(--ink)}
     if (i < 0) { audio.pause(); return; }
     started = true; body.classList.add('started');
     $('bAir').hidden = mode === 'live';
+    // в своём плейлисте джингл звучит, когда подряд доиграли jEvery песен; пропуск кнопкой счёт не двигает
+    if (auto && !jingNow && jingles.length && ++sinceJ >= jEvery) {
+      playJingle(jingles[Math.floor(Math.random() * jingles.length)], 0);
+      return;
+    }
     load(queue()[i], 0, true);
   }
   function prev() {
@@ -594,11 +639,13 @@ footer a:hover{color:var(--ink)}
   audio.addEventListener('pause', () => { body.classList.remove('playing'); $('deck').classList.remove('spin'); $('bPlay').classList.remove('busy'); setPlayLabels(); msState(); });
   audio.addEventListener('ended', () => {
     if (mode === 'live') return startLive();
+    if (jingNow) { jingNow = null; next(true); return; }
     if (repeat === 'one') { audio.currentTime = 0; go(); return; }
     next(true);
   });
   audio.addEventListener('error', () => {
     if (!audio.src || !started) return;
+    if (jingNow) { jingNow = null; (mode === 'live' ? startLive : () => next(true))(); return; }
     toast('Трек не загрузился, включаю следующий');
     setTimeout(() => (mode === 'live' ? startLive() : next(true)), 1500);
   });
@@ -687,6 +734,32 @@ footer a:hover{color:var(--ink)}
     mark();
     msMeta(t);
   }
+  function showJingle(j) {
+    const t = cur();
+    stageId = null;
+    paintStar();
+    $('tName').textContent = 'Радио Вита';
+    $('tVer').textContent = 'в эфире';
+    $('tArt').textContent = j.name || 'VitAlis';
+    document.title = 'Радио Вита';
+    $('mName').textContent = 'Радио Вита';
+    $('mSub').textContent = j.name || 'в эфире';
+    paintTags({});
+    const src = 'jingle.jpg';
+    const a = $(cvFlip ? 'cvA' : 'cvB'), b = $(cvFlip ? 'cvB' : 'cvA');
+    if (b.getAttribute('src') !== src) {
+      cvFlip = !cvFlip;
+      a.onload = () => { a.classList.add('on'); b.classList.remove('on'); };
+      a.src = src;
+    }
+    $('mCv').src = src;
+    $('tCur').textContent = '0:00';
+    $('tDur').textContent = fmt(j.duration);
+    if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+      navigator.mediaSession.metadata = new MediaMetadata({title: 'Радио Вита', artist: 'VitAlis', album: 'Радио Вита',
+        artwork: [{src: new URL(src, location.href).href, sizes: '600x600', type: 'image/jpeg'}]});
+    }
+  }
   function renderList() {
     const rows = shown();
     const total = rows.reduce((s, t) => s + t.duration, 0);
@@ -717,6 +790,7 @@ footer a:hover{color:var(--ink)}
     mark(); markAir();
   }
   function paintStar() {
+    $('bFav').hidden = !stageId;
     const on = !!stageId && favs.includes(stageId);
     const b = $('bFav');
     b.classList.toggle('on', on);
@@ -741,7 +815,7 @@ footer a:hover{color:var(--ink)}
   }
   function markAir() {
     const lp = mode === 'own' ? livePos() : null;
-    const id = lp ? list[lp.i].id : null;
+    const id = lp && !lp.j ? lp.t.id : null;
     document.querySelectorAll('#ol li').forEach(li => li.classList.toggle('onair', !!id && li.dataset.id === id && id !== curId));
   }
 
@@ -1101,7 +1175,7 @@ footer a:hover{color:var(--ink)}
     const playing = !audio.paused;
     const n = bars.length, t = performance.now() / 1000;
     const dt = Math.min(.1, lastF ? t - lastF : .016); lastF = t;
-    const pre = vizCur && vizFor === curId;
+    const pre = vizCur && vizFor === (jingNow ? jingNow.id : curId);
     const fr = audio.currentTime * VFPS;
     if (!pre && an && playing) an.getByteFrequencyData(buf);
     let low = 0, nl = Math.max(2, Math.round(n * .14));
@@ -1209,6 +1283,7 @@ footer a:hover{color:var(--ink)}
       $('sum').textContent = 'Плейлист не загрузился, обновите страницу';
       return;
     }
+    setJingles(data);
     setList(build(data, null));
     const lp = livePos();
     if (lp) show(list[lp.i]);
@@ -1226,7 +1301,7 @@ footer a:hover{color:var(--ink)}
   // порядок из админки и новые треки подхватываются без перезагрузки
   setInterval(async () => { const st = await loadState(); if (st && data) setList(build(data, st)); }, 120000);
   setInterval(async () => {
-    try { const d = await loadPlaylist(); if (d && d.updated !== data.updated) { data = d; setList(build(data, await loadState())); } } catch {}
+    try { const d = await loadPlaylist(); if (d && d.updated !== data.updated) { data = d; setJingles(data); setList(build(data, await loadState())); } } catch {}
   }, 600000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) ping(true); });
 })();

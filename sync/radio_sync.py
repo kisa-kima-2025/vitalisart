@@ -18,6 +18,8 @@ from datetime import datetime, timezone
 
 N8N = os.environ.get('RADIO_API', 'https://n8n.marais.top/webhook/vitalis-radio')
 BITRATE = 192
+JINGLES_FOLDER = '1PDsUhdehpwZlZxoJFhloBLnebW8pgHF5'  # подпапка Jingles в папке Radio
+JINGLE_EVERY = 3                                     # джингл после каждых трёх песен
 UA = 'vitalisart-radio-sync/1.0'
 
 
@@ -244,6 +246,66 @@ def process(f, site, ff):
     }
 
 
+def process_jingle(f, site, ff):
+    """Джингл из подпапки Jingles: короткая вставка между песнями, без тегов и обложки."""
+    fid = f['id']
+    raw = get(f'{N8N}/file?id={urllib.parse.quote(fid)}', binary=True)
+    if len(raw) < 2_000:
+        raise RuntimeError(f'{f["name"]}: файл не скачался ({len(raw)} байт)')
+    tmp = tempfile.mkdtemp()
+    src = os.path.join(tmp, 'in')
+    open(src, 'wb').write(raw)
+    out_dir = os.path.join(site, 'radio', 'jingles')
+    os.makedirs(out_dir, exist_ok=True)
+    dst = os.path.join(out_dir, fid + '.mp3')
+    subprocess.run([ff, '-v', 'error', '-y', '-i', src, '-map', '0:a:0', '-ac', '2', '-ar', '44100',
+                    '-c:a', 'libmp3lame', '-b:a', f'{BITRATE}k', '-map_metadata', '-1', dst], check=True)
+    shutil.rmtree(tmp, ignore_errors=True)
+    from mutagen.mp3 import MP3
+    name = re.sub(r'^\s*\d+[\s._-]*', '', os.path.splitext(f['name'])[0]).strip() or 'Радио Вита'
+    lufs, gain = loudness(ff, dst)
+    return {
+        'id': fid, 'md5': f.get('md5Checksum', ''), 'file': f['name'], 'name': name,
+        'duration': round(MP3(dst).info.length, 2), 'src': f'jingles/{fid}.mp3',
+        'lufs': lufs, 'gain': gain,
+    }
+
+
+def sync_jingles(files, old, site, ff_get):
+    """Джинглы: новые скачивает, удалённые убирает. Порядок по имени файла (01, 02…)."""
+    known = {j['id']: j for j in old.get('jingles', [])}
+    out = []
+    for f in sorted(files, key=lambda x: x['name'].lower()):
+        j = known.get(f['id'])
+        if j and j.get('md5') == f.get('md5Checksum') and os.path.exists(os.path.join(site, 'radio', j['src'])):
+            j = dict(j, file=f['name'])
+        else:
+            print('Новый джингл:', f['name'])
+            try:
+                j = process_jingle(f, site, ff_get())
+            except Exception as e:
+                print('  пропущен:', e)
+                if not j:
+                    continue
+        if not j.get('viz') or not os.path.exists(os.path.join(site, 'radio', j['viz'])):
+            try:
+                write_viz(ff_get(), site, j)
+            except Exception as e:
+                print('  спектр не посчитался:', e)
+        out.append(j)
+    keep = {j['id'] for j in out}
+    for fid, j in known.items():
+        if fid not in keep:
+            print('Джингл удалён из папки:', j.get('file'))
+            for p in (j.get('src'), j.get('viz')):
+                if p:
+                    try:
+                        os.remove(os.path.join(site, 'radio', p))
+                    except FileNotFoundError:
+                        pass
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--site', default='.')
@@ -257,6 +319,8 @@ def main():
 
     files = [f for f in get(f'{N8N}/files').get('files', [])
              if str(f.get('mimeType', '')).startswith('audio') or f['name'].lower().endswith('.mp3')]
+    jfiles = [f for f in files if JINGLES_FOLDER in (f.get('parents') or [])]
+    files = [f for f in files if JINGLES_FOLDER not in (f.get('parents') or [])]
     try:
         state = get(f'{N8N}/state', tries=2, timeout=30)
     except Exception as e:
@@ -324,6 +388,16 @@ def main():
     if old_view != new_view:
         changed = True
 
+    def ff_get():
+        nonlocal_ff[0] = nonlocal_ff[0] or ffmpeg_bin()
+        return nonlocal_ff[0]
+    nonlocal_ff = [ff]
+    jingles = sync_jingles(jfiles, old, site, ff_get)
+    if [(j['id'], j.get('md5'), j.get('file')) for j in jingles] != \
+            [(j['id'], j.get('md5'), j.get('file')) for j in old.get('jingles', [])] or \
+            old.get('jingleEvery') != (JINGLE_EVERY if jingles else None):
+        changed = True
+
     if not changed:
         print('Без изменений')
         out = 'false'
@@ -334,12 +408,15 @@ def main():
             'state': new_state,
             'tracks': ordered,
         }
+        if jingles:
+            data['jingles'] = jingles
+            data['jingleEvery'] = JINGLE_EVERY
         os.makedirs(os.path.dirname(pl_path), exist_ok=True)
         with open(pl_path, 'w', encoding='utf-8') as fh:
             json.dump(data, fh, ensure_ascii=False, indent=1)
         vis = [t for t in ordered if not t['hidden']]
         print(f'Плейлист: {len(ordered)} треков, в эфире {len(vis)}, '
-              f'{sum(t["duration"] for t in vis) / 60:.0f} мин')
+              f'{sum(t["duration"] for t in vis) / 60:.0f} мин, джинглов {len(jingles)}')
         out = 'true'
     gh = os.environ.get('GITHUB_OUTPUT')
     if gh:

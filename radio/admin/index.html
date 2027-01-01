@@ -234,6 +234,9 @@ ol.top b em{font-style:normal;color:var(--mut);font-weight:700;margin-left:10px}
   let pub = null;          // radio/playlist.json: то, что уже на сайте
   let state = null;        // порядок и скрытые из n8n
   let drive = null;        // файлы в папке Radio
+  let driveJ = null;       // джинглы в подпапке Jingles
+  const JINGLES = '1PDsUhdehpwZlZxoJFhloBLnebW8pgHF5';
+  const isJ = f => (f.parents || []).includes(JINGLES);
   let rows = [];           // [{id, hidden}] текущий вид в админке
   let saved = '';          // подпись сохранённого вида
   let likes = {};          // звёзды слушателей по трекам
@@ -310,12 +313,17 @@ ol.top b em{font-style:normal;color:var(--mut);font-weight:700;margin-left:10px}
       `<span>Порядок сохранён: <b>${when(state && state.saved)}</b></span>`
     ];
     if (drive) parts.push(`<span>В папке Radio: <b>${drive.length} ${plural(drive.length, ['файл', 'файла', 'файлов'])}</b></span>`);
+    const nj = pub && pub.jingles ? pub.jingles.length : 0;
+    parts.push(`<span>Джинглы: <b>${nj ? `${nj}, после каждых ${pub.jingleEvery || 3} песен` : 'нет'}</b></span>`);
     $('status').innerHTML = parts.join('');
     const pubIds = new Set((pub ? pub.tracks : []).map(t => t.id));
     const waiting = rows.filter(r => !pubIds.has(r.id)).length;
     const gone = drive ? rows.filter(r => !drive.some(f => f.id === r.id)).length : 0;
     const notes = [];
     if (waiting) notes.push(`${waiting} ${plural(waiting, ['новая песня ждёт', 'новые песни ждут', 'новых песен ждут'])} публикации. Папка проверяется раз в 6 часов, и песни выходят на сайт сами. Чтобы не ждать, нажмите «Обновить из Google Drive»: после этого песни появятся за 10–20 минут.`);
+    const pubJ = new Set((pub && pub.jingles || []).map(j => j.id));
+    const newJ = driveJ ? driveJ.filter(f => !pubJ.has(f.id)).length : 0;
+    if (newJ) notes.push(`${newJ} ${plural(newJ, ['новый джингл ждёт', 'новых джингла ждут', 'новых джинглов ждут'])} публикации, нажмите «Обновить из Google Drive».`);
     if (gone) notes.push(`${gone} ${plural(gone, ['песня удалена', 'песни удалены', 'песен удалены'])} из папки и пропадут с сайта при следующей проверке.`);
     $('note').hidden = !notes.length;
     $('note').textContent = notes.join(' ');
@@ -332,17 +340,21 @@ ol.top b em{font-style:normal;color:var(--mut);font-weight:700;margin-left:10px}
     }
     const hidden = new Set(state ? state.hidden || [] : list.filter(t => t.hidden).map(t => t.id));
     list = list.filter(t => !hidden.has(t.id) && pubIds.has(t.id));
-    const total = list.reduce((s, t) => s + t.duration, 0);
+    // как в плеере: после каждой jEvery-й песни джингл
+    const J = (pub && pub.jingles || []).filter(j => j.duration > 0), every = (pub && pub.jingleEvery) || 3;
+    const seq = [];
+    list.forEach((tr, i) => { seq.push(tr); if (J.length && (i + 1) % every === 0) seq.push(Object.assign({jingle: true}, J[((i + 1) / every - 1) % J.length])); });
+    const total = seq.reduce((s, t) => s + t.duration, 0);
     if (!total) { $('onair').hidden = true; return; }
-    const mi = list.findIndex(tr => tr.id === MIDNIGHT);
-    const anchor = mi >= 0 ? list.slice(0, mi).reduce((s, tr) => s + tr.duration, 0) : 0;
+    const mi = seq.findIndex(tr => !tr.jingle && tr.id === MIDNIGHT);
+    const anchor = mi >= 0 ? seq.slice(0, mi).reduce((s, tr) => s + tr.duration, 0) : 0;
     let x = mi >= 0 ? ((Date.now() - NY) / 1000 + anchor) % total : ((Date.now() - EPOCH) / 1000) % total;
     if (x < 0) x += total;
-    let t = list[0];
-    for (const tr of list) { if (x < tr.duration) { t = tr; break; } x -= tr.duration; }
+    let t = seq[0];
+    for (const tr of seq) { if (x < tr.duration) { t = tr; break; } x -= tr.duration; }
     $('onair').hidden = false;
-    $('oaImg').src = t.thumb ? '/radio/' + t.thumb : '/favicon.svg';
-    $('oaName').textContent = t.title;
+    $('oaImg').src = t.jingle ? '/radio/jingle.jpg' : t.thumb ? '/radio/' + t.thumb : '/favicon.svg';
+    $('oaName').textContent = t.jingle ? `Джингл: ${t.name}` : t.title;
     $('oaTime').textContent = `${fmt(x)} из ${fmt(t.duration)}`;
   }
 
@@ -427,7 +439,11 @@ ol.top b em{font-style:normal;color:var(--mut);font-weight:700;margin-left:10px}
   }
   async function loadDrive() {
     const r = await getJSON(API + '/files', 20000);
-    if (r.ok && Array.isArray(r.d.files)) drive = r.d.files.filter(f => String(f.mimeType || '').startsWith('audio') || /\.mp3$/i.test(f.name));
+    if (r.ok && Array.isArray(r.d.files)) {
+      const audio = r.d.files.filter(f => String(f.mimeType || '').startsWith('audio') || /\.mp3$/i.test(f.name));
+      drive = audio.filter(f => !isJ(f));
+      driveJ = audio.filter(isJ);
+    }
   }
 
   async function loadStats() {
