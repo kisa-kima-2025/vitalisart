@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T12:18:26Z",
+ "updated": "2027-01-01T13:59:40Z",
  "api": "https://n8n.marais.top/webhook/vitalis-radio",
  "state": {
   "order": [
@@ -1883,41 +1883,5 @@
    "share": "misha-kolybelnaya-itelmen-gipno",
    "og": "og/1lkpSt9TN7DjDH9Nl8pzP7O4MQkOlY3KU-0db10b99.jpg"
   }
- ],
- "jingles": [
-  {
-   "id": "1hImryYbMhRvD-PY2R7_3qbTz-oDshy46",
-   "md5": "9bb2bcf5446f78afd065a93d6ecc0ad2",
-   "file": "01 Вы слушаете Радио Вита.mp3",
-   "name": "Вы слушаете Радио Вита",
-   "duration": 3.66,
-   "src": "jingles/1hImryYbMhRvD-PY2R7_3qbTz-oDshy46.mp3",
-   "lufs": -12.9,
-   "gain": 1.0,
-   "viz": "viz/1hImryYbMhRvD-PY2R7_3qbTz-oDshy46.bin"
-  },
-  {
-   "id": "18rsbErtnJ6YzbCWHbzNgkW3Py2VK6bpP",
-   "md5": "94a51c901eb7af929b581928ce543db3",
-   "file": "02 Только песни VitAlis.mp3",
-   "name": "Только песни VitAlis",
-   "duration": 4.44,
-   "src": "jingles/18rsbErtnJ6YzbCWHbzNgkW3Py2VK6bpP.mp3",
-   "lufs": -13.2,
-   "gain": 1.0,
-   "viz": "viz/18rsbErtnJ6YzbCWHbzNgkW3Py2VK6bpP.bin"
-  },
-  {
-   "id": "1VUnSR7VHZBXkhxCOmFMfuKi1h-MBLsEa",
-   "md5": "889a91857be984fbd94b5a095386d9be",
-   "file": "03 Сайт vitalisart.ru.mp3",
-   "name": "Сайт vitalisart.ru",
-   "duration": 5.62,
-   "src": "jingles/1VUnSR7VHZBXkhxCOmFMfuKi1h-MBLsEa.mp3",
-   "lufs": -13.7,
-   "gain": 1.0,
-   "viz": "viz/1VUnSR7VHZBXkhxCOmFMfuKi1h-MBLsEa.bin"
-  }
- ],
- "jingleEvery": 3
+ ]
 }
