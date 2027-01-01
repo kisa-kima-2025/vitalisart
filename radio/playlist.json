@@ -103,7 +103,9 @@
    "hidden": false,
    "lufs": -10.6,
    "gain": 0.955,
-   "viz": "viz/19yP6tEuymcGkS9bSCsFLOlHoINidg6CN.bin"
+   "viz": "viz/19yP6tEuymcGkS9bSCsFLOlHoINidg6CN.bin",
+   "share": "rozhdestvenskiy-vals-veranda-storm",
+   "og": "og/19yP6tEuymcGkS9bSCsFLOlHoINidg6CN-a98bcfdf.jpg"
   },
   {
    "id": "1kF2CCV6kCNcEgieAJYDSUQvXqd2RA-t-",
@@ -125,7 +127,9 @@
    "hidden": false,
    "lufs": -10.2,
    "gain": 0.912,
-   "viz": "viz/1kF2CCV6kCNcEgieAJYDSUQvXqd2RA-t-.bin"
+   "viz": "viz/1kF2CCV6kCNcEgieAJYDSUQvXqd2RA-t-.bin",
+   "share": "dnk-country-rave",
+   "og": "og/1kF2CCV6kCNcEgieAJYDSUQvXqd2RA-t--497d775e.jpg"
   },
   {
    "id": "1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5",
@@ -147,7 +151,9 @@
    "hidden": false,
    "lufs": -9.6,
    "gain": 0.851,
-   "viz": "viz/1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5.bin"
+   "viz": "viz/1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5.bin",
+   "share": "platsebo-acoustic",
+   "og": "og/1jMb0aWnnQZX8nSoWZjnnUaJS3XziEFr5-2e154965.jpg"
   },
   {
    "id": "100BhbUN1wMSJlBM4HQPqsA7R-H8trmSy",
@@ -169,7 +175,9 @@
    "hidden": false,
    "lufs": -10.4,
    "gain": 0.933,
-   "viz": "viz/100BhbUN1wMSJlBM4HQPqsA7R-H8trmSy.bin"
+   "viz": "viz/100BhbUN1wMSJlBM4HQPqsA7R-H8trmSy.bin",
+   "share": "granitsa-indie-blues-rock",
+   "og": "og/100BhbUN1wMSJlBM4HQPqsA7R-H8trmSy-892a4fba.jpg"
   },
   {
    "id": "1gGXSTn_qrmHWCvzxtVJpM-QGdA9D6Kzf",
@@ -191,7 +199,9 @@
    "hidden": false,
    "lufs": -10.7,
    "gain": 0.966,
-   "viz": "viz/1gGXSTn_qrmHWCvzxtVJpM-QGdA9D6Kzf.bin"
+   "viz": "viz/1gGXSTn_qrmHWCvzxtVJpM-QGdA9D6Kzf.bin",
+   "share": "kapsula-veranda-folk",
+   "og": "og/1gGXSTn_qrmHWCvzxtVJpM-QGdA9D6Kzf-190bbaad.jpg"
   },
   {
    "id": "1eW5kCpFeQ3nE2b-vVR7bl58VtWywu0qz",
@@ -213,7 +223,9 @@
    "hidden": false,
    "lufs": -10.5,
    "gain": 0.944,
-   "viz": "viz/1eW5kCpFeQ3nE2b-vVR7bl58VtWywu0qz.bin"
+   "viz": "viz/1eW5kCpFeQ3nE2b-vVR7bl58VtWywu0qz.bin",
+   "share": "coffee-capsule-veranda-irish",
+   "og": "og/1eW5kCpFeQ3nE2b-vVR7bl58VtWywu0qz-b23d2b42.jpg"
   },
   {
    "id": "15WbmSsAvUVofmKofFs7TAVppdC2IcIX_",
@@ -235,7 +247,9 @@
    "hidden": false,
    "lufs": -9.7,
    "gain": 0.861,
-   "viz": "viz/15WbmSsAvUVofmKofFs7TAVppdC2IcIX_.bin"
+   "viz": "viz/15WbmSsAvUVofmKofFs7TAVppdC2IcIX_.bin",
+   "share": "ne-uhodi-veranda",
+   "og": "og/15WbmSsAvUVofmKofFs7TAVppdC2IcIX_-edd5a04b.jpg"
   },
   {
    "id": "1mJ1dGWoeNXrOrHv7-9uZ6J4cHa6R7aP9",
@@ -257,7 +271,9 @@
    "hidden": false,
    "lufs": -11.1,
    "gain": 1.0,
-   "viz": "viz/1mJ1dGWoeNXrOrHv7-9uZ6J4cHa6R7aP9.bin"
+   "viz": "viz/1mJ1dGWoeNXrOrHv7-9uZ6J4cHa6R7aP9.bin",
+   "share": "mantra-veranda",
+   "og": "og/1mJ1dGWoeNXrOrHv7-9uZ6J4cHa6R7aP9-cdb22992.jpg"
   },
   {
    "id": "1uNam9tWF7NInIfvku4uEXtvjX6npW16v",
@@ -279,7 +295,9 @@
    "hidden": false,
    "lufs": -9.1,
    "gain": 0.804,
-   "viz": "viz/1uNam9tWF7NInIfvku4uEXtvjX6npW16v.bin"
+   "viz": "viz/1uNam9tWF7NInIfvku4uEXtvjX6npW16v.bin",
+   "share": "piligrim-veranda",
+   "og": "og/1uNam9tWF7NInIfvku4uEXtvjX6npW16v-02a38a9e.jpg"
   },
   {
    "id": "1f7SngGOzMJ8AtMquqDphauj9XyDlANya",
@@ -301,7 +319,9 @@
    "hidden": false,
    "lufs": -11.3,
    "gain": 1.0,
-   "viz": "viz/1f7SngGOzMJ8AtMquqDphauj9XyDlANya.bin"
+   "viz": "viz/1f7SngGOzMJ8AtMquqDphauj9XyDlANya.bin",
+   "share": "tvoy-vrag-veranda",
+   "og": "og/1f7SngGOzMJ8AtMquqDphauj9XyDlANya-c8b198ee.jpg"
   },
   {
    "id": "1alGQDGaqgEbEaZgUugygLq0Fy37m2rtn",
@@ -323,7 +343,9 @@
    "hidden": false,
    "lufs": -10.2,
    "gain": 0.912,
-   "viz": "viz/1alGQDGaqgEbEaZgUugygLq0Fy37m2rtn.bin"
+   "viz": "viz/1alGQDGaqgEbEaZgUugygLq0Fy37m2rtn.bin",
+   "share": "o-zhizni-veranda",
+   "og": "og/1alGQDGaqgEbEaZgUugygLq0Fy37m2rtn-1e41ce45.jpg"
   },
   {
    "id": "1p4eD8ln1TabJHXNjPtbgXzokzn12IpLu",
@@ -345,7 +367,9 @@
    "hidden": false,
    "lufs": -10.5,
    "gain": 0.944,
-   "viz": "viz/1p4eD8ln1TabJHXNjPtbgXzokzn12IpLu.bin"
+   "viz": "viz/1p4eD8ln1TabJHXNjPtbgXzokzn12IpLu.bin",
+   "share": "zapomni-etot-mig-veranda",
+   "og": "og/1p4eD8ln1TabJHXNjPtbgXzokzn12IpLu-37fbcc26.jpg"
   },
   {
    "id": "1Do_uAY0YuIfp1NtWsw-NQzS5soDptPi_",
@@ -367,7 +391,9 @@
    "hidden": false,
    "lufs": -11.2,
    "gain": 1.0,
-   "viz": "viz/1Do_uAY0YuIfp1NtWsw-NQzS5soDptPi_.bin"
+   "viz": "viz/1Do_uAY0YuIfp1NtWsw-NQzS5soDptPi_.bin",
+   "share": "osen-zhizni-veranda",
+   "og": "og/1Do_uAY0YuIfp1NtWsw-NQzS5soDptPi_-bc0aec61.jpg"
   },
   {
    "id": "1udoDFv2e3B-NI4f2rPxA2myxkVRhwwJq",
@@ -389,7 +415,9 @@
    "hidden": false,
    "lufs": -9.5,
    "gain": 0.841,
-   "viz": "viz/1udoDFv2e3B-NI4f2rPxA2myxkVRhwwJq.bin"
+   "viz": "viz/1udoDFv2e3B-NI4f2rPxA2myxkVRhwwJq.bin",
+   "share": "prosto-ryadom-veranda",
+   "og": "og/1udoDFv2e3B-NI4f2rPxA2myxkVRhwwJq-9fcbf597.jpg"
   },
   {
    "id": "1kSMAHNT26oPLIP_DpRGt7iYGjNLESQAU",
@@ -411,7 +439,9 @@
    "hidden": false,
    "lufs": -8.8,
    "gain": 0.776,
-   "viz": "viz/1kSMAHNT26oPLIP_DpRGt7iYGjNLESQAU.bin"
+   "viz": "viz/1kSMAHNT26oPLIP_DpRGt7iYGjNLESQAU.bin",
+   "share": "zhenschina-tvoego-zavtra-veranda",
+   "og": "og/1kSMAHNT26oPLIP_DpRGt7iYGjNLESQAU-cab390cc.jpg"
   },
   {
    "id": "1QkkROh_uYHQ8ipJbhGcrPXTSLR2Txjel",
@@ -433,7 +463,9 @@
    "hidden": false,
    "lufs": -10.1,
    "gain": 0.902,
-   "viz": "viz/1QkkROh_uYHQ8ipJbhGcrPXTSLR2Txjel.bin"
+   "viz": "viz/1QkkROh_uYHQ8ipJbhGcrPXTSLR2Txjel.bin",
+   "share": "lozhki-vilki-duet-shaffl-reyv",
+   "og": "og/1QkkROh_uYHQ8ipJbhGcrPXTSLR2Txjel-cbea73f7.jpg"
   },
   {
    "id": "1HERvKCFSakymmOxuk97N36AWYVjNyiB0",
@@ -455,7 +487,9 @@
    "hidden": false,
    "lufs": -10.7,
    "gain": 0.966,
-   "viz": "viz/1HERvKCFSakymmOxuk97N36AWYVjNyiB0.bin"
+   "viz": "viz/1HERvKCFSakymmOxuk97N36AWYVjNyiB0.bin",
+   "share": "pustota-country-rave",
+   "og": "og/1HERvKCFSakymmOxuk97N36AWYVjNyiB0-904566ad.jpg"
   },
   {
    "id": "1le8JSckRjnn0b9dzp6Y3IMg1V-L_Fu1z",
@@ -477,7 +511,9 @@
    "hidden": false,
    "lufs": -10.5,
    "gain": 0.944,
-   "viz": "viz/1le8JSckRjnn0b9dzp6Y3IMg1V-L_Fu1z.bin"
+   "viz": "viz/1le8JSckRjnn0b9dzp6Y3IMg1V-L_Fu1z.bin",
+   "share": "pytayas-country-rave",
+   "og": "og/1le8JSckRjnn0b9dzp6Y3IMg1V-L_Fu1z-5b977437.jpg"
   },
   {
    "id": "1Kw0sevRtahABdKik23naZd1FOmLTQvhc",
@@ -499,7 +535,9 @@
    "hidden": false,
    "lufs": -11.1,
    "gain": 1.0,
-   "viz": "viz/1Kw0sevRtahABdKik23naZd1FOmLTQvhc.bin"
+   "viz": "viz/1Kw0sevRtahABdKik23naZd1FOmLTQvhc.bin",
+   "share": "influshnye-pereplyas-reyv",
+   "og": "og/1Kw0sevRtahABdKik23naZd1FOmLTQvhc-abee5d94.jpg"
   },
   {
    "id": "10Pd1m-OBGHIYjxwPA_RRqEaCKLorc_FD",
@@ -521,7 +559,9 @@
    "hidden": false,
    "lufs": -10.2,
    "gain": 0.912,
-   "viz": "viz/10Pd1m-OBGHIYjxwPA_RRqEaCKLorc_FD.bin"
+   "viz": "viz/10Pd1m-OBGHIYjxwPA_RRqEaCKLorc_FD.bin",
+   "share": "ritm-rave-rock",
+   "og": "og/10Pd1m-OBGHIYjxwPA_RRqEaCKLorc_FD-a6e8f1a6.jpg"
   },
   {
    "id": "1D71gW30Eca1Ak7JrV6gXbyWPUCFp1PZY",
@@ -543,7 +583,9 @@
    "hidden": false,
    "lufs": -10.5,
    "gain": 0.944,
-   "viz": "viz/1D71gW30Eca1Ak7JrV6gXbyWPUCFp1PZY.bin"
+   "viz": "viz/1D71gW30Eca1Ak7JrV6gXbyWPUCFp1PZY.bin",
+   "share": "lozhki-vilki-shaffl-reyv",
+   "og": "og/1D71gW30Eca1Ak7JrV6gXbyWPUCFp1PZY-9368c5cb.jpg"
   },
   {
    "id": "1JVhbZt1r99G0xOOTFIw-PLfUtINWqdY6",
@@ -565,7 +607,9 @@
    "hidden": false,
    "lufs": -9.9,
    "gain": 0.881,
-   "viz": "viz/1JVhbZt1r99G0xOOTFIw-PLfUtINWqdY6.bin"
+   "viz": "viz/1JVhbZt1r99G0xOOTFIw-PLfUtINWqdY6.bin",
+   "share": "pustota-deep-country-rave",
+   "og": "og/1JVhbZt1r99G0xOOTFIw-PLfUtINWqdY6-861a78ee.jpg"
   },
   {
    "id": "1NIXVpidz2da7B9YilmXWVG46U3StLrVF",
@@ -587,7 +631,9 @@
    "hidden": false,
    "lufs": -11.6,
    "gain": 1.0,
-   "viz": "viz/1NIXVpidz2da7B9YilmXWVG46U3StLrVF.bin"
+   "viz": "viz/1NIXVpidz2da7B9YilmXWVG46U3StLrVF.bin",
+   "share": "ekzistentsialnaya-labuda-pereplyas-reyv",
+   "og": "og/1NIXVpidz2da7B9YilmXWVG46U3StLrVF-8d295aff.jpg"
   },
   {
    "id": "1YLDZuWqJPRlOWC-FrZl_N14dV_7BfwZp",
@@ -609,7 +655,9 @@
    "hidden": false,
    "lufs": -10.6,
    "gain": 0.955,
-   "viz": "viz/1YLDZuWqJPRlOWC-FrZl_N14dV_7BfwZp.bin"
+   "viz": "viz/1YLDZuWqJPRlOWC-FrZl_N14dV_7BfwZp.bin",
+   "share": "pravda-indie-noir-beat",
+   "og": "og/1YLDZuWqJPRlOWC-FrZl_N14dV_7BfwZp-4d58de68.jpg"
   },
   {
    "id": "1LhhvFgyA0p_TfSS2AkPuM65vW563xagW",
@@ -631,7 +679,9 @@
    "hidden": false,
    "lufs": -9.4,
    "gain": 0.832,
-   "viz": "viz/1LhhvFgyA0p_TfSS2AkPuM65vW563xagW.bin"
+   "viz": "viz/1LhhvFgyA0p_TfSS2AkPuM65vW563xagW.bin",
+   "share": "zapomni-etot-mig-indi",
+   "og": "og/1LhhvFgyA0p_TfSS2AkPuM65vW563xagW-5cc87389.jpg"
   },
   {
    "id": "165AeeWavOzkbLf4rIK35BsPER0cJmlWQ",
@@ -653,7 +703,9 @@
    "hidden": false,
    "lufs": -9.8,
    "gain": 0.871,
-   "viz": "viz/165AeeWavOzkbLf4rIK35BsPER0cJmlWQ.bin"
+   "viz": "viz/165AeeWavOzkbLf4rIK35BsPER0cJmlWQ.bin",
+   "share": "slepoy-portretist-akustika-indi-folk",
+   "og": "og/165AeeWavOzkbLf4rIK35BsPER0cJmlWQ-1e7de080.jpg"
   },
   {
    "id": "1bvQXH87O9Purl47MAhY4W3MX7pvohXjB",
@@ -675,7 +727,9 @@
    "hidden": false,
    "lufs": -9.6,
    "gain": 0.851,
-   "viz": "viz/1bvQXH87O9Purl47MAhY4W3MX7pvohXjB.bin"
+   "viz": "viz/1bvQXH87O9Purl47MAhY4W3MX7pvohXjB.bin",
+   "share": "o-zhizni-indi",
+   "og": "og/1bvQXH87O9Purl47MAhY4W3MX7pvohXjB-90efeca6.jpg"
   },
   {
    "id": "1Ks72BalSZaHHIAWvLRfUGd9CVZq-yNVM",
@@ -697,7 +751,9 @@
    "hidden": false,
    "lufs": -13.7,
    "gain": 1.0,
-   "viz": "viz/1Ks72BalSZaHHIAWvLRfUGd9CVZq-yNVM.bin"
+   "viz": "viz/1Ks72BalSZaHHIAWvLRfUGd9CVZq-yNVM.bin",
+   "share": "kalvados-acoustic-indie-rock",
+   "og": "og/1Ks72BalSZaHHIAWvLRfUGd9CVZq-yNVM-c7534c1e.jpg"
   },
   {
    "id": "18wQPCR0cMDC08HvC0aU-ZGlJDv9eD_nJ",
@@ -719,7 +775,9 @@
    "hidden": false,
    "lufs": -9.9,
    "gain": 0.881,
-   "viz": "viz/18wQPCR0cMDC08HvC0aU-ZGlJDv9eD_nJ.bin"
+   "viz": "viz/18wQPCR0cMDC08HvC0aU-ZGlJDv9eD_nJ.bin",
+   "share": "platsebo-indie-celtic",
+   "og": "og/18wQPCR0cMDC08HvC0aU-ZGlJDv9eD_nJ-16d70b81.jpg"
   },
   {
    "id": "1dWC7bZJPXFHSpU-QV5-KY6NPqqNjpMh7",
@@ -741,7 +799,9 @@
    "hidden": false,
    "lufs": -11.0,
    "gain": 1.0,
-   "viz": "viz/1dWC7bZJPXFHSpU-QV5-KY6NPqqNjpMh7.bin"
+   "viz": "viz/1dWC7bZJPXFHSpU-QV5-KY6NPqqNjpMh7.bin",
+   "share": "normalno-akustika-indi",
+   "og": "og/1dWC7bZJPXFHSpU-QV5-KY6NPqqNjpMh7-c416ff9d.jpg"
   },
   {
    "id": "1tLBvN3o-g8uTTm2zOy7THTdr5DiEhcZD",
@@ -763,7 +823,9 @@
    "hidden": false,
    "lufs": -9.6,
    "gain": 0.851,
-   "viz": "viz/1tLBvN3o-g8uTTm2zOy7THTdr5DiEhcZD.bin"
+   "viz": "viz/1tLBvN3o-g8uTTm2zOy7THTdr5DiEhcZD.bin",
+   "share": "tvoy-vrag-indi-rok",
+   "og": "og/1tLBvN3o-g8uTTm2zOy7THTdr5DiEhcZD-eaded847.jpg"
   },
   {
    "id": "1HmlGciCnF8T5WwfbqlnXRwh4WhE9JsCR",
@@ -785,7 +847,9 @@
    "hidden": false,
    "lufs": -10.0,
    "gain": 0.891,
-   "viz": "viz/1HmlGciCnF8T5WwfbqlnXRwh4WhE9JsCR.bin"
+   "viz": "viz/1HmlGciCnF8T5WwfbqlnXRwh4WhE9JsCR.bin",
+   "share": "molekuly-serdtsa-indi-elis",
+   "og": "og/1HmlGciCnF8T5WwfbqlnXRwh4WhE9JsCR-8ac9c952.jpg"
   },
   {
    "id": "1Y2xZVHhCzk8-KpMyWjiOxoK5L3Lleirw",
@@ -807,7 +871,9 @@
    "hidden": false,
    "lufs": -8.6,
    "gain": 0.759,
-   "viz": "viz/1Y2xZVHhCzk8-KpMyWjiOxoK5L3Lleirw.bin"
+   "viz": "viz/1Y2xZVHhCzk8-KpMyWjiOxoK5L3Lleirw.bin",
+   "share": "piligrim-indi",
+   "og": "og/1Y2xZVHhCzk8-KpMyWjiOxoK5L3Lleirw-d5b437e5.jpg"
   },
   {
    "id": "1fSYIInrwnCoDAl3u8UNrzpSa5kga6OSq",
@@ -829,7 +895,9 @@
    "hidden": false,
    "lufs": -9.9,
    "gain": 0.881,
-   "viz": "viz/1fSYIInrwnCoDAl3u8UNrzpSa5kga6OSq.bin"
+   "viz": "viz/1fSYIInrwnCoDAl3u8UNrzpSa5kga6OSq.bin",
+   "share": "prosto-ryadom-indie-mix",
+   "og": "og/1fSYIInrwnCoDAl3u8UNrzpSa5kga6OSq-f964b94b.jpg"
   },
   {
    "id": "1Iqbu4mcOPS7qaNR896b-dmUMtjWhr_96",
@@ -851,7 +919,9 @@
    "hidden": false,
    "lufs": -9.2,
    "gain": 0.813,
-   "viz": "viz/1Iqbu4mcOPS7qaNR896b-dmUMtjWhr_96.bin"
+   "viz": "viz/1Iqbu4mcOPS7qaNR896b-dmUMtjWhr_96.bin",
+   "share": "ne-uhodi-indie-r-n-r",
+   "og": "og/1Iqbu4mcOPS7qaNR896b-dmUMtjWhr_96-e3f258e6.jpg"
   },
   {
    "id": "1Wpz8cEAzRvrxhdHg_Nm1xTs2zyChs8S7",
@@ -873,7 +943,9 @@
    "hidden": false,
    "lufs": -9.2,
    "gain": 0.813,
-   "viz": "viz/1Wpz8cEAzRvrxhdHg_Nm1xTs2zyChs8S7.bin"
+   "viz": "viz/1Wpz8cEAzRvrxhdHg_Nm1xTs2zyChs8S7.bin",
+   "share": "slepoy-portretist-indi-rok-folk",
+   "og": "og/1Wpz8cEAzRvrxhdHg_Nm1xTs2zyChs8S7-67f80a40.jpg"
   },
   {
    "id": "12nBV7t9UeLP62ICX0vcjF8JvRAp7tGsO",
@@ -895,7 +967,9 @@
    "hidden": false,
    "lufs": -10.7,
    "gain": 0.966,
-   "viz": "viz/12nBV7t9UeLP62ICX0vcjF8JvRAp7tGsO.bin"
+   "viz": "viz/12nBV7t9UeLP62ICX0vcjF8JvRAp7tGsO.bin",
+   "share": "mantra-indi-folk",
+   "og": "og/12nBV7t9UeLP62ICX0vcjF8JvRAp7tGsO-078e8abb.jpg"
   },
   {
    "id": "1_5nJPA1r40VtJXGazVdnRQSrHGESm9VM",
@@ -917,7 +991,9 @@
    "hidden": false,
    "lufs": -13.8,
    "gain": 1.0,
-   "viz": "viz/1_5nJPA1r40VtJXGazVdnRQSrHGESm9VM.bin"
+   "viz": "viz/1_5nJPA1r40VtJXGazVdnRQSrHGESm9VM.bin",
+   "share": "kalvados-indie-rock-post-classical",
+   "og": "og/1_5nJPA1r40VtJXGazVdnRQSrHGESm9VM-2a985c75.jpg"
   },
   {
    "id": "1fmQPhECXTesAUzh4j3xuvgMpncFS5r-N",
@@ -939,7 +1015,9 @@
    "hidden": false,
    "lufs": -10.4,
    "gain": 0.933,
-   "viz": "viz/1fmQPhECXTesAUzh4j3xuvgMpncFS5r-N.bin"
+   "viz": "viz/1fmQPhECXTesAUzh4j3xuvgMpncFS5r-N.bin",
+   "share": "granitsa-indie-breakbeat",
+   "og": "og/1fmQPhECXTesAUzh4j3xuvgMpncFS5r-N-a105a1bb.jpg"
   },
   {
    "id": "13cJ-vJ2boRxFwVix5uhMmW2ra6L-PQU_",
@@ -961,7 +1039,9 @@
    "hidden": false,
    "lufs": -10.4,
    "gain": 0.933,
-   "viz": "viz/13cJ-vJ2boRxFwVix5uhMmW2ra6L-PQU_.bin"
+   "viz": "viz/13cJ-vJ2boRxFwVix5uhMmW2ra6L-PQU_.bin",
+   "share": "normalno-indi-rok",
+   "og": "og/13cJ-vJ2boRxFwVix5uhMmW2ra6L-PQU_-6c194b6f.jpg"
   },
   {
    "id": "1nImAaWqZvjclarTECLUyCAn8zB78F9XI",
@@ -983,7 +1063,9 @@
    "hidden": false,
    "lufs": -9.0,
    "gain": 0.794,
-   "viz": "viz/1nImAaWqZvjclarTECLUyCAn8zB78F9XI.bin"
+   "viz": "viz/1nImAaWqZvjclarTECLUyCAn8zB78F9XI.bin",
+   "share": "spasibo-tebe-aca-mix-3-alex",
+   "og": "og/1nImAaWqZvjclarTECLUyCAn8zB78F9XI-27973b77.jpg"
   },
   {
    "id": "12QUaiNWZ9nSe6p6XY23vULMuD37rzEia",
@@ -1005,7 +1087,9 @@
    "hidden": false,
    "lufs": -11.2,
    "gain": 1.0,
-   "viz": "viz/12QUaiNWZ9nSe6p6XY23vULMuD37rzEia.bin"
+   "viz": "viz/12QUaiNWZ9nSe6p6XY23vULMuD37rzEia.bin",
+   "share": "platsebo-akustika-elis",
+   "og": "og/12QUaiNWZ9nSe6p6XY23vULMuD37rzEia-44c54e01.jpg"
   },
   {
    "id": "1dlTPPlPupCkR6St2hNYAOEa_uHyqM2GF",
@@ -1027,7 +1111,9 @@
    "hidden": false,
    "lufs": -9.6,
    "gain": 0.851,
-   "viz": "viz/1dlTPPlPupCkR6St2hNYAOEa_uHyqM2GF.bin"
+   "viz": "viz/1dlTPPlPupCkR6St2hNYAOEa_uHyqM2GF.bin",
+   "share": "ostav-acoustic-fem",
+   "og": "og/1dlTPPlPupCkR6St2hNYAOEa_uHyqM2GF-5333f01e.jpg"
   },
   {
    "id": "1QMODgNsyvc4ylEVthjnUCXL_B-Lp1n2G",
@@ -1049,7 +1135,9 @@
    "hidden": false,
    "lufs": -9.3,
    "gain": 0.822,
-   "viz": "viz/1QMODgNsyvc4ylEVthjnUCXL_B-Lp1n2G.bin"
+   "viz": "viz/1QMODgNsyvc4ylEVthjnUCXL_B-Lp1n2G.bin",
+   "share": "zapomni-etot-mig-akustika",
+   "og": "og/1QMODgNsyvc4ylEVthjnUCXL_B-Lp1n2G-8f947aad.jpg"
   },
   {
    "id": "1dkKf1aCSgBIbn5a3UDktclt6QM5b_tjT",
@@ -1071,7 +1159,9 @@
    "hidden": false,
    "lufs": -9.3,
    "gain": 0.822,
-   "viz": "viz/1dkKf1aCSgBIbn5a3UDktclt6QM5b_tjT.bin"
+   "viz": "viz/1dkKf1aCSgBIbn5a3UDktclt6QM5b_tjT.bin",
+   "share": "znachenie-slova-da-acoustic-ballad",
+   "og": "og/1dkKf1aCSgBIbn5a3UDktclt6QM5b_tjT-935dcec0.jpg"
   },
   {
    "id": "1Fyh9-pSQzNZHrYLmcB8u8DxzcoDD_U13",
@@ -1093,7 +1183,9 @@
    "hidden": false,
    "lufs": -11.0,
    "gain": 1.0,
-   "viz": "viz/1Fyh9-pSQzNZHrYLmcB8u8DxzcoDD_U13.bin"
+   "viz": "viz/1Fyh9-pSQzNZHrYLmcB8u8DxzcoDD_U13.bin",
+   "share": "tvoy-vrag-akustika-duet",
+   "og": "og/1Fyh9-pSQzNZHrYLmcB8u8DxzcoDD_U13-3496933e.jpg"
   },
   {
    "id": "1VY2-Thp_IelRdpdAmduvBPESQ3HZUhFP",
@@ -1115,7 +1207,9 @@
    "hidden": false,
    "lufs": -10.5,
    "gain": 0.944,
-   "viz": "viz/1VY2-Thp_IelRdpdAmduvBPESQ3HZUhFP.bin"
+   "viz": "viz/1VY2-Thp_IelRdpdAmduvBPESQ3HZUhFP.bin",
+   "share": "spasibo-tebe-acoustic",
+   "og": "og/1VY2-Thp_IelRdpdAmduvBPESQ3HZUhFP-89400f0b.jpg"
   },
   {
    "id": "1xbTOfEKUK9mCah8TVKcfXK7R8zuSfVZb",
@@ -1137,7 +1231,9 @@
    "hidden": false,
    "lufs": -9.3,
    "gain": 0.822,
-   "viz": "viz/1xbTOfEKUK9mCah8TVKcfXK7R8zuSfVZb.bin"
+   "viz": "viz/1xbTOfEKUK9mCah8TVKcfXK7R8zuSfVZb.bin",
+   "share": "pati-breton-mix",
+   "og": "og/1xbTOfEKUK9mCah8TVKcfXK7R8zuSfVZb-1162ee01.jpg"
   },
   {
    "id": "1Eus5OMfRX7GZtHTk5Ge6vba1doHsOJbl",
@@ -1159,7 +1255,9 @@
    "hidden": false,
    "lufs": -11.9,
    "gain": 1.0,
-   "viz": "viz/1Eus5OMfRX7GZtHTk5Ge6vba1doHsOJbl.bin"
+   "viz": "viz/1Eus5OMfRX7GZtHTk5Ge6vba1doHsOJbl.bin",
+   "share": "shelk-tvoih-glaz-tango-dali",
+   "og": "og/1Eus5OMfRX7GZtHTk5Ge6vba1doHsOJbl-a3f2dbea.jpg"
   },
   {
    "id": "1q0tTxsr4EvNHkpIvyv0xhamLagDBDG91",
@@ -1181,7 +1279,9 @@
    "hidden": false,
    "lufs": -11.5,
    "gain": 1.0,
-   "viz": "viz/1q0tTxsr4EvNHkpIvyv0xhamLagDBDG91.bin"
+   "viz": "viz/1q0tTxsr4EvNHkpIvyv0xhamLagDBDG91.bin",
+   "share": "mimoletnaya-vstrecha-milonga-folk",
+   "og": "og/1q0tTxsr4EvNHkpIvyv0xhamLagDBDG91-bf8caad5.jpg"
   },
   {
    "id": "1DLTKUKl0TSGuahVnRqAGs86U8RIe4dyC",
@@ -1203,7 +1303,9 @@
    "hidden": false,
    "lufs": -9.4,
    "gain": 0.832,
-   "viz": "viz/1DLTKUKl0TSGuahVnRqAGs86U8RIe4dyC.bin"
+   "viz": "viz/1DLTKUKl0TSGuahVnRqAGs86U8RIe4dyC.bin",
+   "share": "pyatnitsa-live-balkan-mix",
+   "og": "og/1DLTKUKl0TSGuahVnRqAGs86U8RIe4dyC-05c1e1f7.jpg"
   },
   {
    "id": "1DTrB2oARYIJWytjsBG5j86YlPJhArIPp",
@@ -1225,7 +1327,9 @@
    "hidden": false,
    "lufs": -10.9,
    "gain": 0.989,
-   "viz": "viz/1DTrB2oARYIJWytjsBG5j86YlPJhArIPp.bin"
+   "viz": "viz/1DTrB2oARYIJWytjsBG5j86YlPJhArIPp.bin",
+   "share": "rozhdestvenskiy-vals-duet",
+   "og": "og/1DTrB2oARYIJWytjsBG5j86YlPJhArIPp-c5146b78.jpg"
   },
   {
    "id": "13jpK2q8yMI9uYHrwQNTRt1RpLFOd3Rtx",
@@ -1247,7 +1351,9 @@
    "hidden": false,
    "lufs": -9.5,
    "gain": 0.841,
-   "viz": "viz/13jpK2q8yMI9uYHrwQNTRt1RpLFOd3Rtx.bin"
+   "viz": "viz/13jpK2q8yMI9uYHrwQNTRt1RpLFOd3Rtx.bin",
+   "share": "pati-breton-an-dro",
+   "og": "og/13jpK2q8yMI9uYHrwQNTRt1RpLFOd3Rtx-7851ee62.jpg"
   },
   {
    "id": "19wsBkkO8zXFFgXVWgoEdVwCP4J2b19qC",
@@ -1269,7 +1375,9 @@
    "hidden": false,
    "lufs": -9.2,
    "gain": 0.813,
-   "viz": "viz/19wsBkkO8zXFFgXVWgoEdVwCP4J2b19qC.bin"
+   "viz": "viz/19wsBkkO8zXFFgXVWgoEdVwCP4J2b19qC.bin",
+   "share": "platsebo-celtic",
+   "og": "og/19wsBkkO8zXFFgXVWgoEdVwCP4J2b19qC-6accb61a.jpg"
   },
   {
    "id": "1tyEqxiSDGx-1OhEqmTRP6H9vf8WRMVYR",
@@ -1291,7 +1399,9 @@
    "hidden": false,
    "lufs": -10.5,
    "gain": 0.944,
-   "viz": "viz/1tyEqxiSDGx-1OhEqmTRP6H9vf8WRMVYR.bin"
+   "viz": "viz/1tyEqxiSDGx-1OhEqmTRP6H9vf8WRMVYR.bin",
+   "share": "pytayas-balkan-folk",
+   "og": "og/1tyEqxiSDGx-1OhEqmTRP6H9vf8WRMVYR-6bd4aaf9.jpg"
   },
   {
    "id": "151NK3oaHDSQIKbYRV5EJBX-hOK5j8STJ",
@@ -1313,7 +1423,9 @@
    "hidden": false,
    "lufs": -9.1,
    "gain": 0.804,
-   "viz": "viz/151NK3oaHDSQIKbYRV5EJBX-hOK5j8STJ.bin"
+   "viz": "viz/151NK3oaHDSQIKbYRV5EJBX-hOK5j8STJ.bin",
+   "share": "zakrutila-doroga-folbek-elis",
+   "og": "og/151NK3oaHDSQIKbYRV5EJBX-hOK5j8STJ-88d6c93f.jpg"
   },
   {
    "id": "1oADW7LcMEzcqt19q-SnRnU5_lfF4wHJE",
@@ -1335,7 +1447,9 @@
    "hidden": false,
    "lufs": -10.3,
    "gain": 0.923,
-   "viz": "viz/1oADW7LcMEzcqt19q-SnRnU5_lfF4wHJE.bin"
+   "viz": "viz/1oADW7LcMEzcqt19q-SnRnU5_lfF4wHJE.bin",
+   "share": "lozhki-vilki-new-orlean",
+   "og": "og/1oADW7LcMEzcqt19q-SnRnU5_lfF4wHJE-3a4ac6b9.jpg"
   },
   {
    "id": "1bTSLihGbOz6wWouyZg2p5fx6I9H-5DFx",
@@ -1357,7 +1471,9 @@
    "hidden": false,
    "lufs": -10.3,
    "gain": 0.923,
-   "viz": "viz/1bTSLihGbOz6wWouyZg2p5fx6I9H-5DFx.bin"
+   "viz": "viz/1bTSLihGbOz6wWouyZg2p5fx6I9H-5DFx.bin",
+   "share": "zhenschina-tvoego-zavtra-reggi",
+   "og": "og/1bTSLihGbOz6wWouyZg2p5fx6I9H-5DFx-63c14e8c.jpg"
   },
   {
    "id": "1jD8-IPxyllJm2uUzrgYKVpxF5XCbMplG",
@@ -1379,7 +1495,9 @@
    "hidden": false,
    "lufs": -9.7,
    "gain": 0.861,
-   "viz": "viz/1jD8-IPxyllJm2uUzrgYKVpxF5XCbMplG.bin"
+   "viz": "viz/1jD8-IPxyllJm2uUzrgYKVpxF5XCbMplG.bin",
+   "share": "znachenie-slova-da-tavern",
+   "og": "og/1jD8-IPxyllJm2uUzrgYKVpxF5XCbMplG-7caa14d0.jpg"
   },
   {
    "id": "1LQVdsyO9yL8lp7XucTkQm0qkvPWjZJNO",
@@ -1401,7 +1519,9 @@
    "hidden": false,
    "lufs": -10.2,
    "gain": 0.912,
-   "viz": "viz/1LQVdsyO9yL8lp7XucTkQm0qkvPWjZJNO.bin"
+   "viz": "viz/1LQVdsyO9yL8lp7XucTkQm0qkvPWjZJNO.bin",
+   "share": "pustota-gravel",
+   "og": "og/1LQVdsyO9yL8lp7XucTkQm0qkvPWjZJNO-21f6fb4a.jpg"
   },
   {
    "id": "1z4YONPvFII-T4-3LhekJppWV8TxhHhij",
@@ -1423,7 +1543,9 @@
    "hidden": false,
    "lufs": -10.9,
    "gain": 0.989,
-   "viz": "viz/1z4YONPvFII-T4-3LhekJppWV8TxhHhij.bin"
+   "viz": "viz/1z4YONPvFII-T4-3LhekJppWV8TxhHhij.bin",
+   "share": "mimoletnaya-vstrecha-alt-kantri",
+   "og": "og/1z4YONPvFII-T4-3LhekJppWV8TxhHhij-2b219889.jpg"
   },
   {
    "id": "1ExJLB2Rl_vt00bYYoVqIfmwylL2NHtVq",
@@ -1445,7 +1567,9 @@
    "hidden": false,
    "lufs": -9.6,
    "gain": 0.851,
-   "viz": "viz/1ExJLB2Rl_vt00bYYoVqIfmwylL2NHtVq.bin"
+   "viz": "viz/1ExJLB2Rl_vt00bYYoVqIfmwylL2NHtVq.bin",
+   "share": "ne-uhodi-jazz-r-n-r",
+   "og": "og/1ExJLB2Rl_vt00bYYoVqIfmwylL2NHtVq-30607584.jpg"
   },
   {
    "id": "1lOlON06pMxhoSF_C7ECfLwuoCWSOcYJG",
@@ -1467,7 +1591,9 @@
    "hidden": false,
    "lufs": -11.0,
    "gain": 1.0,
-   "viz": "viz/1lOlON06pMxhoSF_C7ECfLwuoCWSOcYJG.bin"
+   "viz": "viz/1lOlON06pMxhoSF_C7ECfLwuoCWSOcYJG.bin",
+   "share": "pravda-noir-beat",
+   "og": "og/1lOlON06pMxhoSF_C7ECfLwuoCWSOcYJG-94cb0366.jpg"
   },
   {
    "id": "1fTi41E8NzVCeIraEtPSD_UYOznduiBzy",
@@ -1489,7 +1615,9 @@
    "hidden": false,
    "lufs": -10.4,
    "gain": 0.933,
-   "viz": "viz/1fTi41E8NzVCeIraEtPSD_UYOznduiBzy.bin"
+   "viz": "viz/1fTi41E8NzVCeIraEtPSD_UYOznduiBzy.bin",
+   "share": "tvoy-vrag-blyuz-rok",
+   "og": "og/1fTi41E8NzVCeIraEtPSD_UYOznduiBzy-90b4a40e.jpg"
   },
   {
    "id": "14X8kmT-wUFiMUYKG36O4BmD4DS4teuU8",
@@ -1511,7 +1639,9 @@
    "hidden": false,
    "lufs": -10.3,
    "gain": 0.923,
-   "viz": "viz/14X8kmT-wUFiMUYKG36O4BmD4DS4teuU8.bin"
+   "viz": "viz/14X8kmT-wUFiMUYKG36O4BmD4DS4teuU8.bin",
+   "share": "kapsula-r-n-r-noir",
+   "og": "og/14X8kmT-wUFiMUYKG36O4BmD4DS4teuU8-13a31a44.jpg"
   },
   {
    "id": "1rKqImBW6xajrfFzm6ovpMSLDs_HgQMTQ",
@@ -1533,7 +1663,9 @@
    "hidden": false,
    "lufs": -10.9,
    "gain": 0.989,
-   "viz": "viz/1rKqImBW6xajrfFzm6ovpMSLDs_HgQMTQ.bin"
+   "viz": "viz/1rKqImBW6xajrfFzm6ovpMSLDs_HgQMTQ.bin",
+   "share": "zakrutila-doroga-art-skul",
+   "og": "og/1rKqImBW6xajrfFzm6ovpMSLDs_HgQMTQ-1ba128a7.jpg"
   },
   {
    "id": "1pgUjbbu394tJmak8kw5xrWYVnSzLB-sX",
@@ -1555,7 +1687,9 @@
    "hidden": false,
    "lufs": -10.6,
    "gain": 0.955,
-   "viz": "viz/1pgUjbbu394tJmak8kw5xrWYVnSzLB-sX.bin"
+   "viz": "viz/1pgUjbbu394tJmak8kw5xrWYVnSzLB-sX.bin",
+   "share": "influshnye-dvor-kurazh",
+   "og": "og/1pgUjbbu394tJmak8kw5xrWYVnSzLB-sX-9a3fc7ae.jpg"
   },
   {
    "id": "1PnMixZEUDRJ1g3ozwqBMTzWpFTz0FDWf",
@@ -1577,7 +1711,9 @@
    "hidden": false,
    "lufs": -10.6,
    "gain": 0.955,
-   "viz": "viz/1PnMixZEUDRJ1g3ozwqBMTzWpFTz0FDWf.bin"
+   "viz": "viz/1PnMixZEUDRJ1g3ozwqBMTzWpFTz0FDWf.bin",
+   "share": "pytayas-friday-street",
+   "og": "og/1PnMixZEUDRJ1g3ozwqBMTzWpFTz0FDWf-0273208f.jpg"
   },
   {
    "id": "1SdibjXBAT78bpg1cTMHvIg1qQnaweAzZ",
@@ -1599,7 +1735,9 @@
    "hidden": false,
    "lufs": -11.0,
    "gain": 1.0,
-   "viz": "viz/1SdibjXBAT78bpg1cTMHvIg1qQnaweAzZ.bin"
+   "viz": "viz/1SdibjXBAT78bpg1cTMHvIg1qQnaweAzZ.bin",
+   "share": "ekzistentsialnaya-labuda-art-skul",
+   "og": "og/1SdibjXBAT78bpg1cTMHvIg1qQnaweAzZ-412a27ca.jpg"
   },
   {
    "id": "1w_qIgAvi7pnNa1MiXHLwdRPd6Nfrn9-8",
@@ -1621,7 +1759,9 @@
    "hidden": false,
    "lufs": -10.5,
    "gain": 0.944,
-   "viz": "viz/1w_qIgAvi7pnNa1MiXHLwdRPd6Nfrn9-8.bin"
+   "viz": "viz/1w_qIgAvi7pnNa1MiXHLwdRPd6Nfrn9-8.bin",
+   "share": "umnyy-hitryy-chestnyy-street",
+   "og": "og/1w_qIgAvi7pnNa1MiXHLwdRPd6Nfrn9-8-05ee111d.jpg"
   },
   {
    "id": "1xzl3z2Hc-dh_tt3pzdrPxIVoxyI_5r2Z",
@@ -1643,7 +1783,9 @@
    "hidden": false,
    "lufs": -9.5,
    "gain": 0.841,
-   "viz": "viz/1xzl3z2Hc-dh_tt3pzdrPxIVoxyI_5r2Z.bin"
+   "viz": "viz/1xzl3z2Hc-dh_tt3pzdrPxIVoxyI_5r2Z.bin",
+   "share": "masha",
+   "og": "og/1xzl3z2Hc-dh_tt3pzdrPxIVoxyI_5r2Z-0d735205.jpg"
   },
   {
    "id": "1www_h4QRnJ0j3rGMHv6c_U4JwgZiztUv",
@@ -1665,7 +1807,9 @@
    "hidden": false,
    "lufs": -9.7,
    "gain": 0.861,
-   "viz": "viz/1www_h4QRnJ0j3rGMHv6c_U4JwgZiztUv.bin"
+   "viz": "viz/1www_h4QRnJ0j3rGMHv6c_U4JwgZiztUv.bin",
+   "share": "molekuly-serdtsa-dark-pop",
+   "og": "og/1www_h4QRnJ0j3rGMHv6c_U4JwgZiztUv-4eade267.jpg"
   },
   {
    "id": "1b_aO6o7AAKhJb_N8nDBdG5nI-oausy5L",
@@ -1687,7 +1831,9 @@
    "hidden": false,
    "lufs": -9.8,
    "gain": 0.871,
-   "viz": "viz/1b_aO6o7AAKhJb_N8nDBdG5nI-oausy5L.bin"
+   "viz": "viz/1b_aO6o7AAKhJb_N8nDBdG5nI-oausy5L.bin",
+   "share": "my-kote-mega-cover-2026",
+   "og": "og/1b_aO6o7AAKhJb_N8nDBdG5nI-oausy5L-7b5ede4a.jpg"
   },
   {
    "id": "1deCvPDtony-GkdD7GkkvzwcN1_91kdJ_",
@@ -1709,7 +1855,9 @@
    "hidden": false,
    "lufs": -14.2,
    "gain": 1.0,
-   "viz": "viz/1deCvPDtony-GkdD7GkkvzwcN1_91kdJ_.bin"
+   "viz": "viz/1deCvPDtony-GkdD7GkkvzwcN1_91kdJ_.bin",
+   "share": "nastoyaschiy-62-drama",
+   "og": "og/1deCvPDtony-GkdD7GkkvzwcN1_91kdJ_-82294e6c.jpg"
   },
   {
    "id": "1lkpSt9TN7DjDH9Nl8pzP7O4MQkOlY3KU",
@@ -1731,7 +1879,9 @@
    "hidden": false,
    "lufs": -9.8,
    "gain": 0.871,
-   "viz": "viz/1lkpSt9TN7DjDH9Nl8pzP7O4MQkOlY3KU.bin"
+   "viz": "viz/1lkpSt9TN7DjDH9Nl8pzP7O4MQkOlY3KU.bin",
+   "share": "misha-kolybelnaya-itelmen-gipno",
+   "og": "og/1lkpSt9TN7DjDH9Nl8pzP7O4MQkOlY3KU-0db10b99.jpg"
   }
  ],
  "jingles": [

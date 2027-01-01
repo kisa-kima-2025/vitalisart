@@ -411,6 +411,9 @@ footer a:hover{color:var(--ink)}
   let data = null, list = [], curId = null, mode = 'live';
   // джинглы из подпапки Jingles: в общем эфире после каждых jEvery песен, в «Моём плейлисте» после jEvery песен подряд
   let jingles = [], jEvery = 3, jingNow = null, sinceJ = 0;
+  // ссылка на песню: vitalisart.ru/radio/?t=<id> открывает радио на этой песне
+  const shareId = new URLSearchParams(location.search).get('t');
+  let sharedT = null;
   let shuffle = store.get('vr-shuf') === '1';
   let repeat = store.get('vr-rep') || 'all';
   let started = false, clockOff = 0, pending = null, heard = 0, counted = false, lastT = 0;
@@ -456,6 +459,21 @@ footer a:hover{color:var(--ink)}
       }
     }
     return tr.filter(t => !hidden.has(t.id) && t.duration > 0);
+  }
+  function startLabel() {
+    const b = $('start');
+    b.lastChild.textContent = sharedT ? 'Включить песню' : 'Включить эфир';
+  }
+  function openShared() {
+    // песня из ссылки: показываем её на сцене, «Включить» запускает именно её
+    const t = shareId && (list.find(x => x.id === shareId) || (data && data.tracks.find(x => x.id === shareId)));
+    if (!t) return false;
+    sharedT = t;
+    show(t);
+    startLabel();
+    const li = document.querySelector(`#ol li[data-id="${CSS.escape(t.id)}"]`);
+    if (li && matchMedia('(min-width: 981px)').matches) li.scrollIntoView({block: 'nearest'});
+    return true;
   }
   function setJingles(d) {
     jingles = (d && d.jingles || []).filter(j => j.src && j.duration > 0).map(j => Object.assign({}, j, {jingle: true}));
@@ -525,6 +543,7 @@ footer a:hover{color:var(--ink)}
   function load(t, off, play) {
     if (!t) return;
     jingNow = null;
+    if (sharedT) { sharedT = null; startLabel(); if (shareId) window.history.replaceState(null, '', location.pathname); }
     if (curId && curId !== t.id) history.push(curId);
     if (history.length > 50) history.shift();
     curId = t.id;
@@ -584,7 +603,7 @@ footer a:hover{color:var(--ink)}
   }
   function setMode(m, silent) {
     mode = m;
-    if (m === 'live') { qName = 'all'; qTag = null; qQ = ''; }
+    if (m === 'live') { qName = 'all'; qTag = null; qQ = ''; if (sharedT) { sharedT = null; startLabel(); } }
     $('mLive').setAttribute('aria-pressed', m === 'live');
     $('mOwn').setAttribute('aria-pressed', m === 'own');
     $('bAir').hidden = m === 'live' || !started;
@@ -597,7 +616,8 @@ footer a:hover{color:var(--ink)}
     if (!started || !curId) {
       started = true;
       body.classList.add('started');
-      if (mode === 'live') startLive(); else load(queue()[0], 0, true);
+      if (sharedT) { const t = sharedT; setMode('own', true); load(t, 0, true); }
+      else if (mode === 'live') startLive(); else load(queue()[0], 0, true);
       return;
     }
     if (audio.paused) {
@@ -962,11 +982,13 @@ footer a:hover{color:var(--ink)}
   setInterval(paintSleep, 5000);
 
   $('bShare').onclick = async () => {
-    const t = cur();
-    const url = 'https://vitalisart.ru/radio/';
-    const text = t ? `Слушаю «${t.title}» на Новогоднем Радио Вита` : 'Новогоднее Радио Вита: песни VitAlis';
+    // делимся песней на сцене: у каждой своя страница с обложкой и названием в превью
+    const t = jingNow ? null : (sharedT || cur() || (stageId && list.find(x => x.id === stageId)));
+    const url = t && t.share ? `https://vitalisart.ru/radio/t/${t.share}/` : 'https://vitalisart.ru/radio/';
+    const nm = t ? (t.version ? `${t.name} (${t.version})` : (t.name || t.title)) : '';
+    const text = t ? `Слушаю «${nm}» на Радио Вита` : 'Радио Вита: песни VitAlis';
     try {
-      if (navigator.share) { await navigator.share({title: 'Новогоднее Радио Вита', text, url}); return; }
+      if (navigator.share) { await navigator.share({title: 'Радио Вита', text, url}); return; }
     } catch (e) { if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text + ' ' + url); toast('Ссылка скопирована'); } catch { toast(url); }
   };
@@ -1352,13 +1374,13 @@ footer a:hover{color:var(--ink)}
     setJingles(data);
     setList(build(data, null));
     const lp = livePos();
-    if (lp) show(list[lp.i]);
+    if (!openShared() && lp) show(list[lp.i]);
     curId = null;
     mark(); markAir();
     const st = await loadState();
     if (st) {
       setList(build(data, st));
-      if (!started) { const p = livePos(); if (p) show(list[p.i]); }
+      if (!started && !openShared()) { const p = livePos(); if (p) show(list[p.i]); }
     }
     ping(true);
   }

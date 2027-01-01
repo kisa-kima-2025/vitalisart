@@ -2,7 +2,7 @@
    Держит оболочку плеера, чтобы радио быстро открывалось с главного экрана.
    Страница и плейлист всегда берутся свежими из сети (кэш только если сети нет),
    музыка, спектры и счётчики проходят мимо кэша. */
-const CACHE = 'vita-shell-1';
+const CACHE = 'vita-shell-2';
 const SHELL = ['./', 'logo.jpg', 'jingle.jpg', 'icons/app-192.png', 'icons/app-512.png'];
 
 self.addEventListener('install', e => {
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate' || url.pathname.endsWith('/playlist.json')) {
     // сначала сеть, кэш только без интернета
     e.respondWith(fetch(req).then(r => {
-      if (r.ok && req.mode === 'navigate') { const c = r.clone(); caches.open(CACHE).then(x => x.put('./', c)); }
+      if (r.ok && req.mode === 'navigate' && /^\/radio\/(index\.html)?$/.test(url.pathname)) { const c = r.clone(); caches.open(CACHE).then(x => x.put('./', c)); }
       return r;
     }).catch(() => caches.match(req.mode === 'navigate' ? './' : req)));
     return;

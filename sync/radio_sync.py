@@ -306,6 +306,192 @@ def sync_jingles(files, old, site, ff_get):
     return out
 
 
+# ---------- ссылки на песни: страница с превью для мессенджеров ----------
+SITE_URL = 'https://vitalisart.ru'
+FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts')
+TR = dict(zip('абвгдеёжзийклмнопрстуфхцчшщъыьэюя',
+              ['a', 'b', 'v', 'g', 'd', 'e', 'e', 'zh', 'z', 'i', 'y', 'k', 'l', 'm', 'n', 'o', 'p', 'r', 's', 't',
+               'u', 'f', 'h', 'ts', 'ch', 'sh', 'sch', '', 'y', '', 'e', 'yu', 'ya']))
+
+
+def slugify(text):
+    out = ''.join(TR.get(ch, ch) for ch in text.lower())
+    out = re.sub(r'[^a-z0-9]+', '-', out).strip('-')
+    return out[:60].strip('-') or 'pesnya'
+
+
+def _font(name, size, weight):
+    from PIL import ImageFont
+    f = ImageFont.truetype(os.path.join(FONTS, name), size)
+    try:
+        f.set_variation_by_axes([weight])
+    except Exception:
+        pass
+    return f
+
+
+def _wrap(draw, text, font, width, lines):
+    words, rows, cur = text.split(), [], ''
+    for w in words:
+        test = (cur + ' ' + w).strip()
+        if draw.textlength(test, font=font) <= width or not cur:
+            cur = test
+        else:
+            rows.append(cur)
+            cur = w
+    rows.append(cur)
+    if len(rows) > lines:
+        rows = rows[:lines]
+        while rows[-1] and draw.textlength(rows[-1] + '…', font=font) > width:
+            rows[-1] = rows[-1][:-1]
+        rows[-1] = rows[-1].rstrip() + '…'
+    return rows
+
+
+def og_card(site, t, dst):
+    """Карточка 1200×630 для превью: размытая обложка фоном, обложка слева, название и версия справа."""
+    from PIL import Image, ImageDraw, ImageFilter
+    W, H = 1200, 630
+    cov = Image.open(os.path.join(site, 'radio', t['cover'])).convert('RGB')
+    bg = cov.resize((W, W)).crop((0, (W - H) // 2, W, (W + H) // 2)).filter(ImageFilter.GaussianBlur(42))
+    shade = Image.new('RGB', (W, H), (10, 6, 18))
+    grad = Image.linear_gradient('L').rotate(90).resize((W, H))
+    bg = Image.composite(shade, bg, grad.point(lambda v: 150 + v * 90 // 255))
+    S, X, Y = 470, 70, 80
+    sh = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(sh).rounded_rectangle([X + 6, Y + 18, X + S + 6, Y + S + 18], 34, fill=170)
+    bg.paste((0, 0, 0), (0, 0), sh.filter(ImageFilter.GaussianBlur(22)))
+    m = Image.new('L', (S, S), 0)
+    ImageDraw.Draw(m).rounded_rectangle([0, 0, S - 1, S - 1], 28, fill=255)
+    bg.paste(cov.resize((S, S), Image.LANCZOS), (X, Y), m)
+    d = ImageDraw.Draw(bg)
+    x0, wmax = 600, 540
+    name = t.get('name') or t.get('title') or ''
+    ver = (t.get('version') or '').strip()
+    ver = ver[:1].upper() + ver[1:]
+    fv = _font('Manrope.ttf', 34, 600)
+    vrows = _wrap(d, ver, fv, wmax, 2) if ver else []
+    # самый крупный размер, при котором название влезает в две строки по ширине
+    for size in (88, 80, 72, 64, 58, 52, 46, 40):
+        f = _font('Exo2.ttf', size, 800)
+        rows = _wrap(d, name, f, wmax, 2)
+        lh = int(size * 1.1)
+        total = 40 + 18 + lh * len(rows) + (12 + 44 * len(vrows) if vrows else 0) + 14 + 40 + 40 + 74
+        if all(d.textlength(r, font=f) <= wmax for r in rows) and total <= 540:
+            break
+    y = max(56, (H - total) // 2)
+    d.ellipse([x0, y + 12, x0 + 16, y + 28], fill=(255, 59, 74))
+    d.text((x0 + 28, y + 4), 'РАДИО ВИТА', font=_font('Exo2.ttf', 30, 800), fill=(255, 208, 122))
+    y += 40 + 18
+    for r in rows:
+        d.text((x0, y - int(size * .12)), r, font=f, fill=(255, 255, 255))
+        y += lh
+    if vrows:
+        y += 12
+        for r in vrows:
+            d.text((x0, y), r, font=fv, fill=(232, 220, 239))
+            y += 44
+    y += 14
+    d.text((x0, y), t.get('artist') or 'VitAlis', font=_font('Manrope.ttf', 30, 800), fill=(255, 150, 110))
+    y += 40 + 40
+    # кнопка «Слушать» и адрес
+    py, ph, pw = y, 74, 238
+    pill = Image.new('RGB', (pw, ph))
+    pd = ImageDraw.Draw(pill)
+    for i in range(pw):
+        k = i / pw
+        pd.line([(i, 0), (i, ph)], fill=(255, int(91 - 30 * k), int(58 + 52 * k)))
+    pm = Image.new('L', (pw, ph), 0)
+    ImageDraw.Draw(pm).rounded_rectangle([0, 0, pw - 1, ph - 1], ph // 2, fill=255)
+    bg.paste(pill, (x0, py), pm)
+    d.polygon([(x0 + 34, py + 22), (x0 + 34, py + 52), (x0 + 58, py + 37)], fill=(255, 255, 255))
+    d.text((x0 + 74, py + 17), 'Слушать', font=_font('Exo2.ttf', 34, 800), fill=(255, 255, 255))
+    d.text((x0 + pw + 26, py + 20), 'vitalisart.ru/radio', font=_font('Manrope.ttf', 28, 600), fill=(200, 186, 208))
+    bg.save(dst, quality=86, optimize=True, progressive=True)
+
+
+PAGE = """<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · VitAlis · Радио Вита</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="music.song">
+<meta property="og:site_name" content="Радио Вита · VitAlis">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="{ogtitle}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{img}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Обложка песни «{name}»">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{ogtitle}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{img}">
+<meta name="theme-color" content="#0b0614">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>location.replace('/radio/?t={id}');</script>
+<style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0612;color:#f8f1fb;font:18px/1.5 system-ui,sans-serif}}a{{color:#ffd07a}}</style>
+</head>
+<body><p><a href="/radio/?t={id}">Слушать «{name}» на Радио Вита</a></p></body>
+</html>
+"""
+
+
+def write_share(site, tracks):
+    """Для каждой песни: страница radio/t/<slug>/ и карточка radio/og/<id>-<ключ>.jpg. Возвращает True, если что-то поменялось."""
+    import hashlib, html as H
+    changed = False
+    used, pages, cards = set(), set(), set()
+    os.makedirs(os.path.join(site, 'radio', 't'), exist_ok=True)
+    os.makedirs(os.path.join(site, 'radio', 'og'), exist_ok=True)
+    for t in tracks:
+        name = t.get('name') or t.get('title') or ''
+        ver = (t.get('version') or '').strip()
+        base = slugify(f'{name} {ver}')
+        slug, n = base, 2
+        while slug in used:
+            slug, n = f'{base}-{n}', n + 1
+        used.add(slug)
+        key = hashlib.md5(f"{name}|{ver}|{t.get('artist')}|{t.get('cover')}|{t.get('md5')}|v1".encode()).hexdigest()[:8]
+        og = f"og/{t['id']}-{key}.jpg"
+        cards.add(os.path.basename(og))
+        if not os.path.exists(os.path.join(site, 'radio', og)) and t.get('cover'):
+            og_card(site, t, os.path.join(site, 'radio', og))
+            changed = True
+        if t.get('share') != slug or t.get('og') != og:
+            t['share'], t['og'] = slug, og
+            changed = True
+        title = f'{name} ({ver})' if ver else name
+        page = PAGE.format(
+            title=H.escape(title), name=H.escape(name), id=H.escape(t['id']),
+            ogtitle=H.escape(f'{title} · VitAlis'),
+            desc=H.escape(f'Песня VitAlis «{title}». Слушать на Радио Вита: общий эфир и свой плейлист.'),
+            url=f'{SITE_URL}/radio/t/{slug}/', img=f'{SITE_URL}/radio/{og}')
+        pages.add(slug)
+        path = os.path.join(site, 'radio', 't', slug, 'index.html')
+        old = open(path, encoding='utf-8').read() if os.path.exists(path) else None
+        if old != page:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'w', encoding='utf-8') as fh:
+                fh.write(page)
+            changed = True
+    for d in os.listdir(os.path.join(site, 'radio', 't')):
+        if d not in pages:
+            shutil.rmtree(os.path.join(site, 'radio', 't', d), ignore_errors=True)
+            changed = True
+    for f in os.listdir(os.path.join(site, 'radio', 'og')):
+        if f not in cards:
+            os.remove(os.path.join(site, 'radio', 'og', f))
+            changed = True
+    return changed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--site', default='.')
@@ -397,6 +583,12 @@ def main():
             [(j['id'], j.get('md5'), j.get('file')) for j in old.get('jingles', [])] or \
             old.get('jingleEvery') != (JINGLE_EVERY if jingles else None):
         changed = True
+
+    try:
+        if write_share(site, ordered):
+            changed = True
+    except Exception as e:
+        print('  страницы песен не обновились:', e)
 
     if not changed:
         print('Без изменений')
