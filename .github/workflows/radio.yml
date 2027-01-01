@@ -2,7 +2,7 @@ name: Радио Вита
 
 on:
   schedule:
-    - cron: "*/30 * * * *"  # запасная проверка; основной запуск делает n8n через workflow_dispatch
+    - cron: "41 */6 * * *"  # запасная проверка раз в 6 часов; основной запуск делает n8n через workflow_dispatch
   workflow_dispatch:        # ручной запуск кнопкой Run workflow или из n8n
 
 permissions:

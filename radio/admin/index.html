@@ -315,7 +315,7 @@ ol.top b em{font-style:normal;color:var(--mut);font-weight:700;margin-left:10px}
     const waiting = rows.filter(r => !pubIds.has(r.id)).length;
     const gone = drive ? rows.filter(r => !drive.some(f => f.id === r.id)).length : 0;
     const notes = [];
-    if (waiting) notes.push(`${waiting} ${plural(waiting, ['новая песня ждёт', 'новые песни ждут', 'новых песен ждут'])} публикации. Папка проверяется раз в 30 минут, и песни выходят на сайт сами. Чтобы не ждать, нажмите «Обновить из Google Drive»: после этого песни появятся за 10–20 минут.`);
+    if (waiting) notes.push(`${waiting} ${plural(waiting, ['новая песня ждёт', 'новые песни ждут', 'новых песен ждут'])} публикации. Папка проверяется раз в 6 часов, и песни выходят на сайт сами. Чтобы не ждать, нажмите «Обновить из Google Drive»: после этого песни появятся за 10–20 минут.`);
     if (gone) notes.push(`${gone} ${plural(gone, ['песня удалена', 'песни удалены', 'песен удалены'])} из папки и пропадут с сайта при следующей проверке.`);
     $('note').hidden = !notes.length;
     $('note').textContent = notes.join(' ');
