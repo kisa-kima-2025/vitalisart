@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:50:00Z",
+ "updated": "2027-01-01T12:18:26Z",
  "api": "https://n8n.marais.top/webhook/vitalis-radio",
  "state": {
   "order": [
@@ -1736,59 +1736,37 @@
  ],
  "jingles": [
   {
-   "id": "1gwvGdqWuJzsytDsV1XW3LsdX1soyiuHa",
-   "md5": "a19dfbf8d27415224bcba08257780564",
+   "id": "1hImryYbMhRvD-PY2R7_3qbTz-oDshy46",
+   "md5": "9bb2bcf5446f78afd065a93d6ecc0ad2",
    "file": "01 Вы слушаете Радио Вита.mp3",
    "name": "Вы слушаете Радио Вита",
-   "duration": 4.96,
-   "src": "jingles/1gwvGdqWuJzsytDsV1XW3LsdX1soyiuHa.mp3",
-   "lufs": -13.5,
+   "duration": 3.66,
+   "src": "jingles/1hImryYbMhRvD-PY2R7_3qbTz-oDshy46.mp3",
+   "lufs": -12.9,
    "gain": 1.0,
-   "viz": "viz/1gwvGdqWuJzsytDsV1XW3LsdX1soyiuHa.bin"
+   "viz": "viz/1hImryYbMhRvD-PY2R7_3qbTz-oDshy46.bin"
   },
   {
-   "id": "1j_gsiJp9kF7x_9XwSxfBqB9RC57liMPp",
-   "md5": "d85af5057e8d9e952413b1d450d8a871",
+   "id": "18rsbErtnJ6YzbCWHbzNgkW3Py2VK6bpP",
+   "md5": "94a51c901eb7af929b581928ce543db3",
    "file": "02 Только песни VitAlis.mp3",
    "name": "Только песни VitAlis",
-   "duration": 4.83,
-   "src": "jingles/1j_gsiJp9kF7x_9XwSxfBqB9RC57liMPp.mp3",
-   "lufs": -14.0,
-   "gain": 1.0,
-   "viz": "viz/1j_gsiJp9kF7x_9XwSxfBqB9RC57liMPp.bin"
-  },
-  {
-   "id": "1Y9Rsd4UGJeEqWvyBqyGgvNaFWF12owax",
-   "md5": "64e8692c4c4911c881dcf22522622f5e",
-   "file": "03 Сайт vitalisart.ru.mp3",
-   "name": "Сайт vitalisart.ru",
-   "duration": 5.8,
-   "src": "jingles/1Y9Rsd4UGJeEqWvyBqyGgvNaFWF12owax.mp3",
-   "lufs": -14.1,
-   "gain": 1.0,
-   "viz": "viz/1Y9Rsd4UGJeEqWvyBqyGgvNaFWF12owax.bin"
-  },
-  {
-   "id": "1eRmnSJOVr-XvcXlAqkFHuGr1obOpf2ND",
-   "md5": "d67fc89a0aab5320aa1465dac8f4f366",
-   "file": "04 Любимые песни звёздочкой.mp3",
-   "name": "Любимые песни звёздочкой",
-   "duration": 6.71,
-   "src": "jingles/1eRmnSJOVr-XvcXlAqkFHuGr1obOpf2ND.mp3",
+   "duration": 4.44,
+   "src": "jingles/18rsbErtnJ6YzbCWHbzNgkW3Py2VK6bpP.mp3",
    "lufs": -13.2,
    "gain": 1.0,
-   "viz": "viz/1eRmnSJOVr-XvcXlAqkFHuGr1obOpf2ND.bin"
+   "viz": "viz/18rsbErtnJ6YzbCWHbzNgkW3Py2VK6bpP.bin"
   },
   {
-   "id": "1U5ZTYdysBWxo1bRSD2y0h20BTIdDIuDC",
-   "md5": "729023122f46a19b078c8b4498b01f08",
-   "file": "05 Новогоднее Радио Вита.mp3",
-   "name": "Новогоднее Радио Вита",
-   "duration": 5.25,
-   "src": "jingles/1U5ZTYdysBWxo1bRSD2y0h20BTIdDIuDC.mp3",
-   "lufs": -13.5,
+   "id": "1VUnSR7VHZBXkhxCOmFMfuKi1h-MBLsEa",
+   "md5": "889a91857be984fbd94b5a095386d9be",
+   "file": "03 Сайт vitalisart.ru.mp3",
+   "name": "Сайт vitalisart.ru",
+   "duration": 5.62,
+   "src": "jingles/1VUnSR7VHZBXkhxCOmFMfuKi1h-MBLsEa.mp3",
+   "lufs": -13.7,
    "gain": 1.0,
-   "viz": "viz/1U5ZTYdysBWxo1bRSD2y0h20BTIdDIuDC.bin"
+   "viz": "viz/1VUnSR7VHZBXkhxCOmFMfuKi1h-MBLsEa.bin"
   }
  ],
  "jingleEvery": 3
