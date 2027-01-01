@@ -102,8 +102,15 @@ main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap
 canvas.viz{width:100%;max-width:560px;height:42px;display:block}
 .tags{width:100%;max-width:560px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 14px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line);line-height:1.15}
 .tags:empty{display:none}
-.tags span{font:700 var(--f,14px)/1.1 "Exo 2",sans-serif;color:rgba(248,241,251,var(--o,.6));letter-spacing:.01em;white-space:nowrap;transition:color .6s,text-shadow .6s}
-.tags span.on{color:var(--gold);text-shadow:0 0 14px rgba(255,208,122,.55)}
+.tags button{font:700 var(--f,14px)/1.1 "Exo 2",sans-serif;color:rgba(248,241,251,var(--o,.6));letter-spacing:.01em;white-space:nowrap;padding:3px 8px;margin:0 -4px;border-radius:999px;transition:color .5s,text-shadow .5s,background .25s,box-shadow .25s}
+.tags button:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.tags button.on{color:var(--gold);text-shadow:0 0 14px rgba(255,208,122,.55)}
+.tags button[aria-pressed=true]{color:#fff;text-shadow:none;background:linear-gradient(135deg,var(--coral),var(--pink));box-shadow:0 8px 22px -8px rgba(255,70,90,.8)}
+.tags button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.tagchip{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 6px 2px 10px;border-radius:999px;vertical-align:1px;font:700 12px/1.5 "Exo 2",sans-serif;color:#fff;background:linear-gradient(135deg,var(--coral),var(--pink))}
+.tagchip i{font-style:normal;font-size:14px;line-height:1;opacity:.85}
+.tagchip:hover i{opacity:1}
+.tagchip[hidden]{display:none}
 
 .prog{width:100%;max-width:560px;display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:10px;font:600 13px "Exo 2",sans-serif;font-variant-numeric:tabular-nums;color:var(--mut)}
 .prog span:last-child{text-align:right}
@@ -332,7 +339,7 @@ footer a:hover{color:var(--ink)}
 
     <section class="card list" aria-label="Плейлист">
       <div class="lh">
-        <div><div class="tabs" role="tablist" aria-label="Плейлист"><button type="button" role="tab" id="tabAll" aria-selected="true">Плейлист эфира</button><button type="button" role="tab" id="tabFav" aria-selected="false">Избранное<b id="favN"></b></button></div><p id="sum">загружаю…</p></div>
+        <div><div class="tabs" role="tablist" aria-label="Плейлист"><button type="button" role="tab" id="tabAll" aria-selected="true">Плейлист эфира</button><button type="button" role="tab" id="tabFav" aria-selected="false">Избранное<b id="favN"></b></button></div><p><span id="sum">загружаю…</span><button type="button" class="tagchip" id="tagOff" hidden title="Показать все стили"></button></p></div>
         <button type="button" class="pill" id="bAir" hidden>Вернуться в эфир</button>
       </div>
       <ol id="ol"></ol>
@@ -440,9 +447,16 @@ footer a:hover{color:var(--ink)}
   let view = 'all';   // что показано в плейлисте: весь эфир или избранное
   let qName = 'all';  // откуда в режиме «Мой плейлист» берутся следующий и предыдущий треки
   let stageId = null; // трек на сцене (до включения это трек общего эфира)
+  let tag = null;     // выбранный стиль в облаке: плейлист показывает только его песни
+  let qTag = null;    // стиль, по которому идёт «Мой плейлист», если песню включили из отфильтрованного списка
   const favList = () => favs.map(id => list.find(t => t.id === id)).filter(Boolean);
-  const queue = () => (mode === 'own' && qName === 'fav' && favList().length) ? favList() : list;
-  const shown = () => view === 'fav' ? favList() : list;
+  const byTag = (rows, s) => s ? rows.filter(t => stylesOf(t).includes(s)) : rows;
+  const queue = () => {
+    if (mode !== 'own') return list;
+    const q = byTag(qName === 'fav' ? favList() : list, qTag);
+    return q.length ? q : list;
+  };
+  const shown = () => byTag(view === 'fav' ? favList() : list, tag);
   const idx = () => queue().findIndex(t => t.id === curId);
   const cur = () => list.find(t => t.id === curId) || (data && data.tracks.find(t => t.id === curId));
 
@@ -502,7 +516,7 @@ footer a:hover{color:var(--ink)}
   }
   function setMode(m, silent) {
     mode = m;
-    if (m === 'live') qName = 'all';
+    if (m === 'live') { qName = 'all'; qTag = null; }
     $('mLive').setAttribute('aria-pressed', m === 'live');
     $('mOwn').setAttribute('aria-pressed', m === 'own');
     $('bAir').hidden = m === 'live' || !started;
@@ -560,7 +574,7 @@ footer a:hover{color:var(--ink)}
     const t = shown()[i];
     if (!t) return;
     started = true; body.classList.add('started');
-    qName = view;
+    qName = view; qTag = tag;
     if (t.id === curId) { if (audio.paused) go(); return; }
     setMode('own', true);
     load(t, 0, true);
@@ -680,8 +694,16 @@ footer a:hover{color:var(--ink)}
     $('tabAll').setAttribute('aria-selected', view === 'all');
     $('tabFav').setAttribute('aria-selected', view === 'fav');
     $('sum').textContent = view === 'fav'
-      ? (rows.length ? `${rows.length} ${plural(rows.length, ['песня', 'песни', 'песен'])} в избранном · ${Math.round(total / 60)} мин` : 'ваши любимые песни')
+      ? (rows.length ? `${rows.length} ${plural(rows.length, ['песня', 'песни', 'песен'])} в избранном · ${Math.round(total / 60)} мин` : (tag ? 'в избранном' : 'ваши любимые песни'))
       : `${rows.length} ${plural(rows.length, ['песня', 'песни', 'песен'])} · ${Math.round(total / 60)} мин`;
+    const chip = $('tagOff');
+    chip.hidden = !tag;
+    if (tag) { chip.innerHTML = `${esc(tag)} <i aria-hidden="true">×</i>`; chip.setAttribute('aria-label', `Сбросить стиль «${tag}»`); }
+    document.querySelectorAll('#tags button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === tag));
+    if (view === 'fav' && tag && !rows.length) {
+      $('ol').innerHTML = `<li class="empty">В избранном пока нет песен в стиле <b>${esc(tag)}</b>. Нажмите <b>${esc(tag)} ×</b> над списком, чтобы показать все.</li>`;
+      return;
+    }
     if (view === 'fav' && !rows.length) {
       $('ol').innerHTML = '<li class="empty">Нажмите <b>звёздочку</b> у песни, и она появится здесь. Избранное можно слушать подряд, как свой плейлист.</li>';
       return;
@@ -757,6 +779,8 @@ footer a:hover{color:var(--ink)}
   };
   $('bFav').onclick = e => toggleFav(stageId, e.currentTarget);
   $('tabAll').onclick = () => { view = 'all'; renderList(); };
+  $('tags').onclick = e => { const b = e.target.closest('button[data-s]'); if (b) setTag(b.dataset.s); };
+  $('tagOff').onclick = () => setTag(null);
   $('tabFav').onclick = () => { view = 'fav'; renderList(); };
   const seek = $('seek');
   seek.addEventListener('input', () => {
@@ -993,14 +1017,23 @@ footer a:hover{color:var(--ink)}
     items.forEach((it, i) => { if (i % 2) row.push(it); else row.unshift(it); });
     el.innerHTML = row.map(([s, n]) => {
       const k = max > 1 ? Math.sqrt((n - 1) / (max - 1)) : 1;
-      return `<span data-s="${esc(s)}" style="--f:${(12.5 + 15 * k).toFixed(1)}px;--o:${(.42 + .5 * k).toFixed(2)}" title="${n} ${plural(n, ['песня', 'песни', 'песен'])}">${esc(s)}</span>`;
+      return `<button type="button" data-s="${esc(s)}" aria-pressed="${s === tag}" style="--f:${(12.5 + 15 * k).toFixed(1)}px;--o:${(.42 + .5 * k).toFixed(2)}" title="${n} ${plural(n, ['песня', 'песни', 'песен'])}: показать в плейлисте">${esc(s)}</button>`;
     }).join('');
+    if (tag && !cnt.has(tag)) { tag = null; renderList(); }
     const t = cur() || (stageId && list.find(x => x.id === stageId));
     if (t) paintTags(t);
   }
   function paintTags(t) {
     const on = new Set(stylesOf(t));
-    document.querySelectorAll('#tags span').forEach(e => e.classList.toggle('on', on.has(e.dataset.s)));
+    document.querySelectorAll('#tags button').forEach(e => e.classList.toggle('on', on.has(e.dataset.s)));
+  }
+  function setTag(s) {
+    tag = s === tag ? null : s;
+    renderList();
+    const ol = $('ol');
+    ol.scrollTop = 0;
+    // на телефоне плейлист под плеером: показываем результат
+    if (tag && matchMedia('(max-width: 980px)').matches) $('ol').closest('.list').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   /* ---------- эквалайзер ---------- */
