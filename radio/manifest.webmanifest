@@ -1,0 +1,20 @@
+{
+  "id": "/radio/",
+  "name": "Радио Вита",
+  "short_name": "Радио Вита",
+  "description": "Радио Вита: песни VitAlis в общем эфире и в своём плейлисте.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "/radio/",
+  "scope": "/radio/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0612",
+  "theme_color": "#0b0614",
+  "categories": ["music", "entertainment"],
+  "icons": [
+    {"src": "icons/app-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/app-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

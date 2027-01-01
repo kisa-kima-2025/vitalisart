@@ -15,7 +15,10 @@
 <meta property="og:image" content="https://vitalisart.ru/radio/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Радио Вита">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://n8n.marais.top">
@@ -107,6 +110,18 @@ canvas.viz{width:100%;max-width:560px;height:42px;display:block}
 .tags button.on{color:var(--gold);text-shadow:0 0 14px rgba(255,208,122,.55)}
 .tags button[aria-pressed=true]{color:#fff;text-shadow:none;background:linear-gradient(135deg,var(--coral),var(--pink));box-shadow:0 8px 22px -8px rgba(255,70,90,.8)}
 .tags button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.srch{position:relative;margin:0 14px 12px}
+.srch svg{position:absolute;left:14px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.srch input{width:100%;height:42px;padding:0 42px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font:500 16px/1 Manrope,system-ui,sans-serif;outline:none;transition:border-color .2s,background .2s;-webkit-appearance:none;appearance:none}
+.srch input::placeholder{color:var(--mut);opacity:.8}
+.srch input:focus{border-color:rgba(255,208,122,.55);background:rgba(255,255,255,.09)}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch .qx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mut);font-size:20px;line-height:1}
+.srch .qx:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+.srch .qx[hidden]{display:none}
+.srch kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 12px "Exo 2",sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px;pointer-events:none}
+.srch input:focus~kbd,.srch .qx:not([hidden])~kbd{display:none}
+@media (hover:none){.srch kbd{display:none}}
 .tagchip{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:2px 6px 2px 10px;border-radius:999px;vertical-align:1px;font:700 12px/1.5 "Exo 2",sans-serif;color:#fff;background:linear-gradient(135deg,var(--coral),var(--pink))}
 .tagchip i{font-style:normal;font-size:14px;line-height:1;opacity:.85}
 .tagchip:hover i{opacity:1}
@@ -276,6 +291,8 @@ footer a:hover{color:var(--ink)}
   <symbol id="i-mute" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9.2v5.6c0 .6.4 1 1 1h3l4.3 3.6c.7.5 1.7.1 1.7-.8V5.4c0-.9-1-1.3-1.7-.8L8 8.2H5c-.6 0-1 .4-1 1z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M17 9.5l5 5m0-5-5 5"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zm5 11.5L21 21"/></symbol>
+  <symbol id="i-app" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 2.8h8a1.7 1.7 0 0 1 1.7 1.7v15a1.7 1.7 0 0 1-1.7 1.7H8a1.7 1.7 0 0 1-1.7-1.7v-15A1.7 1.7 0 0 1 8 2.8zM12 7v7m-3-3 3 3 3-3"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6-4.4-4.2 6-.8z"/></symbol>
   <symbol id="i-flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2M4 10.6l3.1-.9-.6-3.2M20 13.4l-3.1.9.6 3.2M4 13.4l3.1.9-.6 3.2M20 10.6l-3.1-.9.6-3.2"/></g></symbol>
 </svg>
@@ -333,6 +350,7 @@ footer a:hover{color:var(--ink)}
         </div>
         <button type="button" class="pill" id="bSleep" title="Таймер сна"><svg><use href="#i-moon"/></svg><span id="sleepT">Таймер сна</span></button>
         <button type="button" class="pill" id="bShare"><svg><use href="#i-share"/></svg>Поделиться</button>
+        <button type="button" class="pill" id="bInstall" hidden><svg><use href="#i-app"/></svg>Установить</button>
       </div>
 
       <div class="tags" id="tags" aria-label="Стили эфира"></div>
@@ -343,6 +361,7 @@ footer a:hover{color:var(--ink)}
         <div><div class="tabs" role="tablist" aria-label="Плейлист"><button type="button" role="tab" id="tabAll" aria-selected="true">Плейлист эфира</button><button type="button" role="tab" id="tabFav" aria-selected="false">Избранное<b id="favN"></b></button></div><p><span id="sum">загружаю…</span><button type="button" class="tagchip" id="tagOff" hidden title="Показать все стили"></button></p></div>
         <button type="button" class="pill" id="bAir" hidden>Вернуться в эфир</button>
       </div>
+      <div class="srch"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Найти песню или стиль" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Поиск по плейлисту"><button type="button" class="qx" id="qX" hidden aria-label="Очистить поиск">×</button><kbd>/</kbd></div>
       <ol id="ol"></ol>
       <div class="lf">
         <a class="pill" href="https://band.link/vitalis" target="_blank" rel="noopener">Слушать VitAlis на площадках</a>
@@ -401,7 +420,7 @@ footer a:hover{color:var(--ink)}
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const plural = (n, f) => f[(n % 10 === 1 && n % 100 !== 11) ? 0 : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 1 : 2];
   const now = () => Date.now() + clockOff;
-  const toast = (msg) => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2600); };
+  const toast = (msg, ms) => { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), ms || 2600); };
 
   /* ---------- данные ---------- */
   async function loadPlaylist() {
@@ -458,12 +477,21 @@ footer a:hover{color:var(--ink)}
   let qTag = null;    // стиль, по которому идёт «Мой плейлист», если песню включили из отфильтрованного списка
   const favList = () => favs.map(id => list.find(t => t.id === id)).filter(Boolean);
   const byTag = (rows, s) => s ? rows.filter(t => stylesOf(t).includes(s)) : rows;
+  // поиск: по названию, версии, исполнителю, альбому и стилю; регистр и «ё» не важны, слова в любом порядке
+  let qs = '', qQ = '';
+  const norm = s => String(s || '').toLowerCase().replace(/ё/g, 'е');
+  const hayMap = new WeakMap();
+  const hayOf = t => { let h = hayMap.get(t); if (h === undefined) { h = norm([t.title, t.name, t.version, t.artist, t.album, t.genre, ...stylesOf(t)].join(' ')); hayMap.set(t, h); } return h; };
+  const bySearch = (rows, q) => {
+    const w = norm(q).split(/\s+/).filter(Boolean);
+    return w.length ? rows.filter(t => { const h = hayOf(t); return w.every(x => h.includes(x)); }) : rows;
+  };
   const queue = () => {
     if (mode !== 'own') return list;
-    const q = byTag(qName === 'fav' ? favList() : list, qTag);
+    const q = bySearch(byTag(qName === 'fav' ? favList() : list, qTag), qQ);
     return q.length ? q : list;
   };
-  const shown = () => byTag(view === 'fav' ? favList() : list, tag);
+  const shown = () => bySearch(byTag(view === 'fav' ? favList() : list, tag), qs);
   const idx = () => queue().findIndex(t => t.id === curId);
   const cur = () => list.find(t => t.id === curId) || (data && data.tracks.find(t => t.id === curId));
 
@@ -556,7 +584,7 @@ footer a:hover{color:var(--ink)}
   }
   function setMode(m, silent) {
     mode = m;
-    if (m === 'live') { qName = 'all'; qTag = null; }
+    if (m === 'live') { qName = 'all'; qTag = null; qQ = ''; }
     $('mLive').setAttribute('aria-pressed', m === 'live');
     $('mOwn').setAttribute('aria-pressed', m === 'own');
     $('bAir').hidden = m === 'live' || !started;
@@ -619,7 +647,7 @@ footer a:hover{color:var(--ink)}
     const t = shown()[i];
     if (!t) return;
     started = true; body.classList.add('started');
-    qName = view; qTag = tag;
+    qName = view; qTag = tag; qQ = qs;
     if (t.id === curId) { if (audio.paused) go(); return; }
     setMode('own', true);
     load(t, 0, true);
@@ -766,13 +794,19 @@ footer a:hover{color:var(--ink)}
     $('favN').textContent = favList().length || '';
     $('tabAll').setAttribute('aria-selected', view === 'all');
     $('tabFav').setAttribute('aria-selected', view === 'fav');
-    $('sum').textContent = view === 'fav'
+    $('sum').textContent = qs
+      ? (rows.length ? `найдено: ${rows.length} ${plural(rows.length, ['песня', 'песни', 'песен'])} · ${Math.round(total / 60)} мин` : 'ничего не нашлось')
+      : view === 'fav'
       ? (rows.length ? `${rows.length} ${plural(rows.length, ['песня', 'песни', 'песен'])} в избранном · ${Math.round(total / 60)} мин` : (tag ? 'в избранном' : 'ваши любимые песни'))
       : `${rows.length} ${plural(rows.length, ['песня', 'песни', 'песен'])} · ${Math.round(total / 60)} мин`;
     const chip = $('tagOff');
     chip.hidden = !tag;
     if (tag) { chip.innerHTML = `${esc(tag)} <i aria-hidden="true">×</i>`; chip.setAttribute('aria-label', `Сбросить стиль «${tag}»`); }
     document.querySelectorAll('#tags button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === tag));
+    if (qs && !rows.length) {
+      $('ol').innerHTML = `<li class="empty">По запросу <b>${esc(qs)}</b> ничего не нашлось${tag ? ` в стиле <b>${esc(tag)}</b>` : ''}${view === 'fav' ? ' в избранном' : ''}. Попробуйте другое слово или нажмите <b>×</b> в строке поиска.</li>`;
+      return;
+    }
     if (view === 'fav' && tag && !rows.length) {
       $('ol').innerHTML = `<li class="empty">В избранном пока нет песен в стиле <b>${esc(tag)}</b>. Нажмите <b>${esc(tag)} ×</b> над списком, чтобы показать все.</li>`;
       return;
@@ -853,6 +887,18 @@ footer a:hover{color:var(--ink)}
   };
   $('bFav').onclick = e => toggleFav(stageId, e.currentTarget);
   $('tabAll').onclick = () => { view = 'all'; renderList(); };
+  const q = $('q');
+  q.addEventListener('input', () => {
+    qs = q.value.trim();
+    $('qX').hidden = !q.value;
+    renderList();
+    $('ol').scrollTop = 0;
+  });
+  $('qX').onclick = () => { q.value = ''; qs = ''; $('qX').hidden = true; renderList(); q.focus(); };
+  q.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if (q.value) { q.value = ''; qs = ''; $('qX').hidden = true; renderList(); } else q.blur(); }
+    else if (e.key === 'Enter') { q.blur(); }
+  });
   $('tags').onclick = e => { const b = e.target.closest('button[data-s]'); if (b) setTag(b.dataset.s); };
   $('tagOff').onclick = () => setTag(null);
   $('tabFav').onclick = () => { view = 'fav'; renderList(); };
@@ -928,6 +974,7 @@ footer a:hover{color:var(--ink)}
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key;
+    if (k === '/' || k === '.') { if (k === '/' || !e.target.closest('button')) { e.preventDefault(); $('q').focus(); $('q').select(); return; } }
     if (k === ' ' || k === 'k' || k === 'л') { if (e.target.closest('button') && k === ' ') return; e.preventDefault(); toggle(); }
     else if (k === 'ArrowRight' && curId) { if (mode === 'live') setMode('own', true); audio.currentTime = Math.min(audio.duration - 1, audio.currentTime + 10); }
     else if (k === 'ArrowLeft' && curId) { if (mode === 'live') setMode('own', true); audio.currentTime = Math.max(0, audio.currentTime - 10); }
@@ -1056,6 +1103,25 @@ footer a:hover{color:var(--ink)}
     $('garland').innerHTML = `<svg viewBox="0 0 ${w} 52" preserveAspectRatio="none"><defs>${defs}</defs><g id="glows">${g}</g><path d="${path}" fill="none" stroke="#2c2833" stroke-width="1.6"/>${b}</svg>`;
     glows = document.getElementById('glows');
   }
+
+  /* ---------- приложение на главном экране ---------- */
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let installEv = null;
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEv = e; if (!standalone) $('bInstall').hidden = false; });
+  addEventListener('appinstalled', () => { installEv = null; $('bInstall').hidden = true; toast('Радио Вита теперь на главном экране'); });
+  if (isIOS && !standalone) $('bInstall').hidden = false;
+  $('bInstall').onclick = async () => {
+    if (installEv) {
+      installEv.prompt();
+      const r = await installEv.userChoice.catch(() => null);
+      installEv = null;
+      if (r && r.outcome === 'accepted') $('bInstall').hidden = true;
+      return;
+    }
+    if (isIOS) toast('Нажмите «Поделиться» внизу экрана и выберите «На экран Домой»', 7000);
+  };
 
   /* ---------- облако стилей ---------- */
   // стиль берётся из версии трека («Country Rave», «инди-фолк»…): синонимы на русском и английском сводятся к одному тегу
